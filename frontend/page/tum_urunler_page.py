@@ -26,7 +26,7 @@ class SecondWindow(QtWidgets.QWidget):
 
         self.table = QtWidgets.QTableWidget()
         self.layout.addWidget(self.table)
-
+        self.table.cellDoubleClicked.connect(self.showDetail)
         self.load_data()
 
     def load_data(self, search=None):
@@ -46,7 +46,7 @@ class SecondWindow(QtWidgets.QWidget):
         self.table.setColumnCount(7)
         self.table.setHorizontalHeaderLabels(["ID","Ürün İsmi", "Fiyat", "Resim", "Kategori", "Tarih","Durum"])
         self.table.setRowCount(len(data))
-
+        self.data=data
         for row, item in enumerate(data):
             self.table.setItem(row, 0, QtWidgets.QTableWidgetItem(str(item.get('id', ''))))
             self.table.setItem(row, 1, QtWidgets.QTableWidgetItem(item.get('isim', '')))
@@ -70,6 +70,17 @@ class SecondWindow(QtWidgets.QWidget):
         self.load_data(search=deger)
 
 
+    def showDetail(self,row,column):
+        from page.urun_guncelleme import urunGuncelleme
+        """Çift tıklandığında id değerini almak"""
+        id_item = self.table.item(row, 0)
+        if id_item:
+            id_value = id_item.text()
+            print("Seçilen ID:", id_value)
+            self.deger=urunGuncelleme(id_value)
+            self.deger.show()
+
+            
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
     window = SecondWindow()
