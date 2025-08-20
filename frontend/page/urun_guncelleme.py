@@ -1,23 +1,77 @@
 import sys
-import requests
+import os
 from PyQt5 import QtWidgets, QtCore
+from PyQt5.QtGui import QPixmap
 
 class urunGuncelleme(QtWidgets.QWidget):
-    def __init__(self,item,parent=None):
+    x = 40
+    y = 100
+
+    def __init__(self, item, parent=None):
         super().__init__(parent)
-        print('Sayfaya geçti',item)
+        print('Sayfaya geçti', item)
         self.setWindowTitle("Ürünler")
         self.setGeometry(600, 100, 800, 600)
         self.get_urunler(item)
 
-    def get_urunler(self,text):
-        url=f'http://127.0.0.1:8000/api/menu/{text}'
-        response=requests.get(url)
-        deger=response.json()
-        self.isim=QtWidgets.QLabel(f'{deger["isim"]}',self)
-        self.fiyat=QtWidgets.QLabel(f'{deger["fiyat"]}',self)
-        self.kategori=QtWidgets.QLabel(f'{deger["kategori"]}',self)
-        self.id=QtWidgets.QLabel(f'{deger["id"]}',self)
+    def get_urunler(self, text):
+        deger = self.urunDetay(text)
+
+        # Ürün İsmi
+        self.isim_label = QtWidgets.QLabel('Ürün İsmi', self)
+        self.isim_label.move(50, 135)
+        self.isim = QtWidgets.QTextEdit(f'{deger["isim"]}', self)
+        self.isim.move(50, 150)
+        self.isim.resize(120, 35)
+
+        #  Fiyat
+        self.fiyat_label = QtWidgets.QLabel('Fiyat', self)
+        self.fiyat_label.move(50, 205)
+        self.fiyat = QtWidgets.QTextEdit(str(deger["fiyat"]), self)
+        self.fiyat.move(50, 220)
+        self.fiyat.resize(120, 35)
+
+        #  Kategori 
+        self.label_kategori = QtWidgets.QLabel('Kategori', self)
+        self.label_kategori.move(50, 275)
+        self.kategori = QtWidgets.QTextEdit(f'{deger["kategori"]["kategoriName"]}', self)
+        self.kategori.move(50, 290)
+        self.kategori.resize(120, 35)
+
+        # ID
+        self.id_label = QtWidgets.QLabel('ID', self)
+        self.id_label.move(50, 380)
+        self.id = QtWidgets.QTextEdit(f'{deger["id"]}', self)
+        self.id.move(50, 400)
+        self.id.resize(120, 35)
+
+        
+        self.durum_radio = QtWidgets.QRadioButton("Durum", self)
+        self.durum_radio.setGeometry(50, 260, 150, 150)
+
+        # Resim
+        self.resim_label = QtWidgets.QLabel(self)
+        self.resim_label.move(200, 150)
+
+        resim_path = deger["resim"].lstrip("/")  # url ksımındaki / değeri kaldırmak için 
+        local_base = r"C:\Users\erkut\Cafe-Projects\api"  # api klasörü
+        full_path = os.path.join(local_base, resim_path)
+
+        if os.path.exists(full_path):
+            pixmap = QPixmap(full_path)
+            self.resim_label.setPixmap(pixmap.scaled(200, 200, QtCore.Qt.KeepAspectRatio))
+        else:
+            print("Resim bulunamadı:", full_path)
+            self.resim_label.setText("Resim bulunamadı")
+            self.resim_label.resize(200, 35)
+
+    def urunDetay(self, text):
+        url = f'http://127.0.0.1:8000/api/menu/{text}'
+        import requests
+        response = requests.get(url)
+        deger = response.json()
+        return deger
+
 
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
