@@ -20,6 +20,11 @@ class urunGuncelleme(QtWidgets.QWidget):
 
         self.kaydetButton.clicked.connect(lambda:self.kaydetButon(item))
 
+        # Ürün silmek için kullanılan kısımlar
+        self.sil_btn=QtWidgets.QPushButton('Sil',self)
+        self.sil_btn.move(100,200)
+        self.sil_btn.clicked.connect(lambda:self.urun_sil(item))
+
 
     def get_urunler(self, text):
         deger = self.urunDetay(text)
@@ -135,7 +140,13 @@ class urunGuncelleme(QtWidgets.QWidget):
         except Exception as e:
             print("Güncelleme hatası:", e)
 
-
+    def urun_sil(self,ID):
+        try:
+            url=f'http://127.0.0.1:8000/api/delete/{ID}'
+            requests.delete(url)
+            print(url,'silindi')
+        except Exception as e:
+            print(e)
 
 
     
