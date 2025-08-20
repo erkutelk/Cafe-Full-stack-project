@@ -2,17 +2,21 @@ import sys
 import os
 from PyQt5 import QtWidgets, QtCore
 from PyQt5.QtGui import QPixmap
+import requests
 
 class urunGuncelleme(QtWidgets.QWidget):
-    x = 40
-    y = 100
+    PENCERE_ISMI=' '
+    PENCERE_BOYUT=(600,100,800,600)
 
     def __init__(self, item, parent=None):
         super().__init__(parent)
         print('Sayfaya geçti', item)
-        self.setWindowTitle("Ürünler")
-        self.setGeometry(600, 100, 800, 600)
+
+        self.setWindowTitle(f"{urunGuncelleme.PENCERE_ISMI}")
+        self.setGeometry(*urunGuncelleme.PENCERE_BOYUT)
         self.get_urunler(item)
+
+        
 
     def get_urunler(self, text):
         deger = self.urunDetay(text)
@@ -23,6 +27,16 @@ class urunGuncelleme(QtWidgets.QWidget):
         self.isim = QtWidgets.QTextEdit(f'{deger["isim"]}', self)
         self.isim.move(50, 150)
         self.isim.resize(120, 35)
+        
+
+        # Tarih
+        self.tarih_label = QtWidgets.QLabel('Eklenme Tarihi', self)
+        self.tarih_label.move(50, 460)
+        self.tarih = QtWidgets.QTextEdit(f'{deger["tarih"]}', self)
+        self.tarih.move(50, 480)
+        self.tarih.resize(120, 35)
+
+
 
         #  Fiyat
         self.fiyat_label = QtWidgets.QLabel('Fiyat', self)
@@ -33,10 +47,11 @@ class urunGuncelleme(QtWidgets.QWidget):
 
         #  Kategori 
         self.label_kategori = QtWidgets.QLabel('Kategori', self)
-        self.label_kategori.move(50, 275)
-        self.kategori = QtWidgets.QTextEdit(f'{deger["kategori"]["kategoriName"]}', self)
-        self.kategori.move(50, 290)
-        self.kategori.resize(120, 35)
+        self.label_kategori.move(50, 265)
+        self.kategori_combo = QtWidgets.QComboBox(self)
+        self.kategori_combo.setGeometry(50, 230, 200, 30)
+        self.kategori_combo.move(50,290)
+        self.load_categories()
 
         # ID
         self.id_label = QtWidgets.QLabel('ID', self)
@@ -71,6 +86,17 @@ class urunGuncelleme(QtWidgets.QWidget):
         response = requests.get(url)
         deger = response.json()
         return deger
+    
+
+    def load_categories(self):
+        url = 'http://127.0.0.1:8000/api/kategori/'
+        try:
+            response = requests.get(url)
+            kategoriler = response.json()
+            for k in kategoriler:
+                self.kategori_combo.addItem(k['kategoriName'], k['id'])
+        except Exception as e:
+            print("Kategori yüklenemedi:", e)
 
 
 if __name__ == '__main__':
