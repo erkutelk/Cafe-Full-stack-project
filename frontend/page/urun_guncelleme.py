@@ -15,8 +15,12 @@ class urunGuncelleme(QtWidgets.QWidget):
         self.setWindowTitle(f"{urunGuncelleme.PENCERE_ISMI}")
         self.setGeometry(*urunGuncelleme.PENCERE_BOYUT)
         self.get_urunler(item)
+        self.load_categories()
+        self.kaydetButton=QtWidgets.QPushButton('Kaydet',self)
+        self.kaydetButton.setGeometry(50, 520, 100, 30)
 
-        
+        self.kaydetButton.clicked.connect(lambda:self.kaydetButon(item))
+
 
     def get_urunler(self, text):
         deger = self.urunDetay(text)
@@ -63,6 +67,8 @@ class urunGuncelleme(QtWidgets.QWidget):
         
         self.durum_radio = QtWidgets.QRadioButton("Durum", self)
         self.durum_radio.setGeometry(50, 260, 150, 150)
+        self.durum_radio.setChecked(bool(deger['durum']))
+
 
         # Resim
         self.resim_label = QtWidgets.QLabel(self)
@@ -98,6 +104,18 @@ class urunGuncelleme(QtWidgets.QWidget):
         except Exception as e:
             print("Kategori yüklenemedi:", e)
 
+
+    def kaydetButon(self, ID):
+        url=f'http://127.0.0.1:8000/api/updata/{ID}'
+        data={
+            'isim': self.isim.toPlainText(),
+            'fiyat': self.fiyat.toPlainText(),
+            'resim': '',
+            'durum': str(self.durum_radio.isChecked()).lower(),
+            'kategori_id': self.kategori_combo.currentData()
+        }
+        print("PUT datası:", data)
+        response = requests.put(url=url, data=data)
 
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
