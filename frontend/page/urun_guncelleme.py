@@ -1,6 +1,6 @@
 import sys
 import os
-from PyQt5 import QtWidgets, QtCore
+from PyQt5 import QtWidgets, QtCore,QtGui
 from PyQt5.QtGui import QPixmap
 import requests
 
@@ -15,7 +15,6 @@ class urunGuncelleme(QtWidgets.QWidget):
         self.setWindowTitle(f"{urunGuncelleme.PENCERE_ISMI}")
         self.setGeometry(*urunGuncelleme.PENCERE_BOYUT)
         self.get_urunler(item)
-        self.load_categories()
         self.kaydetButton=QtWidgets.QPushButton('Kaydet',self)
         self.kaydetButton.setGeometry(50, 520, 100, 30)
 
@@ -32,15 +31,12 @@ class urunGuncelleme(QtWidgets.QWidget):
         self.isim.move(50, 150)
         self.isim.resize(120, 35)
         
-
         # Tarih
         self.tarih_label = QtWidgets.QLabel('Eklenme Tarihi', self)
         self.tarih_label.move(50, 460)
         self.tarih = QtWidgets.QTextEdit(f'{deger["tarih"]}', self)
         self.tarih.move(50, 480)
         self.tarih.resize(120, 35)
-
-
 
         #  Fiyat
         self.fiyat_label = QtWidgets.QLabel('Fiyat', self)
@@ -64,27 +60,31 @@ class urunGuncelleme(QtWidgets.QWidget):
         self.id.move(50, 400)
         self.id.resize(120, 35)
 
-        
+        # Kategori seçme işlemi
         self.durum_radio = QtWidgets.QRadioButton("Durum", self)
         self.durum_radio.setGeometry(50, 260, 150, 150)
         self.durum_radio.setChecked(bool(deger['durum']))
-
 
         # Resim
         self.resim_label = QtWidgets.QLabel(self)
         self.resim_label.move(200, 150)
 
-        resim_path = deger["resim"].lstrip("/")  # url ksımındaki / değeri kaldırmak için 
+        # Resim seçmek için
+        self.resim_button = QtWidgets.QPushButton("Resim Seç", self)
+        self.resim_button.setGeometry(280, 270, 100, 30)
+        self.resim_button.clicked.connect(self.select_image)
+        self.resim_path = None
+        resim_path = deger["resim"].lstrip("/")  # Baştaki / değeri silmek için kullanılır
         local_base = r"C:\Users\erkut\Cafe-Projects\api"  # api klasörü
         full_path = os.path.join(local_base, resim_path)
 
         if os.path.exists(full_path):
             pixmap = QPixmap(full_path)
-            self.resim_label.setPixmap(pixmap.scaled(200, 200, QtCore.Qt.KeepAspectRatio))
+            self.resim_label.setPixmap(pixmap.scaled(300, 300, QtCore.Qt.KeepAspectRatio))
         else:
             print("Resim bulunamadı:", full_path)
             self.resim_label.setText("Resim bulunamadı")
-            self.resim_label.resize(200, 35)
+            self.resim_label.resize(500, 500)
 
     def urunDetay(self, text):
         url = f'http://127.0.0.1:8000/api/menu/{text}'
@@ -105,17 +105,40 @@ class urunGuncelleme(QtWidgets.QWidget):
             print("Kategori yüklenemedi:", e)
 
 
+
+    def select_image(self):
+        """Resim seçme dosyaları açma işlemini burası yapıyor"""
+        path, _ = QtWidgets.QFileDialog.getOpenFileName(self, "Resim Seç", "", "Resim Dosyaları (*.png *.jpg *.jpeg)")
+        if path:
+            self.resim_path = path
+            pixmap = QtGui.QPixmap(path)
+            self.resim_label.setPixmap(pixmap)
+
     def kaydetButon(self, ID):
-        url=f'http://127.0.0.1:8000/api/updata/{ID}'
-        data={
+        url = f'http://127.0.0.1:8000/api/updata/{ID}'
+
+        data = {
             'isim': self.isim.toPlainText(),
             'fiyat': self.fiyat.toPlainText(),
-            'resim': '',
             'durum': str(self.durum_radio.isChecked()).lower(),
             'kategori_id': self.kategori_combo.currentData()
         }
+
+        files = None
+        if self.resim_path:#Eğer dosya varsa 
+            files = {"resim": open(self.resim_path, "rb")}
+
         print("PUT datası:", data)
-        response = requests.put(url=url, data=data)
+        try:
+            response = requests.put(url=url, data=data, files=files)
+            print("Response:", response.status_code, response.text)
+        except Exception as e:
+            print("Güncelleme hatası:", e)
+
+
+
+
+    
 
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)

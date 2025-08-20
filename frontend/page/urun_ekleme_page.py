@@ -58,7 +58,7 @@ class urunEkleme(QtWidgets.QWidget):
         if path:
             self.resim_path = path
             pixmap = QtGui.QPixmap(path)
-            self.resim_label.setPixmap(pixmap)  # QLabel üzerinde göster
+            self.resim_label.setPixmap(pixmap)  
             print("Seçilen resim:", self.resim_path)
 
     def test_post(self):
