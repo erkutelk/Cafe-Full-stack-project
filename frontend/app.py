@@ -12,9 +12,12 @@ class MyApp(QtWidgets.QMainWindow):
         
         self.ui.pushButton.clicked.connect(self.tum_urunler)
         self.ui.pushButton.setText('Tüm ürünler')
+        self.ui.alinan_urunler_btn.setText('Alinan Urunler')
+
         self.ui.urun_ekleme_btn.clicked.connect(self.urun_ekleme)
         self.dock = None
         self.showMaximized()
+        self.ui.alinan_urunler_btn.clicked.connect(self.alinanUrunler)
 
     def tum_urunler(self):
         #Ekrandaki çerçevelerin kalması için kullandık
@@ -25,6 +28,10 @@ class MyApp(QtWidgets.QMainWindow):
         second_window_widget = urunEkleme()
         self.setCentralWidget(second_window_widget)
 
+    def alinanUrunler(self):
+        from page.alinan_urunler import AlinanUrunler
+        AlinanUrunlerPage=AlinanUrunler()
+        self.setCentralWidget(AlinanUrunlerPage)
 
 def app():
     app = QtWidgets.QApplication(sys.argv)
