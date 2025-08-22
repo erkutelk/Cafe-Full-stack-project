@@ -34,7 +34,7 @@ class AlinanUrunler(QtWidgets.QWidget):
         self.sil_btn.move(120,20)
 
     def AlinanUrunlerListesi(self):
-        url = 'http://127.0.0.1:8000/api/alinan_urun/urunler'
+        url = 'http://127.0.0.1:8000/api/alinan-urun/urunler'
         response = requests.get(url)
         response = response.json()
         return response
