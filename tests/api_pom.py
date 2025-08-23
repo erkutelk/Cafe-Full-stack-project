@@ -19,14 +19,20 @@ class apiTest:
         except:
             return 'İstenillen id değeri alınırken bir hata meydana geldi'
         
-    def create(self,url,data,files=None):
+    def create(self, url, data, files=None):
         response = requests.post(url, data=data, files=files)
-        response_data = response.json()
+        try:
+            response_data = response.json() # Burası önemli eğer başarılı bir sonuç ekleme işlemi yapılırsa body boş olur bu başarılıdır ama kod tarafı body kısmına baktığı için hata olarak sayar
+        except ValueError:
+            response_data = {}
         return response
     
-    def put(self,url,data,files=None):
-        response=requests.put(url=url,data=data,files=files)
-        response_data=response.json()
+    def put(self, url, data, files=None):
+        response = requests.put(url=url, data=data, files=files)
+        try:
+            response_data = response.json()
+        except ValueError:
+            response_data = {}
         return response
     
     def delete(self,url):
