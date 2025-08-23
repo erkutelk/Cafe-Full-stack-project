@@ -15,12 +15,21 @@ class apiTest:
         """Tek bir kaynağı almak için kullanılır"""
         try:
             response=requests.get(f'{self.url}{resource}',timeout=10)
-            return response.status_code
+            return response
         except:
             return 'İstenillen id değeri alınırken bir hata meydana geldi'
         
-        
-
-
+    def create(self,url,data,files=None):
+        response = requests.post(url, data=data, files=files)
+        response_data = response.json()
+        return response
+    
+    def put(self,url,data,files=None):
+        response=requests.put(url=url,data=data,files=files)
+        response_data=response.json()
+        return response
+    
+    def delete(self,url):
+        return requests.delete(url)
 
 

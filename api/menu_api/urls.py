@@ -5,7 +5,7 @@ urlpatterns = [
     path('create/',views.create_urun),
     path('list/',views.liste),
     path('menu/<int:id>',views.book_id_get),
-    path('updata/<int:id>',views.updata_urun),
+    path('update/<int:id>',views.updata_urun),
     path('delete/<int:id>',views.urun_sil),
     path('search/<str:text>',views.search),
 
