@@ -34,6 +34,17 @@ class NeredenAlindiSerializer(serializers.ModelSerializer):
 
 class AlinanUrunSerializer(serializers.ModelSerializer):
     alinan_yer = NeredenAlindiSerializer(read_only=True)
+    birim = serializers.ChoiceField(
+        choices=[choice[0] for choice in AlinanUrun._meta.get_field('birim').choices],
+        error_messages={
+            'invalid_choice': "Lütfen geçerli bir birim girin. Örnek: adet, kg, lt, paket"
+        }
+    )
+    # AlinanUrun._meta.get_field('birim') Model alanındaki birim alanını alır
+    # choices modeldeki tanımlı değerler listesini alır
+    # [choice[0] for choice in ...] Sadece veritabanına kaydedilecek verilerin listesi için kullanılır
+
+
     alinan_yer_id = serializers.PrimaryKeyRelatedField(    
         queryset=NeredenAlindi.objects.all(),
         source='alinan_yer',
@@ -43,18 +54,21 @@ class AlinanUrunSerializer(serializers.ModelSerializer):
     class Meta:
         model = AlinanUrun
         fields = [
-            'id',
-            'isim',
-            'miktar',
-            'birim',
-            'birim_fiyat',
-            'toplam_fiyat',
-            'tarih',
-            'alinan_yer',     
-            'alinan_yer_id',
-            'aciklama'
+            'id', 'isim', 'miktar', 'birim', 'birim_fiyat',
+            'toplam_fiyat', 'tarih', 'alinan_yer', 'alinan_yer_id', 'aciklama'
         ]
         read_only_fields = ['toplam_fiyat', 'tarih']
+
+    def validate_isim(self, value):
+        if len(value.strip()) < 2:
+            raise serializers.ValidationError("İsim en az 2 karakter olmalı")
+        return value
+
+    def validate_miktar(self, value):
+        if value <= 0:
+            raise serializers.ValidationError("Miktar 0 veya negatif olamaz")
+        return value
+    
 
 
 class GunlukSiparisToplamSerializer(serializers.ModelSerializer):

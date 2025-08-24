@@ -59,7 +59,7 @@ def urun_sil(request, id):
     try:
         urun_obj = urun.objects.get(pk=id)
         urun_obj.delete()
-        return Response({'mesaj': 'Ürün başarıyla silindi'}, status=status.HTTP_204_NO_CONTENT)
+        return Response({'mesaj': 'Ürün başarıyla silindi'}, status=status.HTTP_200_OK)
     except urun.DoesNotExist:
         return Response({'hata': 'Eşleşen ürün bulunamadı'}, status=status.HTTP_404_NOT_FOUND)
 
