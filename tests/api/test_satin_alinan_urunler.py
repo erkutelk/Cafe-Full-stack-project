@@ -124,6 +124,11 @@ class TestAPI:
         assert str(Guncelleme_json.get('alinan_yer', {}).get('id')) == yeni_data['alinan_yer_id']
         assert Guncelleme_json.get('aciklama') == yeni_data['aciklama']
 
-    def test_id_get(self, url='api/alinan-urun/urunler/1'):
+    @pytest.mark.id_kontrol
+    def test_id_deger_var_mi_kontrol(self):
         deger = apiTest('Alınan ürünler id değerine göre get isteği')
-        assert deger.get_by_id(url).status_code == 200
+        gelen_deger=deger.get_all('api/alinan-urun/urunler').json()
+        idDeger=gelen_deger[0].get('id')
+
+        idKontrol_value=deger.get_by_id(f'api/alinan-urun/urunler/{idDeger}')
+        assert idKontrol_value.status_code==200,f'Veritabanında veri olmadığı için hata veriyor {idKontrol_value}'
