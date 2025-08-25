@@ -29,7 +29,7 @@ class MyApp(QtWidgets.QMainWindow):
         self.setCentralWidget(second_window_widget)
 
     def alinanUrunler(self):
-        from page.alinan_urunler import AlinanUrunler
+        from page.alinan_urun_ekleme_page import AlinanUrunler
         AlinanUrunlerPage=AlinanUrunler()
         self.setCentralWidget(AlinanUrunlerPage)
 
