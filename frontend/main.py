@@ -45,6 +45,9 @@ class Ui_MainWindow(object):
         self.alinan_urunler_btn = QtWidgets.QPushButton(self.dockWidgetContents)
         self.alinan_urunler_btn.setGeometry(QtCore.QRect(10, 220, 191, 61))
         self.alinan_urunler_btn.setObjectName("alinan_urunler_btn")
+        self.alinan_urunler_btn_2 = QtWidgets.QPushButton(self.dockWidgetContents)
+        self.alinan_urunler_btn_2.setGeometry(QtCore.QRect(10, 290, 191, 61))
+        self.alinan_urunler_btn_2.setObjectName("alinan_urunler_btn_2")
         self.dockWidget.setWidget(self.dockWidgetContents)
         MainWindow.addDockWidget(QtCore.Qt.DockWidgetArea(1), self.dockWidget)
 
@@ -58,6 +61,7 @@ class Ui_MainWindow(object):
         self.pushButton.setText(_translate("MainWindow", "Ürün Ekleme"))
         self.urun_ekleme_btn.setText(_translate("MainWindow", "Ürün Ekleme"))
         self.alinan_urunler_btn.setText(_translate("MainWindow", "Ürün Ekleme"))
+        self.alinan_urunler_btn_2.setText(_translate("MainWindow", "Ürün Ekleme"))
 
 
 if __name__ == "__main__":
