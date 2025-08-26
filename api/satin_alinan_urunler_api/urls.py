@@ -2,6 +2,7 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
+    #Urun Alımı
     path('/urunler',views.liste),
     path('/urunler/<int:id>',views.alinan_urun_id_get),
     path('/urunler/create',views.create_alinanurun),

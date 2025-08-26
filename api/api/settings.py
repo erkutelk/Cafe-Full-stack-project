@@ -39,7 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'menu_api',
     'rest_framework',
-    'satin_alinan_urunler_api'
+    'satin_alinan_urunler_api',
+    'masa_api'
 ]
 
 MIDDLEWARE = [
