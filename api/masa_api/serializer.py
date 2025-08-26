@@ -13,23 +13,24 @@ class SiparisKalemiSerializer(serializers.ModelSerializer):
         queryset=UrunModel.objects.all(),
         source='urun',
         write_only=True
-
     )
 
     class Meta:
         model=SiparisKalemi_model
         fields=['id','urun','urun_id','adet','notlar']
 
-
-class SiparisSerializer(serializers.ModelSerializer):
-    kalemler=SiparisKalemiSerializer(many=True,read_only=True)
-    class Meta:
-        model=Siparis_model
-        fields = ['id', 'masa', 'tarih', 'tamamlandi', 'kalemler']
-
-
-# Masa serializer
 class MasaSerializer(serializers.ModelSerializer):
     class Meta:
         model = Masa_model
         fields = ['id', 'masaNumarası', 'durum']
+
+class SiparisSerializer(serializers.ModelSerializer):
+    # Sipariş verilen ürünler
+    kalemler=SiparisKalemiSerializer(many=True,read_only=True)
+    #Masa Veritabanı: hangi masa hangi ürünü vermiş
+    masa = MasaSerializer(read_only=True)
+
+    class Meta:
+        model=Siparis_model
+        fields = ['id', 'masa', 'tarih', 'tamamlandi', 'kalemler']
+
