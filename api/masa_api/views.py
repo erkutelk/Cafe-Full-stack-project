@@ -27,3 +27,19 @@ def masaOlustur(request):
     return Response({'hata':f'Masa eklenirken hata meydana geldi{serializer.data}'},status=status.HTTP_400_BAD_REQUEST)
 
 
+
+# {
+#     "masa_id": 3,
+#     "tamamlandi": false
+# }
+
+@api_view(['POST'])
+def siparisOlustur(request):
+    try:
+        serializer=SiparisSerializer(data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+    except Exception as e:
+        return Response({'hata':f'Sipariş oluşturulurken hata meydana geldi{e}'},status=status.HTTP_400_BAD_REQUEST)
+

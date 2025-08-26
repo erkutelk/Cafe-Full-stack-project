@@ -29,8 +29,13 @@ class SiparisSerializer(serializers.ModelSerializer):
     kalemler=SiparisKalemiSerializer(many=True,read_only=True)
     #Masa Veritabanı: hangi masa hangi ürünü vermiş
     masa = MasaSerializer(read_only=True)
+    masa_id = serializers.PrimaryKeyRelatedField(
+    queryset=Masa_model.objects.all(),
+    source='masa',
+    write_only=True
+    )
 
     class Meta:
         model=Siparis_model
-        fields = ['id', 'masa', 'tarih', 'tamamlandi', 'kalemler']
+        fields = ['id', 'masa', 'masa_id', 'tarih', 'tamamlandi', 'kalemler']
 
