@@ -1,12 +1,29 @@
 from django.shortcuts import render
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
-from .serializer import SiparisKalemiSerializer,SiparisSerializer
-from masa_api.models import SiparisKalemi_model,Siparis_model
-
+from .serializer import SiparisKalemiSerializer,SiparisSerializer,MasaSerializer
+from masa_api.models import SiparisKalemi_model,Siparis_model,Masa_model
+from rest_framework import status
 
 @api_view(['GET'])
 def siparis_list(request):
     menu = Siparis_model.objects.all()
     serializer =SiparisSerializer(menu, many=True)
     return Response(serializer.data)
+
+
+# {
+#     "id": 3,
+#     "masaNumarası": 3,
+#     "durum": true
+# }
+@api_view(['POST'])
+def masaOlustur(request):
+    serializer=MasaSerializer(data=request.data)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+    
+    return Response({'hata':f'Masa eklenirken hata meydana geldi{serializer.data}'},status=status.HTTP_400_BAD_REQUEST)
+
+
