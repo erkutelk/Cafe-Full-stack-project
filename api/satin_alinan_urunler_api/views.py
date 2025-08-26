@@ -54,6 +54,9 @@ def update_alinanUrun_Delete(request,id):
 @api_view(['GET'])
 def GunlukFiyatToplam(request):
     GunlukToplam = GunlukSiparisToplam.objects.all()
+    if not GunlukToplam.exists():
+        return Response({"message":"Kayıt yok"}, status=status.HTTP_404_NOT_FOUND)
+    
     serializer = GunlukSiparisToplamSerializer(GunlukToplam, many=True)
     return Response(serializer.data)
 

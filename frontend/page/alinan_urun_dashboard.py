@@ -9,8 +9,7 @@ class AlinanUrunlerDashboard(QtWidgets.QWidget):
         super().__init__()
         self.setWindowTitle(f"{AlinanUrunlerDashboard.PENCERE_ISMI}")
         self.setGeometry(*AlinanUrunlerDashboard.PENCERE_BOYUT)
-        self._create_son_alinan_urunler()
-        self._degerler()
+
 
         #Üsteki Kartlar
         gunlukHarcalama=gunlukHarcalama=self.alinan_urun_giderler()['gunlukHarcalama']
@@ -74,7 +73,12 @@ class AlinanUrunlerDashboard(QtWidgets.QWidget):
     def gunlukToplamFaturaApi(self):
         url = 'http://127.0.0.1:8000/api/alinan-urun/urunler/gunluk-toplam-fatura'
         response = requests.get(url)
-        deger = response.json()
+        try:
+            deger = response.json()
+        except ValueError:
+            print("API boş veya geçersiz JSON döndü")
+            deger = {} 
+
         return deger
     
     
