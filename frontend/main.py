@@ -26,30 +26,6 @@ class Ui_MainWindow(object):
         self.statusbar = QtWidgets.QStatusBar(MainWindow)
         self.statusbar.setObjectName("statusbar")
         MainWindow.setStatusBar(self.statusbar)
-        self.dockWidget = QtWidgets.QDockWidget(MainWindow)
-        self.dockWidget.setEnabled(True)
-        self.dockWidget.setMinimumSize(QtCore.QSize(200, 42))
-        font = QtGui.QFont()
-        font.setKerning(True)
-        self.dockWidget.setFont(font)
-        self.dockWidget.setFeatures(QtWidgets.QDockWidget.DockWidgetMovable)
-        self.dockWidget.setObjectName("dockWidget")
-        self.dockWidgetContents = QtWidgets.QWidget()
-        self.dockWidgetContents.setObjectName("dockWidgetContents")
-        self.pushButton = QtWidgets.QPushButton(self.dockWidgetContents)
-        self.pushButton.setGeometry(QtCore.QRect(10, 80, 191, 61))
-        self.pushButton.setObjectName("pushButton")
-        self.urun_ekleme_btn = QtWidgets.QPushButton(self.dockWidgetContents)
-        self.urun_ekleme_btn.setGeometry(QtCore.QRect(10, 150, 191, 61))
-        self.urun_ekleme_btn.setObjectName("urun_ekleme_btn")
-        self.alinan_urunler_btn = QtWidgets.QPushButton(self.dockWidgetContents)
-        self.alinan_urunler_btn.setGeometry(QtCore.QRect(10, 220, 191, 61))
-        self.alinan_urunler_btn.setObjectName("alinan_urunler_btn")
-        self.alinan_urunler_btn_2 = QtWidgets.QPushButton(self.dockWidgetContents)
-        self.alinan_urunler_btn_2.setGeometry(QtCore.QRect(10, 290, 191, 61))
-        self.alinan_urunler_btn_2.setObjectName("alinan_urunler_btn_2")
-        self.dockWidget.setWidget(self.dockWidgetContents)
-        MainWindow.addDockWidget(QtCore.Qt.DockWidgetArea(1), self.dockWidget)
 
         self.retranslateUi(MainWindow)
         QtCore.QMetaObject.connectSlotsByName(MainWindow)
@@ -57,11 +33,6 @@ class Ui_MainWindow(object):
     def retranslateUi(self, MainWindow):
         _translate = QtCore.QCoreApplication.translate
         MainWindow.setWindowTitle(_translate("MainWindow", "MainWindow"))
-        self.dockWidget.setWindowTitle(_translate("MainWindow", "Menu"))
-        self.pushButton.setText(_translate("MainWindow", "Ürün Ekleme"))
-        self.urun_ekleme_btn.setText(_translate("MainWindow", "Ürün Ekleme"))
-        self.alinan_urunler_btn.setText(_translate("MainWindow", "Ürün Ekleme"))
-        self.alinan_urunler_btn_2.setText(_translate("MainWindow", "Ürün Ekleme"))
 
 
 if __name__ == "__main__":
