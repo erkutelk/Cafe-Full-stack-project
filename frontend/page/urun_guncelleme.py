@@ -120,7 +120,7 @@ class urunGuncelleme(QtWidgets.QWidget):
             self.resim_label.setPixmap(pixmap)
 
     def kaydetButon(self, ID):
-        url = f'http://127.0.0.1:8000/api/updata/{ID}'
+        url = f'http://127.0.0.1:8000/api/update/{ID}'
 
         data = {
             'isim': self.isim.toPlainText(),
@@ -128,6 +128,7 @@ class urunGuncelleme(QtWidgets.QWidget):
             'durum': str(self.durum_radio.isChecked()).lower(),
             'kategori_id': self.kategori_combo.currentData()
         }
+        print(data)
 
         files = None
         if self.resim_path:#Eğer dosya varsa 
