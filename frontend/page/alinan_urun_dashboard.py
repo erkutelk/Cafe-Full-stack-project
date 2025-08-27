@@ -1,61 +1,106 @@
 import sys
 from PyQt5 import QtWidgets, QtCore, QtGui
 import requests
+
 class AlinanUrunlerDashboard(QtWidgets.QWidget):
-    PENCERE_ISMI='Alınan Ürünler Dashboard'
-    PENCERE_BOYUT=(100, 100, 800, 400)
+    PENCERE_ISMI = 'Alınan Ürünler Dashboard'
+    PENCERE_BOYUT = (100, 100, 1000, 600)
 
     def __init__(self, item=None):
         super().__init__()
-        self.setWindowTitle(f"{AlinanUrunlerDashboard.PENCERE_ISMI}")
+        self.setWindowTitle(AlinanUrunlerDashboard.PENCERE_ISMI)
         self.setGeometry(*AlinanUrunlerDashboard.PENCERE_BOYUT)
 
+        layout = QtWidgets.QVBoxLayout(self)
 
-        #Üsteki Kartlar
-        gunlukHarcalama=gunlukHarcalama=self.alinan_urun_giderler()['gunlukHarcalama']
-        AylıkHarcanan=gunlukHarcalama=self.alinan_urun_giderler()['AylıkHarcanan']
-        ortalama=gunlukHarcalama=self.alinan_urun_giderler()['ortalama']
-        self.gunluk_card = self._create_card('Günlük Toplam', 'white', 100, 50,gunlukHarcalama)
-        self.ay_card = self._create_card('Bu Ay Toplam', 'white', 550, 50,AylıkHarcanan)
-        self.ortalama_card = self._create_card('Ortalama Harcama', 'white', 1000, 50,ortalama)
+        raporlar = self.alinan_urun_giderler()
+        cards_layout = QtWidgets.QHBoxLayout()
+        cards_layout.addWidget(self._create_summary_card("Günlük Toplam", raporlar['gunlukHarcalama']))
+        cards_layout.addWidget(self._create_summary_card("Bu Ay Toplam", raporlar['AylıkHarcanan']))
+        cards_layout.addWidget(self._create_summary_card("Ortalama Harcama", raporlar['ortalama']))
+        layout.addLayout(cards_layout)
 
+        self.table = QtWidgets.QTableWidget()
+        self.table.setColumnCount(8)
+        self.table.setHorizontalHeaderLabels([
+            "ID", "İsim", "Miktar", "Birim", "Birim Fiyat", "Toplam Fiyat", "Tarih", "Alınan Yer"
+        ])
 
-    def _create_card(self, text, renk, x, y,value_get):
-        """Üsteki Kartlar"""
-        frame = QtWidgets.QFrame(self)
-        frame.setGeometry(x-20, y, 400, 150)
-        frame.setStyleSheet(f"""background-color: {renk};border-radius: 15px;""")
+        self.table.setStyleSheet("""
+            QTableWidget {
+                background-color: #ffffff;
+                alternate-background-color: #f9f9f9;
+                gridline-color: #e0e0e0;
+                font-family: Segoe UI;
+                font-size: 13px;
+            }
+        """)
 
-        label = QtWidgets.QLabel(text, frame)
+        self.table.setAlternatingRowColors(True)
+        self.table.horizontalHeader().setStretchLastSection(True)
+        self.table.horizontalHeader().setSectionResizeMode(QtWidgets.QHeaderView.Stretch)
+        self.table.verticalHeader().setVisible(False)
+        self.table.setSelectionBehavior(QtWidgets.QTableView.SelectRows)
+        self.table.setEditTriggers(QtWidgets.QAbstractItemView.NoEditTriggers)
+
+        layout.addWidget(self.table)
+
+        self.load_data()
+
+    def _create_summary_card(self, title, value):
+        frame = QtWidgets.QFrame()
+        frame.setFixedSize(280, 120)
+        frame.setStyleSheet("""
+            QFrame {
+                background-color: #ffffff;
+                border-radius: 12px;
+                border: 1px solid #e0e0e0;
+            }
+        """)
+        vbox = QtWidgets.QVBoxLayout(frame)
+
+        label = QtWidgets.QLabel(title)
         label.setAlignment(QtCore.Qt.AlignCenter)
-        label.setGeometry(10, 10, 250, 30)
-        font = label.font()
-        font.setPointSize(12)
-        font.setBold(True)
-        label.setFont(font)
+        label.setStyleSheet("font-weight: bold; font-size: 14px; color: #333;")
 
-        value_label = QtWidgets.QLabel(f"{value_get:.3f}₺", frame)
+        value_label = QtWidgets.QLabel(f"{value:.2f} ₺")
         value_label.setAlignment(QtCore.Qt.AlignCenter)
-        value_label.setGeometry(10, 60, 180, 50)
-        font2 = value_label.font()
-        font2.setPointSize(16)
-        font2.setBold(True)
-        value_label.setFont(font2)
+        value_label.setStyleSheet("font-size: 20px; font-weight: bold; color: #0078d7;")
 
+        vbox.addWidget(label)
+        vbox.addWidget(value_label)
         return frame
-    
-            
+
+    def load_data(self):
+        url = 'http://127.0.0.1:8000/api/alinan-urun/urunler'
+        response = requests.get(url)
+        try:
+            data = response.json()
+        except ValueError:
+            print("API boş veya hatalı JSON döndü")
+            data = []
+
+        self.table.setRowCount(len(data))
+
+        for row, item in enumerate(data):
+            self.table.setItem(row, 0, QtWidgets.QTableWidgetItem(str(item.get("id", ""))))
+            self.table.setItem(row, 1, QtWidgets.QTableWidgetItem(item.get("isim", "")))
+            self.table.setItem(row, 2, QtWidgets.QTableWidgetItem(item.get("miktar", "")))
+            self.table.setItem(row, 3, QtWidgets.QTableWidgetItem(item.get("birim", "")))
+            self.table.setItem(row, 4, QtWidgets.QTableWidgetItem(item.get("birim_fiyat", "")))
+            self.table.setItem(row, 5, QtWidgets.QTableWidgetItem(item.get("toplam_fiyat", "")))
+            self.table.setItem(row, 6, QtWidgets.QTableWidgetItem(item.get("tarih", "")))
+            alinan_yer = item.get("alinan_yer", {}).get("Satici_ismi", "")
+            self.table.setItem(row, 7, QtWidgets.QTableWidgetItem(alinan_yer))
 
     def alinan_urun_giderler(self):
         import datetime
         bugun = datetime.datetime.today()
-        gunluk = bugun.strftime("%Y-%m-%d")  
+        gunluk = bugun.strftime("%Y-%m-%d")
         yil_ay = bugun.strftime("%Y-%m")
 
-        deger=self.gunlukToplamFaturaApi()
-
-        gunluk_harcanan = 0
-        aylik_harcanan = 0
+        deger = self.gunlukToplamFaturaApi()
+        gunluk_harcanan, aylik_harcanan = 0, 0
 
         for a in deger:
             if a['tarih'] == gunluk:
@@ -65,26 +110,24 @@ class AlinanUrunlerDashboard(QtWidgets.QWidget):
 
         gunler = [a for a in deger if a['tarih'].startswith(yil_ay)]
         ortalama = aylik_harcanan / len(gunler) if gunler else 0
-        raporlar={'gunlukHarcalama':round(gunluk_harcanan,2),'AylıkHarcanan':round(aylik_harcanan,2),'ortalama':round(ortalama,2)}
-        
-        return raporlar
-    
-    
+        return {
+            'gunlukHarcalama': round(gunluk_harcanan, 2),
+            'AylıkHarcanan': round(aylik_harcanan, 2),
+            'ortalama': round(ortalama, 2)
+        }
+
     def gunlukToplamFaturaApi(self):
         url = 'http://127.0.0.1:8000/api/alinan-urun/urunler/gunluk-toplam-fatura'
         response = requests.get(url)
         try:
             deger = response.json()
         except ValueError:
-            print("API boş veya geçersiz JSON döndü")
-            deger = {} 
-
+            deger = []
         return deger
-    
-    
+
 
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
-    window = AlinanUrunlerDashboard('Dashboard')
+    window = AlinanUrunlerDashboard()
     window.show()
     sys.exit(app.exec_())
