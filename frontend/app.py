@@ -17,6 +17,7 @@ class MyApp(QtWidgets.QMainWindow):
         self.urun_ekleme_btn = self._create_button('Ürün Ekleme', self.dock_container, (10, 150), self.urun_ekleme)
         self.alinanUrunler_btn = self._create_button('Alınan Ürünler', self.dock_container, (10, 220), self.alinanUrunler)
         self.alinanUrunDashboard_btn = self._create_button('Dashboard Alınan Ürünler', self.dock_container, (10, 290), self.alinanUrunDashboard)
+        self.siparis = self._create_button('Sipariş', self.dock_container, (10, 290), self.siparis_page)
 
     def _create_button(self, text, parent, konum, callback):
         button = QtWidgets.QPushButton(text, parent)
@@ -51,6 +52,11 @@ class MyApp(QtWidgets.QMainWindow):
     def alinanUrunDashboard(self):
         from page.alinan_urun_dashboard import AlinanUrunlerDashboard
         page = AlinanUrunlerDashboard()
+        self.setCentralWidget(page)
+
+    def siparis_page(self):
+        from page.masa_secme_dashboard import MasaSecme
+        page=MasaSecme()
         self.setCentralWidget(page)
 
     

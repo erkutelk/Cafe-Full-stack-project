@@ -1,8 +1,14 @@
 from django.urls import path
-from .views import siparis_list,masaOlustur,siparisOlustur
+from .views import siparis_list,masaOlustur,siparisOlustur,MasaList,MasaDelete,MasaUpdata
 
 urlpatterns = [
-    path('siparis/', siparis_list),
+    path('masa-list/', MasaList),
+    path('masa-delete/<int:id>', MasaDelete),
+    path('masa-update/<int:id>',MasaUpdata ),
     path('masa-olustur/', masaOlustur),
+
+
+
+    path('siparis-kalemi/list', siparis_list),
     path('siparis-olustur/', siparisOlustur),
 ]
