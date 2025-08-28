@@ -309,7 +309,6 @@ class MasaSiparis(QtWidgets.QMainWindow):
                 "adet": qty,
                 "notlar": ""
             }
-            self.siparisi_bitir(masa_id)
             try:
                 res = requests.post(SIPARIS_KALEMI_API,json=payload)
                 if res.status_code==201:
@@ -326,14 +325,10 @@ class MasaSiparis(QtWidgets.QMainWindow):
             msg += "Eklenemeyen ürünler:\n" + "\n".join(failed_items)
         QtWidgets.QMessageBox.information(self,"Sipariş Durumu",msg)
         self.clear_order()
+        self.load_siparis_for_table(masa_id)  # Sipariş özetini yenile
 
     def siparisi_bitir(self,siparisModelID):
-        print('value',siparisModelID)
-        if not self.selected_table:
-            QtWidgets.QMessageBox.warning(self,"Uyarı","Önce bir masa seçin.")
-            return
-        QtWidgets.QMessageBox.information(self,"Sipariş Bitti",f"Masa {self.selected_table} siparişi kapatıldı ✅")
-        self.clear_order()
+        print('Durum',siparisModelID)
 
     def apply_styles(self):
         self.setStyleSheet(r"""
