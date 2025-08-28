@@ -120,7 +120,7 @@ class MasaSiparis(QtWidgets.QMainWindow):
         # --- Yeni: Siparişi Bitir Butonu ---
         self.bitir_btn = QtWidgets.QPushButton("Siparişi Bitir")
         self.bitir_btn.setObjectName("finishBtn")
-        self.bitir_btn.clicked.connect(self.siparisi_bitir)
+        self.bitir_btn.clicked.connect(lambda: self.siparisi_bitir(self.selected_table))
         right_layout.addWidget(self.bitir_btn)
 
         main_layout.addWidget(self.right_frame)
@@ -309,6 +309,7 @@ class MasaSiparis(QtWidgets.QMainWindow):
                 "adet": qty,
                 "notlar": ""
             }
+            self.siparisi_bitir(masa_id)
             try:
                 res = requests.post(SIPARIS_KALEMI_API,json=payload)
                 if res.status_code==201:
@@ -326,7 +327,8 @@ class MasaSiparis(QtWidgets.QMainWindow):
         QtWidgets.QMessageBox.information(self,"Sipariş Durumu",msg)
         self.clear_order()
 
-    def siparisi_bitir(self):
+    def siparisi_bitir(self,siparisModelID):
+        print('value',siparisModelID)
         if not self.selected_table:
             QtWidgets.QMessageBox.warning(self,"Uyarı","Önce bir masa seçin.")
             return
