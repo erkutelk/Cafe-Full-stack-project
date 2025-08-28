@@ -330,7 +330,6 @@ class MasaSiparis(QtWidgets.QMainWindow):
         if not self.selected_table:
             QtWidgets.QMessageBox.warning(self,"Uyarı","Önce bir masa seçin.")
             return
-        # Burada backend'e PATCH/PUT isteği atabilirsin.
         QtWidgets.QMessageBox.information(self,"Sipariş Bitti",f"Masa {self.selected_table} siparişi kapatıldı ✅")
         self.clear_order()
 
