@@ -8,16 +8,21 @@ class UrunSerializer(serializers.ModelSerializer):
         fields=['id','isim','fiyat','resim','kategori']
 
 class SiparisKalemiSerializer(serializers.ModelSerializer):
-    urun=UrunSerializer(read_only=True)
-    urun_id=serializers.PrimaryKeyRelatedField(
+    urun = UrunSerializer(read_only=True)
+    urun_id = serializers.PrimaryKeyRelatedField(
         queryset=UrunModel.objects.all(),
         source='urun',
         write_only=True
     )
+    siparis_id = serializers.PrimaryKeyRelatedField(
+        queryset=Siparis_model.objects.all(),
+        source='siparis',
+        write_only=True
+    )
 
     class Meta:
-        model=SiparisKalemi_model
-        fields=['id','urun','urun_id','adet','notlar']
+        model = SiparisKalemi_model
+        fields = ['id', 'urun', 'urun_id', 'siparis_id', 'adet', 'notlar']
 
 class MasaSerializer(serializers.ModelSerializer):
     class Meta:

@@ -71,3 +71,14 @@ def siparisOlustur(request):
     except Exception as e:
         return Response({'hata':f'Sipariş oluşturulurken hata meydana geldi{e}'},status=status.HTTP_400_BAD_REQUEST)
 
+
+
+@api_view(['POST'])
+def siparisKalemiCreate(request):
+    serializer=SiparisKalemiSerializer(data=request.data)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+

@@ -4,6 +4,13 @@ from main import Ui_MainWindow
 from page.tum_urunler_page import SecondWindow
 from page.urun_ekleme_page import urunEkleme  
 
+#! pyuic5 -x main.ui -o main.py
+
+#! python manage.py flush
+# Tüm veritabanı kayıtlarını siler
+# AUTO_INCREMENT değerlerini sıfırlar
+# Test verilerini yüklemeden temiz bir veritabanı bırakmak için kullanılır
+
 class MyApp(QtWidgets.QMainWindow):
     def __init__(self):
         super().__init__()
@@ -55,8 +62,8 @@ class MyApp(QtWidgets.QMainWindow):
         self.setCentralWidget(page)
 
     def siparis_page(self):
-        from page.masa_secme_dashboard import MasaSecme
-        page=MasaSecme()
+        from page.masaya_urun_ekleme_page import MasaSiparis
+        page=MasaSiparis()
         self.setCentralWidget(page)
 
     
