@@ -26,7 +26,6 @@ def create_urun(request):
         return Response({'hata':hata},status=status.HTTP_400_BAD_REQUEST)
     
     serializer = UrunSerializer(data=request.data)
-    print(serializer.initial_data)
     if serializer.is_valid():
         serializer.save()
         return Response(serializer.data, status=status.HTTP_201_CREATED)

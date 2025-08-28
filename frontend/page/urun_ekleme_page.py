@@ -1,47 +1,134 @@
-from PyQt5 import QtWidgets, QtGui
+from PyQt5 import QtWidgets, QtGui, QtCore
 import requests
 
 class urunEkleme(QtWidgets.QWidget):
     def __init__(self):
         super().__init__()
 
-        self.setWindowTitle("Ürünler")
-        self.setGeometry(500, 500, 500, 550)
+        self.setWindowTitle("Menü Ekle")
+        self.setGeometry(500, 100, 500, 650)
+        self.setStyleSheet("background-color: #f8f9fa; font-family: 'Segoe UI';")
+
+        self.setWindowFlags(QtCore.Qt.Window | QtCore.Qt.WindowCloseButtonHint)
+        self.setFixedSize(500, 650)  # Pencereyi sabit boyutta yapar
+
+        main_layout = QtWidgets.QVBoxLayout(self)
+        main_layout.setContentsMargins(30, 30, 30, 30)
+        main_layout.setSpacing(20)
+
+        # Başlık
+        header = QtWidgets.QLabel("Yeni Ürün Ekle")
+        header.setStyleSheet("font-size: 28px; font-weight: bold; color: #333;")
+        header.setAlignment(QtCore.Qt.AlignCenter)
+        main_layout.addWidget(header)
 
         # Ürün ismi
-        self.isim_edit = QtWidgets.QTextEdit(self)
+        self.isim_edit = QtWidgets.QLineEdit()
         self.isim_edit.setPlaceholderText("Ürün ismini girin")
-        self.isim_edit.setGeometry(50, 50, 400, 50)
+        self.isim_edit.setFixedHeight(40)
+        self.isim_edit.setStyleSheet("""
+            QLineEdit {
+                padding-left: 12px;
+                border-radius: 10px;
+                border: 1px solid #ccc;
+                font-size: 14px;
+                background-color: white;
+            }
+            QLineEdit:focus {
+                border: 2px solid #38d9a9;
+            }
+        """)
+        main_layout.addWidget(self.isim_edit)
 
         # Fiyat
-        self.fiyat_edit = QtWidgets.QTextEdit(self)
+        self.fiyat_edit = QtWidgets.QLineEdit()
         self.fiyat_edit.setPlaceholderText("Fiyatını girin")
-        self.fiyat_edit.setGeometry(50, 120, 400, 50)
+        self.fiyat_edit.setFixedHeight(40)
+        self.fiyat_edit.setStyleSheet("""
+            QLineEdit {
+                padding-left: 12px;
+                border-radius: 10px;
+                border: 1px solid #ccc;
+                font-size: 14px;
+                background-color: white;
+            }
+            QLineEdit:focus {
+                border: 2px solid #38d9a9;
+            }
+        """)
+        main_layout.addWidget(self.fiyat_edit)
 
         # Durum
-        self.durum_radio = QtWidgets.QRadioButton("Aktif", self)
-        self.durum_radio.setGeometry(50, 190, 100, 30)
+        durum_layout = QtWidgets.QHBoxLayout()
+        self.durum_radio = QtWidgets.QRadioButton("Aktif")
+        self.durum_radio.setStyleSheet("font-size: 14px;")
+        durum_layout.addWidget(self.durum_radio)
+        durum_layout.addStretch()
+        main_layout.addLayout(durum_layout)
 
-        # Kategori ComboBox
-        self.kategori_combo = QtWidgets.QComboBox(self)
-        self.kategori_combo.setGeometry(50, 230, 200, 30)
+        # Kategori
+        self.kategori_combo = QtWidgets.QComboBox()
+        self.kategori_combo.setFixedHeight(40)
+        self.kategori_combo.setStyleSheet("""
+            QComboBox {
+                border-radius: 10px;
+                border: 1px solid #ccc;
+                padding-left: 10px;
+                font-size: 14px;
+                background-color: white;
+            }
+            QComboBox:focus {
+                border: 2px solid #38d9a9;
+            }
+        """)
         self.load_categories()
+        main_layout.addWidget(self.kategori_combo)
 
-        # Resim seç butonu
-        self.resim_button = QtWidgets.QPushButton("Resim Seç", self)
-        self.resim_button.setGeometry(50, 270, 100, 30)
+        # Resim seç
+        self.resim_button = QtWidgets.QPushButton("Resim Seç")
+        self.resim_button.setFixedHeight(40)
+        self.resim_button.setStyleSheet("""
+            QPushButton {
+                background-color: #38d9a9;
+                color: white;
+                font-weight: bold;
+                border-radius: 10px;
+            }
+            QPushButton:hover {
+                background-color: #20c997;
+            }
+        """)
         self.resim_button.clicked.connect(self.select_image)
-        self.resim_path = None
+        main_layout.addWidget(self.resim_button)
 
-        # Resim göstermek için QLabel
-        self.resim_label = QtWidgets.QLabel(self)
-        self.resim_label.setGeometry(50, 310, 200, 200)
+        # Resim önizleme
+        self.resim_label = QtWidgets.QLabel()
+        self.resim_label.setFixedSize(250, 250)
+        self.resim_label.setStyleSheet("border: 1px solid #ccc; border-radius: 10px; background-color: #fff;")
+        self.resim_label.setAlignment(QtCore.Qt.AlignCenter)
         self.resim_label.setScaledContents(True)
+        main_layout.addWidget(self.resim_label, alignment=QtCore.Qt.AlignCenter)
 
         # Gönder butonu
-        self.gonder_button = QtWidgets.QPushButton("Gönder", self)
-        self.gonder_button.setGeometry(50, 520, 100, 30)
+        self.gonder_button = QtWidgets.QPushButton("Gönder")
+        self.gonder_button.setFixedHeight(45)
+        self.gonder_button.setStyleSheet("""
+            QPushButton {
+                background-color: #38d9a9;
+                color: white;
+                font-weight: bold;
+                font-size: 16px;
+                border-radius: 12px;
+            }
+            QPushButton:hover {
+                background-color: #20c997;
+            }
+            QPushButton:pressed {
+                background-color: #12b886;
+            }
+        """)
         self.gonder_button.clicked.connect(self.test_post)
+        main_layout.addWidget(self.gonder_button)
 
     def load_categories(self):
         url = 'http://127.0.0.1:8000/api/kategori/'
@@ -58,47 +145,44 @@ class urunEkleme(QtWidgets.QWidget):
         if path:
             self.resim_path = path
             pixmap = QtGui.QPixmap(path)
-            self.resim_label.setPixmap(pixmap)  
+            self.resim_label.setPixmap(pixmap)
             print("Seçilen resim:", self.resim_path)
 
     def test_post(self):
-        isim = self.isim_edit.toPlainText()
-        fiyat = self.fiyat_edit.toPlainText() or '100'
+        isim = self.isim_edit.text()
+        fiyat = self.fiyat_edit.text() or '100'
         durum = self.durum_radio.isChecked()
         kategori_id = self.kategori_combo.currentData()
 
-        if not self.resim_path:
-            print("Lütfen bir resim seçin!")
+        if not hasattr(self, "resim_path") or not self.resim_path:
+            QtWidgets.QMessageBox.warning(self, "Hata", "Lütfen bir resim seçin!")
             return
 
         url = 'http://127.0.0.1:8000/api/create/'
-
         data = {
             'isim': isim,
             'fiyat': fiyat,
             'kategori_id': kategori_id,
             'durum': str(durum).lower()
         }
-
         files = {"resim": open(self.resim_path, "rb")}
+        try:
+            response = requests.post(url, data=data, files=files)
+            print(response.json())
+            self.clear_form()
+        except Exception as e:
+            QtWidgets.QMessageBox.warning(self, "Hata", f"Veri gönderilemedi: {e}")
 
-        response = requests.post(url, data=data, files=files)
-    
-        self.text_post_clear()
-
-
-        print(response.json())
-
-
-
-    def text_post_clear(self):
+    def clear_form(self):
         self.isim_edit.clear()
         self.fiyat_edit.clear()
         self.durum_radio.setChecked(False)
         self.kategori_combo.setCurrentIndex(0)
+        self.resim_label.clear()
+        self.resim_path = None
 
 
-if __name__=='__main__':
+if __name__ == '__main__':
     app = QtWidgets.QApplication([])
     window = urunEkleme()
     window.show()
