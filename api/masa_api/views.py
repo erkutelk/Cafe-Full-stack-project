@@ -51,7 +51,8 @@ def siparis_list(request):
 
 @api_view(['POST'])
 def siparisCreate(request):
-    serializer=Siparis_model(data=request.data)
+    """Müşteri masaya otruduğunda sipariş olulturmamaız gerekiyor"""
+    serializer = SiparisSerializer(data=request.data)
     if serializer.is_valid():
         serializer.save()
         return Response(serializer.data, status=status.HTTP_201_CREATED)

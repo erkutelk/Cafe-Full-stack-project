@@ -298,6 +298,7 @@ class MasaSiparis(QtWidgets.QMainWindow):
             return
 
         masa_id = self.selected_table
+        self.siparis_olustur(masa_id)
         success_items = []
         failed_items = []
         for data in self.order_items.values():
@@ -329,6 +330,19 @@ class MasaSiparis(QtWidgets.QMainWindow):
 
     def siparisi_bitir(self,siparisModelID):
         print('Durum',siparisModelID)
+
+
+    def siparis_olustur(self,masa_id):
+        """Masa Ekledikten sonra sipariş eklememiz gerkiyor, müşteri hangi ürünü sipariş ediyor onu bilmemizi sağlar"""
+        try:
+            url='http://127.0.0.1:8000/api/siparis-olusturma/siparis-olustur/siparis-create'
+            data={
+                "tamamlandi":True,
+                "masa_id":masa_id
+                }
+            requests.post(url=url,data=data)
+        except Exception as e:
+            print("Hata",e)
 
     def apply_styles(self):
         self.setStyleSheet(r"""
