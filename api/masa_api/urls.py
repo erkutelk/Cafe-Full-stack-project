@@ -11,7 +11,6 @@ urlpatterns = [
 
     path('siparis-kalemi/list', views.siparis_list),
     path('siparis-kalemi/create',views.siparisKalemiCreate),
-    path('siparis-olustur/', views.siparisOlustur),
     
     path('siparis-olustur/siparis-create', views.siparisOlustur),
 

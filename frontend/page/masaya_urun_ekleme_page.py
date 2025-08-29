@@ -7,6 +7,8 @@ URUN_API = "http://127.0.0.1:8000/api/list/"
 SIPARIS_KALEMI_API = "http://127.0.0.1:8000/api/siparis-olusturma/siparis-kalemi/create"
 SIPARIS_LIST_API = "http://127.0.0.1:8000/api/siparis-olusturma/siparis-kalemi/list"
 
+
+SIPARIS_OLUSTUR_URL='http://127.0.0.1:8000/api/siparis-olusturma/siparis-olustur/siparis-create'
 class MasaSiparis(QtWidgets.QMainWindow):
     def __init__(self):
         super().__init__()
@@ -363,7 +365,7 @@ class MasaSiparis(QtWidgets.QMainWindow):
     def siparis_olustur(self,masa_id):
         """Masa Ekledikten sonra sipariş eklememiz gerkiyor, müşteri hangi ürünü sipariş ediyor onu bilmemizi sağlar"""
         try:
-            url='http://127.0.0.1:8000/api/siparis-olusturma/siparis-olustur/siparis-create'
+            url=SIPARIS_OLUSTUR_URL
             data={
                 "tamamlandi":False,
                 "masa_id":masa_id
