@@ -49,18 +49,6 @@ def siparis_list(request):
     serializer =SiparisSerializer(menu, many=True)
     return Response(serializer.data)
 
-@api_view(['POST'])
-def siparisCreate(request):
-    """Müşteri masaya otruduğunda sipariş olulturmamaız gerekiyor"""
-    serializer = SiparisSerializer(data=request.data)
-    if serializer.is_valid():
-        serializer.save()
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
-    
-    return Response({'hata':f'Masa eklenirken hata meydana geldi{serializer.data}'},status=status.HTTP_400_BAD_REQUEST)
-
-
-
 
 @api_view(['POST'])
 def siparisOlustur(request):
