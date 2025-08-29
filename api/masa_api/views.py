@@ -82,4 +82,25 @@ def siparisKalemiCreate(request):
         return Response(serializer.data, status=status.HTTP_201_CREATED)
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
+@api_view(['POST'])
+def siparisTamamla(request, id):
+    try:
+        # Masaya ait aktif sipariş var mı?
+        siparis = Siparis_model.objects.filter(masa_id=id, tamamlandi=False).first()
+        if not siparis:
+            return Response({'Hata': 'Aktif sipariş bulunamadı'}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Siparişi tamamen sil
+        siparis.delete()
+
+        # Masayı boş hale getir
+        masa = Masa_model.objects.get(pk=id)
+        masa.durum = False  # False → Masa boş
+        masa.save()
+
+        return Response({'Mesaj': f"Masa {masa.masaNumarası} boşaltıldı ve sipariş silindi"},
+                        status=status.HTTP_200_OK)
+    except Exception as e:
+        return Response({"hata": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
 
