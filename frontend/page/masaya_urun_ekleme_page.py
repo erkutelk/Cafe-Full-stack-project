@@ -162,11 +162,16 @@ class MasaSiparis(QtWidgets.QMainWindow):
             data = res.json()
             for i, masa in enumerate(data):
                 masa_info = masa.get("masa", {})
+                    
                 btn = QtWidgets.QPushButton(f"Masa {masa_info.get('masaNumarası',i+1)}")
                 btn.setCheckable(True)
                 btn.clicked.connect(self.on_table_clicked)
                 btn.setProperty("masa_id", masa_info.get("id",i+1))
                 btn.setFixedSize(80,60)
+                if masa.get('durum')==True:
+                    btn.setStyleSheet('background-color:#ACF213;')
+                else:
+                    btn.setStyleSheet('background-color:#F20707;')
                 row, col = divmod(i,3)
                 self.table_grid.addWidget(btn,row,col)
         except Exception as e:
@@ -328,8 +333,31 @@ class MasaSiparis(QtWidgets.QMainWindow):
         self.clear_order()
         self.load_siparis_for_table(masa_id)  # Sipariş özetini yenile
 
-    def siparisi_bitir(self,siparisModelID):
-        print('Durum',siparisModelID)
+    def siparisi_bitir(self, masa_id):
+        "Masada sipariş veren müşterinin siparişi tamamlandığında burası masaya boşaltıcak "
+        if not masa_id:
+            QtWidgets.QMessageBox.warning(self, "Uyarı", "Lütfen önce masa seçin.")
+            return
+        try:
+            
+            url = f"http://127.0.0.1:8000/api/siparis-olusturma/siparis-kapat/{masa_id}"
+            res = requests.post(url)
+            if res.status_code == 200:
+                data = res.json()
+                print(data)
+                QtWidgets.QMessageBox.information(self, "Başarılı", data.get("Mesaj", "Sipariş kapatıldı."))
+                self.clear_order()
+                self.selected_table = None
+                self.selected_table_label.setText("Seçili Masa: -")
+                # Masaları güncelle (boş/dolu durumu değişmiş olur)
+                self.load_masa_api()
+            else:
+                QtWidgets.QMessageBox.critical(self, "Hata", f"Sipariş kapatılamadı!\n{res.text}")
+                print(res.text)
+        except Exception as e:
+            QtWidgets.QMessageBox.critical(self, "Hata", f"Bağlantı hatası: {e}")
+            print(e)
+
 
 
     def siparis_olustur(self,masa_id):
@@ -337,7 +365,7 @@ class MasaSiparis(QtWidgets.QMainWindow):
         try:
             url='http://127.0.0.1:8000/api/siparis-olusturma/siparis-olustur/siparis-create'
             data={
-                "tamamlandi":True,
+                "tamamlandi":False,
                 "masa_id":masa_id
                 }
             requests.post(url=url,data=data)
