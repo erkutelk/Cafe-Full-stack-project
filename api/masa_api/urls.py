@@ -11,6 +11,7 @@ urlpatterns = [
     path('siparis-kalemi/create',views.siparisKalemiCreate),
     
     path('siparis-olustur/siparis-create', views.siparisOlustur),
+    path('siparis/<int:id>',views.SiparisGet),
 
     path('siparis-kapat/<int:id>',views.siparisTamamla)
 ]

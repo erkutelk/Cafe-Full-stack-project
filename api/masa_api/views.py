@@ -50,6 +50,17 @@ def siparis_list(request):
     return Response(serializer.data)
 
 
+@api_view(['GET'])
+def SiparisGet(request,id):
+#ID değerlerine göre sipariş bilgisini alma
+    try:
+        urunler=Siparis_model.objects.get(pk=id)
+        serializer=SiparisSerializer(urunler)
+        return Response(serializer.data)
+    except:
+        return Response({'error':"Eşleşen kayıt bulunamadı"},status=status.HTTP_404_NOT_FOUND)
+
+
 @api_view(['POST'])
 def siparisOlustur(request):
     try:
