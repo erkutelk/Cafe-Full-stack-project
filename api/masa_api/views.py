@@ -21,14 +21,7 @@ def MasaList(request):
     serializer =MasaSerializer(menu, many=True)
     return Response(serializer.data)
 
-@api_view(['DELETE'])
-def MasaDelete(request,id):
-    try:
-        masa=Masa_model.objects.get(pk=id)
-        masa.delete()
-        return Response({'mesaj':'Masa başarıyla silindi'})
-    except masa.DoesNotExist:
-        return Response({'hata':'Kayıt bulunamadı'},status=status.HTTP_400_BAD_REQUEST)
+
 
 
 @api_view(['PUT'])

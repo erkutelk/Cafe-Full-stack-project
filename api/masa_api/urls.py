@@ -3,7 +3,6 @@ from masa_api import views
 
 urlpatterns = [
     path('masa-list/', views.MasaList),
-    path('masa-delete/<int:id>', views.MasaDelete),
     path('masa-update/<int:id>',views.MasaUpdata ),
     path('masa-olustur/', views.masaOlustur),
 
