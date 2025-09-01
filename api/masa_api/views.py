@@ -57,6 +57,9 @@ def siparisKalemiCreate(request):
         return Response(serializer.data, status=status.HTTP_201_CREATED)
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
+
+
+
 @api_view(['POST'])
 def siparisTamamla(request, id):
     try:
@@ -90,6 +93,9 @@ def siparis_list(request):
 @api_view(['GET'])
 def SiparisGet(request, id):
     aktif_siparisler = Siparis_model.objects.filter(masa_id=id, tamamlandi=False)
+    if not aktif_siparisler.exists():
+        return Response([], status=status.HTTP_200_OK)
     serializer = SiparisSerializer(aktif_siparisler, many=True)
     return Response(serializer.data)
+
     
