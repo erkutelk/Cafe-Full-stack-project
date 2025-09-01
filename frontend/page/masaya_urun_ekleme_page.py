@@ -195,9 +195,9 @@ class MasaSiparis(QtWidgets.QMainWindow):
             self.selected_table_label.setText(f"Seçili Masa: {masa_id}")
 
             aktif_siparis = self.siparis_kontrol(masa_id)
-            if not aktif_siparis:
-                self.siparis_olustur(masa_id)
-                print("Yeni sipariş oluşturuldu.")
+            # if not aktif_siparis:
+            #     self.siparis_olustur(masa_id)
+            #     print("Yeni sipariş oluşturuldu.")
             self.load_siparis_for_table(masa_id)
         else:
             self.selected_table = None
@@ -331,11 +331,10 @@ class MasaSiparis(QtWidgets.QMainWindow):
         aktif_siparis = self.siparis_kontrol(masa_id)
 
         if not aktif_siparis:
-            self.siparis_olustur(masa_id)
-            print("Yeni sipariş oluşturuldu.")
-        else:
-            # zaten aktif sipariş var
-            print("Bu masada aktif sipariş var, yenisi oluşturulamaz!")
+            aktif_siparis = self.siparis_olustur(masa_id)   # <-- ID’yi al
+            if not aktif_siparis:
+                QtWidgets.QMessageBox.critical(self, "Hata", "Sipariş oluşturulamadı!")
+                return
 
         
         if not self.selected_table:
@@ -410,20 +409,23 @@ class MasaSiparis(QtWidgets.QMainWindow):
             print('Masa durumu',e)
 
 
-    def siparis_olustur(self,masa_id):
-        """Masa Ekledikten sonra sipariş eklememiz gerkiyor, müşteri hangi ürünü sipariş ediyor onu bilmemizi sağlar"""
+    def siparis_olustur(self, masa_id):
         try:
-            url=SIPARIS_OLUSTUR_URL
-            data={
-                "tamamlandi":False,
-                "masa_id":masa_id
-                }
-            response=requests.post(url=url,data=data)
-            self.masayiAktifHaleGetir(masa_id,True)
-            print(response.json())
-            
+            url = SIPARIS_OLUSTUR_URL
+            data = {
+                "tamamlandi": False,
+                "masa_id": masa_id
+            }
+            response = requests.post(url=url, data=data)
+            response.raise_for_status()
+            siparis = response.json()
+            self.masayiAktifHaleGetir(masa_id, True)
+            print("Yeni sipariş:", siparis)
+            return siparis.get("id")   # <-- sipariş id'yi geri döndür
         except Exception as e:
-            print("Hata",e)
+            print("Hata", e)
+            return None
+
 
     def apply_styles(self):
         self.setStyleSheet(r"""
