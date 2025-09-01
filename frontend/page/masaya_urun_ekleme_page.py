@@ -401,10 +401,11 @@ class MasaSiparis(QtWidgets.QMainWindow):
     def masayiAktifHaleGetir(self,id,durum):
         try:
             url=f'http://127.0.0.1:8000/api/siparis-olusturma/masa-update/{id}'
-            data={
-                'durum':durum
-            }
+            data={"masaNumarası":id,
+                 "durum":str(durum).lower()}
+            
             requests.put(url,data=data)
+
         except Exception as e:
             print('Masa durumu',e)
 
