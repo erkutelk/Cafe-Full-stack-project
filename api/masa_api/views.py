@@ -96,3 +96,4 @@ def SiparisGet(request,id):
         return Response(serializer.data)
     except:
         return Response({'error':"Eşleşen kayıt bulunamadı"},status=status.HTTP_404_NOT_FOUND)
+    
