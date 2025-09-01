@@ -35,23 +35,7 @@ def MasaUpdata(request,id):
 
 
 
-@api_view(['GET'])
-# Müşteri bir daha sipariş vermek istediğinde bunu kullanıyoruz
-def siparis_list(request):
-    menu = Siparis_model.objects.all()
-    serializer =SiparisSerializer(menu, many=True)
-    return Response(serializer.data)
 
-
-@api_view(['GET'])
-def SiparisGet(request,id):
-#ID değerlerine göre sipariş bilgisini alma
-    try:
-        urunler=Siparis_model.objects.get(pk=id)
-        serializer=SiparisSerializer(urunler)
-        return Response(serializer.data)
-    except:
-        return Response({'error':"Eşleşen kayıt bulunamadı"},status=status.HTTP_404_NOT_FOUND)
 
 
 @api_view(['POST'])
@@ -63,7 +47,6 @@ def siparisOlustur(request):
             return Response(serializer.data, status=status.HTTP_201_CREATED)
     except Exception as e:
         return Response({'hata':f'Sipariş oluşturulurken hata meydana geldi{e}'},status=status.HTTP_400_BAD_REQUEST)
-
 
 
 @api_view(['POST'])
@@ -96,3 +79,20 @@ def siparisTamamla(request, id):
         return Response({"hata": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
 
+@api_view(['GET'])
+# Müşteri bir daha sipariş vermek istediğinde bunu kullanıyoruz
+def siparis_list(request):
+    menu = Siparis_model.objects.all()
+    serializer =SiparisSerializer(menu, many=True)
+    return Response(serializer.data)
+
+
+@api_view(['GET'])
+def SiparisGet(request,id):
+#ID değerlerine göre sipariş bilgisini alma
+    try:
+        urunler=Siparis_model.objects.get(pk=id)
+        serializer=SiparisSerializer(urunler)
+        return Response(serializer.data)
+    except:
+        return Response({'error':"Eşleşen kayıt bulunamadı"},status=status.HTTP_404_NOT_FOUND)
