@@ -173,9 +173,9 @@ class MasaSiparis(QtWidgets.QMainWindow):
                 btn.setProperty("masa_id", masa_info.get("id",i+1))
                 btn.setFixedSize(80,60)
                 if masa.get('durum')==True:
-                    btn.setStyleSheet('background-color:#ACF213;')
-                else:
                     btn.setStyleSheet('background-color:#F20707;')
+                else:
+                    btn.setStyleSheet('background-color:#ACF213;')
                 row, col = divmod(i,3)
                 self.table_grid.addWidget(btn,row,col)
         except Exception as e:
