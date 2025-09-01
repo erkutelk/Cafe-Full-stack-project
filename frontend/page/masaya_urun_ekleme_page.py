@@ -387,7 +387,7 @@ class MasaSiparis(QtWidgets.QMainWindow):
                 self.clear_order()
                 self.selected_table = None
                 self.selected_table_label.setText("Seçili Masa: -")
-                self.masayiAktifHaleGetir(masa_id,False)
+                self.masayiAktifHaleGetir(masa_id,True)
                 # Masaları güncelle (boş/dolu durumu değişmiş olur)
                 self.load_masa_api()
             else:
