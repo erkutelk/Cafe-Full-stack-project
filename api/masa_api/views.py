@@ -60,23 +60,23 @@ def siparisKalemiCreate(request):
 @api_view(['POST'])
 def siparisTamamla(request, id):
     try:
-        # Masaya ait aktif sipariş var mı?
         siparis = Siparis_model.objects.filter(masa_id=id, tamamlandi=False).first()
         if not siparis:
             return Response({'Hata': 'Aktif sipariş bulunamadı'}, status=status.HTTP_400_BAD_REQUEST)
 
-        # Siparişi tamamen sil
-        siparis.delete()
+        # Silmek yerine tamamlandı işaretle
+        siparis.tamamlandi = True
+        siparis.save()
 
-        # Masayı boş hale getir
         masa = Masa_model.objects.get(pk=id)
-        masa.durum = False  # False → Masa boş
+        masa.durum = False
         masa.save()
 
-        return Response({'Mesaj': f"Masa {masa.masaNumarası} boşaltıldı ve sipariş silindi"},
+        return Response({'Mesaj': f"Masa {masa.masaNumarası} boşaltıldı ve sipariş kapatıldı"},
                         status=status.HTTP_200_OK)
     except Exception as e:
         return Response({"hata": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
 
 
 @api_view(['GET'])
@@ -88,12 +88,8 @@ def siparis_list(request):
 
 
 @api_view(['GET'])
-def SiparisGet(request,id):
-#ID değerlerine göre sipariş bilgisini alma
-    try:
-        urunler=Siparis_model.objects.get(pk=id)
-        serializer=SiparisSerializer(urunler)
-        return Response(serializer.data)
-    except:
-        return Response({'error':"Eşleşen kayıt bulunamadı"},status=status.HTTP_404_NOT_FOUND)
+def SiparisGet(request, id):
+    aktif_siparisler = Siparis_model.objects.filter(masa_id=id, tamamlandi=False)
+    serializer = SiparisSerializer(aktif_siparisler, many=True)
+    return Response(serializer.data)
     

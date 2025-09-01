@@ -9,6 +9,8 @@ SIPARIS_LIST_API = "http://127.0.0.1:8000/api/siparis-olusturma/siparis-kalemi/l
 
 
 SIPARIS_OLUSTUR_URL='http://127.0.0.1:8000/api/siparis-olusturma/siparis-olustur/siparis-create'
+SIPARIS_GET='http://127.0.0.1:8000/api/siparis-olusturma/siparis/1'
+
 class MasaSiparis(QtWidgets.QMainWindow):
     def __init__(self):
         super().__init__()
@@ -132,6 +134,7 @@ class MasaSiparis(QtWidgets.QMainWindow):
         self.load_masa_api()
         self.refresh_menu_list()
         self.apply_styles()
+        self.siparis_kontrol()
 
     def UrunlerApi(self):
         try:
@@ -203,6 +206,8 @@ class MasaSiparis(QtWidgets.QMainWindow):
             self.order_items.clear()
             for siparis in data:
                 if siparis.get("masa", {}).get("id") != masa_id:
+                    continue
+                if siparis.get("tamamlandi", True):  # TAMAMLANMIŞ siparişleri atla
                     continue
                 for kalem in siparis.get("kalemler", []):
                     urun = kalem["urun"]
@@ -296,7 +301,23 @@ class MasaSiparis(QtWidgets.QMainWindow):
         self.order_items.clear()
         self._refresh_order_table()
 
+
+    def siparis_kontrol(self):
+        #Siparişi tamamlanmayanları göster sadece 
+        try:
+            url=SIPARIS_GET
+            response=requests.get(url)
+            print(response.json())
+        except Exception as e:
+            print('hata meydana geldi',e)
+
+
+
     def confirm_order(self):
+        # Sİpariş kontrol
+        if  self.siparis_olustur(masa_id):
+            pass
+        
         if not self.selected_table:
             QtWidgets.QMessageBox.warning(self,"Uyarı","Önce bir masa seçin.")
             return
@@ -305,7 +326,6 @@ class MasaSiparis(QtWidgets.QMainWindow):
             return
 
         masa_id = self.selected_table
-        self.siparis_olustur(masa_id)
         success_items = []
         failed_items = []
         for data in self.order_items.values():
