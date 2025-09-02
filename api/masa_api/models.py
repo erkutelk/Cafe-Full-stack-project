@@ -11,6 +11,7 @@ class Siparis_model(models.Model):
     masa = models.ForeignKey(Masa_model, on_delete=models.CASCADE)
     tarih = models.DateTimeField(default=timezone.now)
     tamamlandi=models.BooleanField(default=False)
+    siparisKapatildi = models.DateTimeField(null=True)
 
 
 class SiparisKalemi_model(models.Model):

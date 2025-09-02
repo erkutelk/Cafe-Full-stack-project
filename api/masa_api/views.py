@@ -62,6 +62,7 @@ def siparisKalemiCreate(request):
 
 @api_view(['POST'])
 def siparisTamamla(request, id):
+    from datetime import datetime
     try:
         siparis = Siparis_model.objects.filter(masa_id=id, tamamlandi=False).first()
         if not siparis:
@@ -69,6 +70,7 @@ def siparisTamamla(request, id):
 
         # Silmek yerine tamamlandı işaretle
         siparis.tamamlandi = True
+        siparis.siparisKapatildi=datetime.now()
         siparis.save()
 
         masa = Masa_model.objects.get(pk=id)
