@@ -172,9 +172,9 @@ class MasaSiparis(QtWidgets.QMainWindow):
                 btn.clicked.connect(self.on_table_clicked)
                 btn.setProperty("masa_id", masa_info.get("id",i+1))
                 btn.setFixedSize(80,60)
-                if masa.get('durum')==True:
+                if masa.get('durum')==False:#BOŞ
                     btn.setStyleSheet('background-color:#F20707;')
-                else:
+                else:#DOLU
                     btn.setStyleSheet('background-color:#ACF213;')
                 row, col = divmod(i,3)
                 self.table_grid.addWidget(btn,row,col)
@@ -404,6 +404,7 @@ class MasaSiparis(QtWidgets.QMainWindow):
                  "durum":str(durum).lower()}
             
             requests.put(url,data=data)
+            self.load_masa_api()
 
         except Exception as e:
             print('Masa durumu',e)
@@ -419,7 +420,7 @@ class MasaSiparis(QtWidgets.QMainWindow):
             response = requests.post(url=url, data=data)
             response.raise_for_status()
             siparis = response.json()
-            self.masayiAktifHaleGetir(masa_id, True)
+            self.masayiAktifHaleGetir(masa_id, False)
             print("Yeni sipariş:", siparis)
             return siparis.get("id")   # <-- sipariş id'yi geri döndür
         except Exception as e:
