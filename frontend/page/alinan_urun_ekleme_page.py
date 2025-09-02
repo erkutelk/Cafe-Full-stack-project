@@ -8,7 +8,7 @@ class AlinanUrunler(QtWidgets.QWidget):
     PENCERE_ISMI=' '
     PENCERE_BOYUT=(600,100,800,600)
 
-    ALINAN_YER_LISTE_URL='http://127.0.0.1:8000/api/alinan-urun/urunler/alinanyer/list'
+    ALINAN_YER_LISTE_URL='http://127.0.0.1:8000/api/alinan-urun//urunler/alinanyer/list'
     ALINAN_URUN_OLUSUTRMA_URL='http://127.0.0.1:8000/api/alinan-urun/urunler/create'
 
 
