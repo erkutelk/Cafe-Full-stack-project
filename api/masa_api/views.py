@@ -23,7 +23,6 @@ def MasaList(request):
 
 
 
-
 @api_view(['PUT'])
 def MasaUpdata(request,id):
     masa=Masa_model.objects.get(pk=id)
