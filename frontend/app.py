@@ -21,9 +21,8 @@ class MyApp(QtWidgets.QMainWindow):
         
         self.dock_container = self.dockWidgetOlusturma()#Dockun içine bunları koymak için kullanılır
         self.tum_urunler_btn = self._create_button('Tüm Ürünler', self.dock_container, (10, 80), self.tum_urunler)
-        self.urun_ekleme_btn = self._create_button('Ürün Ekleme', self.dock_container, (10, 150), self.urun_ekleme)
-        self.alinanUrunler_btn = self._create_button('Alınan Ürünler', self.dock_container, (10, 220), self.alinanUrunler)
-        self.alinanUrunDashboard_btn = self._create_button('Dashboard Alınan Ürünler', self.dock_container, (10, 290), self.alinanUrunDashboard)
+        self.alinanUrunler_btn = self._create_button('Alınan Ürünler', self.dock_container, (10, 150), self.alinanUrunler)
+        self.alinanUrunDashboard_btn = self._create_button('Dashboard Alınan Ürünler', self.dock_container, (10, 220), self.alinanUrunDashboard)
         self.siparis = self._create_button('Sipariş', self.dock_container, (10, 290), self.siparis_page)
 
     def _create_button(self, text, parent, konum, callback):
