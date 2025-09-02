@@ -11,7 +11,7 @@ urlpatterns = [
     path('/urunler/delete/<int:id>',views.update_alinanUrun_Delete),
 
     # Alinan Yer
-    path('/urunler/alinanyer/list',views.AlinanYerGet),
+    path('urunler/alinanyer/list',views.AlinanYerGet),
     path('/urunler/alinanyer/create',views.AlinanYerPost),
     path('/urunler/alinanyer/guncelle/<int:id>',views.AlinanYerPut),
     path('/urunler/alinanyer/delete/<int:id>',views.AlinanYerDelete)
