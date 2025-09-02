@@ -21,10 +21,10 @@ class MyApp(QtWidgets.QMainWindow):
         
         self.dock_container = self.dockWidgetOlusturma()#Dockun içine bunları koymak için kullanılır
         self.tum_urunler_btn = self._create_button('Tüm Ürünler', self.dock_container, (10, 80), self.tum_urunler)
-        self.urun_ekleme_btn = self._create_button('Ürün Ekleme', self.dock_container, (10, 150), self.urun_ekleme)
-        self.alinanUrunler_btn = self._create_button('Alınan Ürünler', self.dock_container, (10, 220), self.alinanUrunler)
-        self.alinanUrunDashboard_btn = self._create_button('Dashboard Alınan Ürünler', self.dock_container, (10, 290), self.alinanUrunDashboard)
+        self.alinanUrunler_btn = self._create_button('Alınan Ürünler', self.dock_container, (10, 150), self.alinanUrunler)
+        self.alinanUrunDashboard_btn = self._create_button('Dashboard Alınan Ürünler', self.dock_container, (10, 220), self.alinanUrunDashboard)
         self.siparis = self._create_button('Sipariş', self.dock_container, (10, 290), self.siparis_page)
+        self.oncekiSiparisler_btn = self._create_button('Önceki Siparişler', self.dock_container, (10, 360), self.oncekiSiparisler)
 
     def _create_button(self, text, parent, konum, callback):
         button = QtWidgets.QPushButton(text, parent)
@@ -53,7 +53,7 @@ class MyApp(QtWidgets.QMainWindow):
 
     def alinanUrunler(self):
         from page.alinan_urun_ekleme_page import AlinanUrunler
-        AlinanUrunlerPage=AlinanUrunler()
+        AlinanUrunlerPage = AlinanUrunler()
         self.setCentralWidget(AlinanUrunlerPage)
 
     def alinanUrunDashboard(self):
@@ -64,6 +64,12 @@ class MyApp(QtWidgets.QMainWindow):
     def siparis_page(self):
         from page.masaya_urun_ekleme_page import MasaSiparis
         page=MasaSiparis()
+        self.setCentralWidget(page)
+
+
+    def oncekiSiparisler(self):
+        from page.onceki_siparisler_page import OncekiSiparisler
+        page=OncekiSiparisler()
         self.setCentralWidget(page)
 
     
