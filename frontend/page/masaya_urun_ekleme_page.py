@@ -7,6 +7,10 @@ URUN_API = "http://127.0.0.1:8000/api/list/"
 SIPARIS_KALEMI_API = "http://127.0.0.1:8000/api/siparis-olusturma/siparis-kalemi/create"
 SIPARIS_LIST_API = "http://127.0.0.1:8000/api/siparis-olusturma/siparis-kalemi/list"
 
+
+SIPARIS_OLUSTUR_URL='http://127.0.0.1:8000/api/siparis-olusturma/siparis-olustur/siparis-create'
+SIPARIS_GET='http://127.0.0.1:8000/api/siparis-olusturma/siparis/'
+
 class MasaSiparis(QtWidgets.QMainWindow):
     def __init__(self):
         super().__init__()
@@ -120,7 +124,7 @@ class MasaSiparis(QtWidgets.QMainWindow):
         # --- Yeni: Siparişi Bitir Butonu ---
         self.bitir_btn = QtWidgets.QPushButton("Siparişi Bitir")
         self.bitir_btn.setObjectName("finishBtn")
-        self.bitir_btn.clicked.connect(self.siparisi_bitir)
+        self.bitir_btn.clicked.connect(lambda: self.siparisi_bitir(self.selected_table))
         right_layout.addWidget(self.bitir_btn)
 
         main_layout.addWidget(self.right_frame)
@@ -162,11 +166,16 @@ class MasaSiparis(QtWidgets.QMainWindow):
             data = res.json()
             for i, masa in enumerate(data):
                 masa_info = masa.get("masa", {})
+                    
                 btn = QtWidgets.QPushButton(f"Masa {masa_info.get('masaNumarası',i+1)}")
                 btn.setCheckable(True)
                 btn.clicked.connect(self.on_table_clicked)
                 btn.setProperty("masa_id", masa_info.get("id",i+1))
                 btn.setFixedSize(80,60)
+                if masa.get('durum')==False:#BOŞ
+                    btn.setStyleSheet('background-color:#F20707;')
+                else:#DOLU
+                    btn.setStyleSheet('background-color:#ACF213;')
                 row, col = divmod(i,3)
                 self.table_grid.addWidget(btn,row,col)
         except Exception as e:
@@ -175,13 +184,20 @@ class MasaSiparis(QtWidgets.QMainWindow):
     def on_table_clicked(self):
         sender = self.sender()
         masa_id = sender.property("masa_id")
+        
         for i in range(self.table_grid.count()):
             w = self.table_grid.itemAt(i).widget()
             if w is not sender:
                 w.setChecked(False)
+        
         if sender.isChecked():
             self.selected_table = masa_id
             self.selected_table_label.setText(f"Seçili Masa: {masa_id}")
+
+            aktif_siparis = self.siparis_kontrol(masa_id)
+            # if not aktif_siparis:
+            #     self.siparis_olustur(masa_id)
+            #     print("Yeni sipariş oluşturuldu.")
             self.load_siparis_for_table(masa_id)
         else:
             self.selected_table = None
@@ -190,12 +206,14 @@ class MasaSiparis(QtWidgets.QMainWindow):
 
     def load_siparis_for_table(self, masa_id):
         try:
-            res = requests.get(SIPARIS_LIST_API)
+            res = requests.get(f'{SIPARIS_GET}{masa_id}')
             res.raise_for_status()
             data = res.json()
             self.order_items.clear()
             for siparis in data:
                 if siparis.get("masa", {}).get("id") != masa_id:
+                    continue
+                if siparis.get("tamamlandi", True):  # TAMAMLANMIŞ siparişleri atla
                     continue
                 for kalem in siparis.get("kalemler", []):
                     urun = kalem["urun"]
@@ -289,7 +307,36 @@ class MasaSiparis(QtWidgets.QMainWindow):
         self.order_items.clear()
         self._refresh_order_table()
 
+
+    def siparis_kontrol(self, masa_id):
+        try:
+            url = f"{SIPARIS_GET}{masa_id}"
+            response = requests.get(url)
+            data = response.json()  # bu artık bir liste
+            # tamamlanmamış siparişi bul
+            for siparis in data:
+                if not siparis.get("tamamlandi", True):
+                    return siparis["id"]
+            return None
+        except Exception as e:
+            print("Hata meydana geldi", e)
+            return None
+
+
+
+
+
     def confirm_order(self):
+        masa_id = self.selected_table
+        aktif_siparis = self.siparis_kontrol(masa_id)
+
+        if not aktif_siparis:
+            aktif_siparis = self.siparis_olustur(masa_id)   # <-- ID’yi al
+            if not aktif_siparis:
+                QtWidgets.QMessageBox.critical(self, "Hata", "Sipariş oluşturulamadı!")
+                return
+
+        
         if not self.selected_table:
             QtWidgets.QMessageBox.warning(self,"Uyarı","Önce bir masa seçin.")
             return
@@ -297,14 +344,13 @@ class MasaSiparis(QtWidgets.QMainWindow):
             QtWidgets.QMessageBox.warning(self,"Uyarı","Sepet boş.")
             return
 
-        masa_id = self.selected_table
         success_items = []
         failed_items = []
         for data in self.order_items.values():
             menu = data['menu']
             qty = data['qty']
             payload = {
-                "siparis_id": masa_id,
+                "siparis_id": aktif_siparis,
                 "urun_id": menu["id"],
                 "adet": qty,
                 "notlar": ""
@@ -325,13 +371,62 @@ class MasaSiparis(QtWidgets.QMainWindow):
             msg += "Eklenemeyen ürünler:\n" + "\n".join(failed_items)
         QtWidgets.QMessageBox.information(self,"Sipariş Durumu",msg)
         self.clear_order()
+        self.load_siparis_for_table(masa_id)  # Sipariş özetini yenile
 
-    def siparisi_bitir(self):
-        if not self.selected_table:
-            QtWidgets.QMessageBox.warning(self,"Uyarı","Önce bir masa seçin.")
+    def siparisi_bitir(self, masa_id):
+        if not masa_id:
+            QtWidgets.QMessageBox.warning(self, "Uyarı", "Lütfen önce masa seçin.")
             return
-        QtWidgets.QMessageBox.information(self,"Sipariş Bitti",f"Masa {self.selected_table} siparişi kapatıldı ✅")
-        self.clear_order()
+        try:
+            url = f"http://127.0.0.1:8000/api/siparis-olusturma/siparis-kapat/{masa_id}"
+            res = requests.post(url)
+            if res.status_code == 200:
+                data = res.json()
+                QtWidgets.QMessageBox.information(self, "Başarılı", data.get("Mesaj", "Sipariş kapatıldı."))
+                self.clear_order()
+                self.selected_table = None
+                self.selected_table_label.setText("Seçili Masa: -")
+                self.masayiAktifHaleGetir(masa_id,True)
+                # Masaları güncelle (boş/dolu durumu değişmiş olur)
+                self.load_masa_api()
+            else:
+                print(res.text)
+                QtWidgets.QMessageBox.critical(self, "Hata", f"Sipariş kapatılamadı!\n{res.text}")
+        except Exception as e:
+            QtWidgets.QMessageBox.critical(self, "Hata", f"Bağlantı hatası: {e}")
+
+
+
+    def masayiAktifHaleGetir(self,id,durum):
+        try:
+            url=f'http://127.0.0.1:8000/api/siparis-olusturma/masa-update/{id}'
+            data={"masaNumarası":id,
+                 "durum":str(durum).lower()}
+            
+            requests.put(url,data=data)
+            self.load_masa_api()
+
+        except Exception as e:
+            print('Masa durumu',e)
+
+
+    def siparis_olustur(self, masa_id):
+        try:
+            url = SIPARIS_OLUSTUR_URL
+            data = {
+                "tamamlandi": False,
+                "masa_id": masa_id
+            }
+            response = requests.post(url=url, data=data)
+            response.raise_for_status()
+            siparis = response.json()
+            self.masayiAktifHaleGetir(masa_id, False)
+            print("Yeni sipariş:", siparis)
+            return siparis.get("id")   # <-- sipariş id'yi geri döndür
+        except Exception as e:
+            print("Hata", e)
+            return None
+
 
     def apply_styles(self):
         self.setStyleSheet(r"""

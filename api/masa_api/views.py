@@ -21,14 +21,6 @@ def MasaList(request):
     serializer =MasaSerializer(menu, many=True)
     return Response(serializer.data)
 
-@api_view(['DELETE'])
-def MasaDelete(request,id):
-    try:
-        masa=Masa_model.objects.get(pk=id)
-        masa.delete()
-        return Response({'mesaj':'Masa başarıyla silindi'})
-    except masa.DoesNotExist:
-        return Response({'hata':'Kayıt bulunamadı'},status=status.HTTP_400_BAD_REQUEST)
 
 
 @api_view(['PUT'])
@@ -41,22 +33,6 @@ def MasaUpdata(request,id):
     return Response({'hata':'Hata Meydana geldi'})
 
 
-
-@api_view(['GET'])
-# Müşteri bir daha sipariş vermek istediğinde bunu kullanıyoruz
-def siparis_list(request):
-    menu = Siparis_model.objects.all()
-    serializer =SiparisSerializer(menu, many=True)
-    return Response(serializer.data)
-
-@api_view(['POST'])
-def siparisCreate(request):
-    serializer=Siparis_model(data=request.data)
-    if serializer.is_valid():
-        serializer.save()
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
-    
-    return Response({'hata':f'Masa eklenirken hata meydana geldi{serializer.data}'},status=status.HTTP_400_BAD_REQUEST)
 
 
 
@@ -72,7 +48,6 @@ def siparisOlustur(request):
         return Response({'hata':f'Sipariş oluşturulurken hata meydana geldi{e}'},status=status.HTTP_400_BAD_REQUEST)
 
 
-
 @api_view(['POST'])
 def siparisKalemiCreate(request):
     serializer=SiparisKalemiSerializer(data=request.data)
@@ -82,3 +57,46 @@ def siparisKalemiCreate(request):
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
+
+
+@api_view(['POST'])
+def siparisTamamla(request, id):
+    from datetime import datetime
+    try:
+        siparis = Siparis_model.objects.filter(masa_id=id, tamamlandi=False).first()
+        if not siparis:
+            return Response({'Hata': 'Aktif sipariş bulunamadı'}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Silmek yerine tamamlandı işaretle
+        siparis.tamamlandi = True
+        siparis.siparisKapatildi=datetime.now()
+        siparis.save()
+
+        masa = Masa_model.objects.get(pk=id)
+        masa.durum = False
+        masa.save()
+
+        return Response({'Mesaj': f"Masa {masa.masaNumarası} boşaltıldı ve sipariş kapatıldı"},
+                        status=status.HTTP_200_OK)
+    except Exception as e:
+        return Response({"hata": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+
+
+@api_view(['GET'])
+# Müşteri bir daha sipariş vermek istediğinde bunu kullanıyoruz
+def siparis_list(request):
+    menu = Siparis_model.objects.all()
+    serializer =SiparisSerializer(menu, many=True)
+    return Response(serializer.data)
+
+
+@api_view(['GET'])
+def SiparisGet(request, id):
+    aktif_siparisler = Siparis_model.objects.filter(masa_id=id, tamamlandi=False)
+    if not aktif_siparisler.exists():
+        return Response([], status=status.HTTP_200_OK)
+    serializer = SiparisSerializer(aktif_siparisler, many=True)
+    return Response(serializer.data)
+
+    
