@@ -53,11 +53,7 @@ class MyApp(QtWidgets.QMainWindow):
 
     def alinanUrunler(self):
         from page.alinan_urun_ekleme_page import AlinanUrunler
-<<<<<<< HEAD
         AlinanUrunlerPage=AlinanUrunler()
-=======
-        AlinanUrunlerPage = AlinanUrunler()
->>>>>>> master
         self.setCentralWidget(AlinanUrunlerPage)
 
     def alinanUrunDashboard(self):
