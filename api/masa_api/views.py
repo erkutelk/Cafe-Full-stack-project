@@ -100,3 +100,13 @@ def SiparisGet(request, id):
     return Response(serializer.data)
 
     
+@api_view(['GET'])
+def TamamlananSiparisler(self):
+    tamamlananSiparisler=Siparis_model.objects.filter(tamamlandi=True)
+    serializer=SiparisSerializer(tamamlananSiparisler,many=True)
+    if not tamamlananSiparisler.exists():#eğer sipariş yoksa bu mesajı göster exits bize true false biçimi döndürür
+        return Response({'mesaj':'Hata tamamlanmamış sipariş bulunmamakte'},status=status.HTTP_204_NO_CONTENT)
+    
+    serializer = SiparisSerializer(tamamlananSiparisler, many=True)
+    return Response(serializer.data)
+        
