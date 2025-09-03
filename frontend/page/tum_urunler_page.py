@@ -1,112 +1,141 @@
 import sys
 import requests
 from PyQt5 import QtWidgets, QtCore, QtGui
-from page.urun_ekleme_page import urunEkleme  
+from page.urun_ekleme_page import urunEkleme 
 
 class SecondWindow(QtWidgets.QWidget):
     def __init__(self):
         super().__init__()
-
-        self.setWindowTitle("Menü Yönetim Paneli")
-        self.setGeometry(200, 100, 1250, 750)
-        self.setStyleSheet("background-color:#f5f6fa; font-family:Segoe UI;")
-
-        self.layout = QtWidgets.QVBoxLayout(self)
-        self.layout.setContentsMargins(30, 20, 30, 20)
-        self.layout.setSpacing(25)
-
-        # === Başlık 
-        header_layout = QtWidgets.QHBoxLayout()
-        header_label = QtWidgets.QLabel("Menü Dashboard")
-        header_label.setStyleSheet("font-size:48px; font-weight:bold; color:#333; background-color:none;")
-        header_layout.addWidget(header_label)
-        header_layout.addStretch()
-
-
-        # Menüye yeni ürün eklemek için kullanılır
-        self.ekleme = QtWidgets.QPushButton("Ekle")
-        self.ekleme.setFixedSize(140, 50)
-        self.ekleme.setStyleSheet("""
-            QPushButton {
-                background-color: #38d9a9;
-                color: white;
-                font-size: 16px;
-                font-weight: bold;
-                border-radius: 15px;
-                border: 2px solid #20c997;
-            }
-            QPushButton:hover {
-                background-color: #20c997;
-                border: 2px solid #38d9a9;
-            }
-            QPushButton:pressed {
-                background-color: #12b886;
+        self.setWindowTitle("Café Ops - Menü Yönetimi")
+        self.setGeometry(200, 100, 1600, 950)
+        self.setStyleSheet("""
+            QWidget {
+                background-color: #f0f2f5;
+                font-family: 'Inter', 'Segoe UI', sans-serif;
+                color: #2c3e50;
             }
         """)
 
+        self.layout = QtWidgets.QVBoxLayout(self)
+        self.layout.setContentsMargins(80, 60, 80, 60)
+        self.layout.setSpacing(40)
+
+        # --- Üst Kontrol Çubuğu (Header) ---
+        header_layout = QtWidgets.QHBoxLayout()
+        header_layout.setSpacing(20)
+
+        header_label = QtWidgets.QLabel("Menü")
+        header_label.setStyleSheet("font-size: 64px; font-weight: 700; color: #1e3a8a;")
+        header_layout.addWidget(header_label)
+
+        header_layout.addStretch()
+
+        self.ekleme = QtWidgets.QPushButton("Yeni Ürün Ekle")
+        self.ekleme.setFixedSize(250, 60)
+        self.ekleme.setStyleSheet("""
+            QPushButton {
+                background-color: #38a169;
+                color: white;
+                font-size: 18px;
+                font-weight: 600;
+                border: none;
+                border-radius: 30px;
+                padding: 10px 20px;
+                transition: background-color 0.3s ease;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            }
+            QPushButton:hover {
+                background-color: #277950;
+            }
+            QPushButton:pressed {
+                background-color: #1a563b;
+            }
+        """)
+        self.ekleme.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
         self.ekleme.clicked.connect(self.eklemePage)
+
         header_layout.addWidget(self.ekleme)
         self.layout.addLayout(header_layout)
 
-        # === Kartlar (istatistikler) ===
+        # --- İstatistik Kartları (Cards) ---
         card_container = QtWidgets.QHBoxLayout()
-        card_container.setSpacing(20)
-        card_container.addWidget(self._create_card("Tüm Ürünler", "120", "#2e86de"))
-        card_container.addWidget(self._create_card("En Fazla Alınan", "35", "#27ae60"))
-        card_container.addWidget(self._create_card("Toplam Kategori", "12", "#f39c12"))
-        card_container.addWidget(self._create_card("Aktif Ürünler", "90", "#8e44ad"))
-        card_container.addWidget(self._create_card("Pasif Ürünler", "15", "#c0392b"))
+        card_container.setSpacing(25)
+        card_container.addWidget(self._create_card("Tüm Ürünler", "120", "#3b82f6"))
+        card_container.addWidget(self._create_card("En Çok Satan", "35", "#10b981"))
+        card_container.addWidget(self._create_card("Kategori Sayısı", "12", "#f59e0b"))
+        card_container.addWidget(self._create_card("Stokta Var", "90", "#6366f1"))
+        card_container.addWidget(self._create_card("Tükendi", "15", "#ef4444"))
         self.layout.addLayout(card_container)
 
-        # Arama Barı
-        search_container = QtWidgets.QHBoxLayout()
+        # --- Arama ve Filtre Bölümü ---
+        search_filter_container = QtWidgets.QHBoxLayout()
+        search_filter_container.setSpacing(15)
+
         self.arama = QtWidgets.QLineEdit()
-        self.arama.setPlaceholderText("Ürün ara...")
-        self.arama.setFixedHeight(45)
+        self.arama.setPlaceholderText("Ürün adına, kategoriye veya ID'ye göre ara...")
+        self.arama.setFixedHeight(50)
         self.arama.setStyleSheet("""
             QLineEdit {
-                padding-left:15px;
-                border:1px solid #ccc;
-                border-radius:12px;
-                font-size:14px;
-                background:white;
+                padding: 0 20px;
+                border: 1px solid #d1d5db;
+                border-radius: 25px;
+                font-size: 16px;
+                background: white;
+                color: #2c3e50;
+                box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
             }
             QLineEdit:focus {
-                border:2px solid #2e86de;
+                border: 2px solid #3b82f6;
             }
         """)
+        
         self.arama_btn = QtWidgets.QPushButton("Ara")
-        self.arama_btn.setFixedSize(120, 45)
+        self.arama_btn.setFixedSize(140, 50)
         self.arama_btn.setStyleSheet("""
             QPushButton {
-                background-color:#2e86de;
-                color:white;
-                border:none;
-                border-radius:12px;
-                font-size:15px;
-                font-weight:bold;
+                background-color: #4b5563;
+                color: white;
+                border: none;
+                border-radius: 25px;
+                font-size: 16px;
+                font-weight: 600;
+                transition: background-color 0.3s ease;
             }
             QPushButton:hover {
-                background-color:#1e5fab;
+                background-color: #374151;
             }
         """)
+        self.arama_btn.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
         self.arama_btn.clicked.connect(self.SearchGetData)
-        search_container.addWidget(self.arama)
-        search_container.addWidget(self.arama_btn)
-        self.layout.addLayout(search_container)
+        
+        search_filter_container.addWidget(self.arama)
+        search_filter_container.addWidget(self.arama_btn)
+        self.layout.addLayout(search_filter_container)
 
-        # === Tablo ===
+        # --- Veri Tablosu ---
         self.table = QtWidgets.QTableWidget()
         self.table.setStyleSheet("""
             QTableWidget {
+                background-color: rgba(0, 0, 0, 0); /* Tamamen şeffaf arka plan */
                 border: none;
-                border-radius: 10px;
-                background-color: #ffffff;
-                gridline-color: #e0e0e0;
-                font-size: 14px;
-                font-family: Segoe UI;
+                border-radius: 12px;
+                gridline-color: #e5e7eb;
+                font-size: 15px;
+                selection-background-color: #dbeafe;
+                selection-color: #1e3a8a;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.06);
             }
-           
+            QHeaderView::section {
+                background-color: #f9fafb;
+                padding: 18px;
+                font-weight: 600;
+                font-size: 16px;
+                border: none;
+                border-bottom: 2px solid #e5e7eb;
+            }
+            QTableWidget::item {
+                padding: 12px;
+            }
         """)
         self.table.setAlternatingRowColors(True)
         self.table.verticalHeader().setVisible(False)
@@ -114,34 +143,32 @@ class SecondWindow(QtWidgets.QWidget):
         self.layout.addWidget(self.table)
         self.table.cellDoubleClicked.connect(self.showDetail)
         self.load_data()
-
+        
     def _create_card(self, title, value, color):
         container = QtWidgets.QFrame()
-        container.setFixedSize(240, 120)
+        container.setFixedSize(250, 160)
         container.setStyleSheet(f"""
             QFrame {{
-                border-radius:15px;
-                background:white;
+                background-color: {color};
+                border-radius: 20px;
+                color: white;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
             }}
         """)
-        shadow = QtWidgets.QGraphicsDropShadowEffect()
-        shadow.setBlurRadius(20)
-        shadow.setOffset(0,4)
-        container.setGraphicsEffect(shadow)
-
+        
         layout = QtWidgets.QVBoxLayout(container)
-        layout.setContentsMargins(15,15,15,15)
+        layout.setContentsMargins(25, 20, 25, 20)
 
-        titleLabel = QtWidgets.QLabel(title)
-        titleLabel.setStyleSheet("font-size:14px; font-weight:600; color:#555;")
-        valueLabel = QtWidgets.QLabel(value)
-        valueLabel.setStyleSheet(f"font-size:28px; font-weight:bold; color:{color};")
-        valueLabel.setAlignment(QtCore.Qt.AlignCenter)
+        title_label = QtWidgets.QLabel(title)
+        title_label.setStyleSheet("font-size: 18px; font-weight: 600; color: rgba(255,255,255,0.9);")
 
-        layout.addWidget(titleLabel)
+        value_label = QtWidgets.QLabel(value)
+        value_label.setStyleSheet("font-size: 56px; font-weight: bold; color: white;")
+        
         layout.addStretch()
-        layout.addWidget(valueLabel)
-
+        layout.addWidget(title_label)
+        layout.addWidget(value_label)
+        
         return container
 
     def load_data(self, search=None):
@@ -158,19 +185,24 @@ class SecondWindow(QtWidgets.QWidget):
             return
 
         self.table.setColumnCount(7)
-        self.table.setHorizontalHeaderLabels(["ID","Ürün İsmi","Fiyat","Resim","Kategori","Tarih","Durum"])
+        self.table.setHorizontalHeaderLabels(["ID", "Ürün Adı", "Fiyat", "Resim", "Kategori", "Eklenme Tarihi", "Durum"])
         self.table.setRowCount(len(data))
         self.data = data
         for row, item in enumerate(data):
-            self.table.setItem(row,0,QtWidgets.QTableWidgetItem(str(item.get('id',''))))
-            self.table.setItem(row,1,QtWidgets.QTableWidgetItem(item.get('isim','')))
-            self.table.setItem(row,2,QtWidgets.QTableWidgetItem(str(item.get('fiyat',''))))
-            self.table.setItem(row,3,QtWidgets.QTableWidgetItem(item.get('resim','')))
-            kategori = item.get('kategori',{}).get('kategoriName','')
-            self.table.setItem(row,4,QtWidgets.QTableWidgetItem(kategori))
-            self.table.setItem(row,5,QtWidgets.QTableWidgetItem(item.get('tarih','')))
-            durum = 'Aktif' if item.get('durum','') else 'Pasif'
-            self.table.setItem(row,6,QtWidgets.QTableWidgetItem(durum))
+            self.table.setItem(row, 0, QtWidgets.QTableWidgetItem(str(item.get('id', ''))))
+            self.table.setItem(row, 1, QtWidgets.QTableWidgetItem(item.get('isim', '')))
+            self.table.setItem(row, 2, QtWidgets.QTableWidgetItem(str(item.get('fiyat', ''))))
+            self.table.setItem(row, 3, QtWidgets.QTableWidgetItem(item.get('resim', '')))
+            kategori = item.get('kategori', {}).get('kategoriName', '')
+            self.table.setItem(row, 4, QtWidgets.QTableWidgetItem(kategori))
+            self.table.setItem(row, 5, QtWidgets.QTableWidgetItem(item.get('tarih', '')))
+            durum_text = "Mevcut" if item.get('durum', '') else "Stokta Yok"
+            status_item = QtWidgets.QTableWidgetItem(durum_text)
+            if durum_text == "Mevcut":
+                status_item.setForeground(QtGui.QColor("#28a745"))
+            else:
+                status_item.setForeground(QtGui.QColor("#dc3545"))
+            self.table.setItem(row, 6, status_item)
 
         self.table.resizeColumnsToContents()
         self.table.resizeRowsToContents()
@@ -182,17 +214,15 @@ class SecondWindow(QtWidgets.QWidget):
 
     def showDetail(self, row, column):
         from page.urun_guncelleme import urunGuncelleme
-        id_item = self.table.item(row,0)
+        id_item = self.table.item(row, 0)
         if id_item:
             id_value = id_item.text()
             self.deger = urunGuncelleme(id_value)
             self.deger.show()
 
-
     def eklemePage(self):
         self.ekle_pencere = urunEkleme()
         self.ekle_pencere.show()
-
 
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
