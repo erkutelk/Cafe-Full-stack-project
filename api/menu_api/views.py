@@ -15,20 +15,21 @@ def liste(request):
 
 
 @api_view(['GET'])
-def aktifUrunler(requset):
-    # Aktif Ürünler
-    menu=urun.objects.filter(durum=True)
-    serializer=UrunSerializer(menu,many=True)
-    adet=len(serializer.data)
-    return Response({'aktif-urunler':adet})
+def dashboardMenu(request):
+    toplam_urun = urun.objects.count()
+    aktif_urun = urun.objects.filter(durum=True).count()
+    pasif_urun = urun.objects.filter(durum=False).count()
+    toplam_kategori = UrunKategori.objects.count()
 
+    # Response
+    data = {
+        'toplam-urun': toplam_urun,
+        'aktif-urun': aktif_urun,
+        'pasif-urun': pasif_urun,
+        'toplam-kategori': toplam_kategori
+    }
 
-@api_view(['GET'])
-def pasifUrunler(self):
-    menu=urun.objects.filter(durum=False)
-    serializer=UrunSerializer(menu,many=True)
-    adet=len(serializer.data)
-    return Response({'pasif-urunler':adet})
+    return Response(data, status=status.HTTP_200_OK)
 
 
 @api_view(['GET'])

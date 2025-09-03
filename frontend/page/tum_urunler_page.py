@@ -6,6 +6,8 @@ from page.urun_ekleme_page import urunEkleme
 class SecondWindow(QtWidgets.QWidget):
     def __init__(self):
         super().__init__()
+        menu=requests.get('http://127.0.0.1:8000/api/menu-dashboard/').json()
+
         self.setWindowTitle("Café Ops - Menü Yönetimi")
         self.setGeometry(200, 100, 1600, 950)
         self.setStyleSheet("""
@@ -60,17 +62,19 @@ class SecondWindow(QtWidgets.QWidget):
         # --- İstatistik Kartları (Cards) ---
         card_container = QtWidgets.QHBoxLayout()
         card_container.setSpacing(25)
-        aktif_urunler=requests.get('http://127.0.0.1:8000/api/aktif-urunler/').json().get('aktif-urunler',{})
-        pasif_urunler=requests.get('http://127.0.0.1:8000/api/pasif-urunler/').json().get('pasif-urunler',{})
-        kategori_sayisi=requests.get('http://127.0.0.1:8000/api/kategori-sayisi/').json().get('kategori-sayisi',{})
+
+        pasif_urun=menu['pasif-urun']
+        aktif_urunler=menu['aktif-urun']
+        toplam_kategori=menu['toplam-kategori']
+        toplam_urun=menu['toplam-urun']
 
 
-        toplamUrunSayisi=aktif_urunler+pasif_urunler
-        card_container.addWidget(self._create_card("Tüm Ürünler", str(toplamUrunSayisi), "#3b82f6"))
+
+        card_container.addWidget(self._create_card("Tüm Ürünler", str(toplam_urun), "#3b82f6"))
         # card_container.addWidget(self._create_card("En Çok Satan", "35", "#10b981"))
-        card_container.addWidget(self._create_card("Kategori Sayısı", str(kategori_sayisi), "#f59e0b"))
+        card_container.addWidget(self._create_card("Kategori Sayısı", str(toplam_kategori), "#f59e0b"))
         card_container.addWidget(self._create_card("Aktif Ürünler", str(aktif_urunler), "#6366f1"))
-        card_container.addWidget(self._create_card("Pasif Ürünler", str(pasif_urunler), "#ef4444"))
+        card_container.addWidget(self._create_card("Pasif Ürünler", str(pasif_urun), "#ef4444"))
         self.layout.addLayout(card_container)
 
         # --- Arama ve Filtre Bölümü ---
