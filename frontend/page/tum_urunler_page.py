@@ -60,11 +60,17 @@ class SecondWindow(QtWidgets.QWidget):
         # --- İstatistik Kartları (Cards) ---
         card_container = QtWidgets.QHBoxLayout()
         card_container.setSpacing(25)
-        card_container.addWidget(self._create_card("Tüm Ürünler", "120", "#3b82f6"))
-        card_container.addWidget(self._create_card("En Çok Satan", "35", "#10b981"))
-        card_container.addWidget(self._create_card("Kategori Sayısı", "12", "#f59e0b"))
-        card_container.addWidget(self._create_card("Stokta Var", "90", "#6366f1"))
-        card_container.addWidget(self._create_card("Tükendi", "15", "#ef4444"))
+        aktif_urunler=requests.get('http://127.0.0.1:8000/api/aktif-urunler/').json().get('aktif-urunler',{})
+        pasif_urunler=requests.get('http://127.0.0.1:8000/api/pasif-urunler/').json().get('pasif-urunler',{})
+        kategori_sayisi=requests.get('http://127.0.0.1:8000/api/kategori-sayisi/').json().get('kategori-sayisi',{})
+
+
+        toplamUrunSayisi=aktif_urunler+pasif_urunler
+        card_container.addWidget(self._create_card("Tüm Ürünler", str(toplamUrunSayisi), "#3b82f6"))
+        # card_container.addWidget(self._create_card("En Çok Satan", "35", "#10b981"))
+        card_container.addWidget(self._create_card("Kategori Sayısı", str(kategori_sayisi), "#f59e0b"))
+        card_container.addWidget(self._create_card("Aktif Ürünler", str(aktif_urunler), "#6366f1"))
+        card_container.addWidget(self._create_card("Pasif Ürünler", str(pasif_urunler), "#ef4444"))
         self.layout.addLayout(card_container)
 
         # --- Arama ve Filtre Bölümü ---

@@ -13,6 +13,24 @@ def liste(request):
     serializer = UrunSerializer(menu, many=True)
     return Response(serializer.data)
 
+
+@api_view(['GET'])
+def aktifUrunler(requset):
+    # Aktif Ürünler
+    menu=urun.objects.filter(durum=True)
+    serializer=UrunSerializer(menu,many=True)
+    adet=len(serializer.data)
+    return Response({'aktif-urunler':adet})
+
+
+@api_view(['GET'])
+def pasifUrunler(self):
+    menu=urun.objects.filter(durum=False)
+    serializer=UrunSerializer(menu,many=True)
+    adet=len(serializer.data)
+    return Response({'pasif-urunler':adet})
+
+
 @api_view(['GET'])
 def search(request,text):
     menu=urun.objects.filter(Q(isim__icontains=text) |Q (fiyat__icontains=text))
@@ -95,6 +113,15 @@ def urunKategori(request):
     menu = UrunKategori.objects.all()
     serializer = KategoriSerializer(menu, many=True)
     return Response(serializer.data)
+
+
+@api_view(['GET'])
+def toplamKategoriSayisi(request):
+    menu = UrunKategori.objects.all()
+    serializer = KategoriSerializer(menu, many=True)
+    toplam_kategori_sayisi=len(serializer.data)
+    return Response({'kategori-sayisi':toplam_kategori_sayisi},status=status.HTTP_200_OK)
+
 
 @api_view(['POST'])
 def urunKategoriCreate(request):
