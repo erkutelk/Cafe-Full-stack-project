@@ -174,6 +174,7 @@ class MasaSiparis(QtWidgets.QMainWindow):
         layout.setContentsMargins(14, 10, 14, 10)
         layout.setSpacing(8)
         title = QtWidgets.QLabel("☕  Cafe Sipariş")
+        title.setStyleSheet('background-color:none;')
         title.setObjectName("AppTitle")
         layout.addWidget(title)
         layout.addStretch()
@@ -190,6 +191,7 @@ class MasaSiparis(QtWidgets.QMainWindow):
 
     def _build_left_tables(self):
         wrap = ElevationFrame()
+        wrap.setStyleSheet('border:0px;')
         wrap.setMinimumWidth(280)
         v = QtWidgets.QVBoxLayout(wrap)
         v.setContentsMargins(12, 12, 12, 12)
@@ -197,11 +199,13 @@ class MasaSiparis(QtWidgets.QMainWindow):
 
         header = QtWidgets.QHBoxLayout()
         lbl = QtWidgets.QLabel("Masalar")
+        lbl.setStyleSheet('background-color:none;')
         lbl.setObjectName("SectionTitle")
         header.addWidget(lbl)
         header.addStretch()
         self.table_search = QtWidgets.QLineEdit()
         self.table_search.setPlaceholderText("Masa ara...")
+        self.table_search.setStyleSheet('background-color:#737373;')
         self.table_search.textChanged.connect(self._filter_tables)
         self.table_search.setClearButtonEnabled(True)
         header.addWidget(self.table_search)
@@ -236,6 +240,9 @@ class MasaSiparis(QtWidgets.QMainWindow):
         filters.addWidget(self.search, 2)
 
         self.category_area = QtWidgets.QScrollArea()
+        self.category_area.setStyleSheet("border: 0px; background: #93D929; border-radius:12px;")
+        
+
         self.category_area.setWidgetResizable(True)
         self.category_area.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.category_wrap = QtWidgets.QWidget()
@@ -276,10 +283,12 @@ class MasaSiparis(QtWidgets.QMainWindow):
 
         top = QtWidgets.QHBoxLayout()
         lbl = QtWidgets.QLabel("Sipariş Özeti")
+        lbl.setStyleSheet('background-color:none;')
         lbl.setObjectName("SectionTitle")
         top.addWidget(lbl)
         top.addStretch()
         self.selected_table_label = QtWidgets.QLabel("Seçili Masa: -")
+        self.selected_table_label.setStyleSheet('background-color:none;')
         self.selected_table_label.setObjectName("SelectedTable")
         top.addWidget(self.selected_table_label)
         v.addLayout(top)
@@ -601,14 +610,13 @@ class MasaSiparis(QtWidgets.QMainWindow):
                 self.clear_order()
                 self.selected_table = None
                 self.selected_table_label.setText("Seçili Masa: -")
-                self.masayiAktifHaleGetir(masa_id, True) # Masayı boş hale getir
-                self.load_masa_api() # Masa listesini yenile
+                self.masayiAktifHaleGetir(masa_id, True) 
+                self.load_masa_api()
+                self.apply_styles() 
             else:
                 self.show_toast(f"Sipariş kapatılamadı!\n{res.text}", "error")
         except Exception as e:
             self.show_toast(f"Bağlantı hatası: {e}", "error")
-
-    # ========== Menü ve Sepet ==========
 
     def _load_local_image(self, resim_path):
         """Yerel yoldan resim yükler."""
