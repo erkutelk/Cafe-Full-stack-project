@@ -1,3 +1,6 @@
 from django.db import models
 
-# Create your models here.
+class Stok_Takip(models.Model):
+    Son_Guncelleme = models.DateTimeField(auto_now=True)
+    Stok = models.DecimalField(max_digits=12, decimal_places=2)
+    Menu_Urun_ID = models.ForeignKey("menu_api.urun", on_delete=models.CASCADE)
