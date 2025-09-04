@@ -72,16 +72,9 @@ class AlinanUrunlerDashboard(QtWidgets.QWidget):
         return frame
 
     def load_data(self):
-        url = 'http://127.0.0.1:8000/api/alinan-urun/urunler'
-        response = requests.get(url)
-        try:
-            data = response.json()
-        except ValueError:
-            print("API boş veya hatalı JSON döndü")
-            data = []
-
+        alinanUrunService=AlinanUrunlerService()
+        data=alinanUrunService.AlinanUrunlerTamami()
         self.table.setRowCount(len(data))
-
         for row, item in enumerate(data):
             self.table.setItem(row, 0, QtWidgets.QTableWidgetItem(str(item.get("id", ""))))
             self.table.setItem(row, 1, QtWidgets.QTableWidgetItem(item.get("isim", "")))
@@ -94,12 +87,13 @@ class AlinanUrunlerDashboard(QtWidgets.QWidget):
             self.table.setItem(row, 7, QtWidgets.QTableWidgetItem(alinan_yer))
 
     def alinan_urun_giderler(self):
+        DashBoard_bilgiler=AlinanUrunlerService()
+        deger=DashBoard_bilgiler.GunlukToplamFatura()
         import datetime
         bugun = datetime.datetime.today()
         gunluk = bugun.strftime("%Y-%m-%d")
         yil_ay = bugun.strftime("%Y-%m")
 
-        deger = self.gunlukToplamFaturaApi()
         gunluk_harcanan, aylik_harcanan = 0, 0
 
         for a in deger:
@@ -116,14 +110,31 @@ class AlinanUrunlerDashboard(QtWidgets.QWidget):
             'ortalama': round(ortalama, 2)
         }
 
-    def gunlukToplamFaturaApi(self):
-        url = 'http://127.0.0.1:8000/api/alinan-urun/urunler/gunluk-toplam-fatura'
-        response = requests.get(url)
+    
+class AlinanUrunlerService:
+    TUM_URUNLER='http://127.0.0.1:8000/api/alinan-urun/urunler'
+    FATURALAR='http://127.0.0.1:8000/api/alinan-urun/urunler/gunluk-toplam-afatura'# Bilerek hatalı girdim düzeltilecek
+
+    def AlinanUrunlerTamami(self):
+        response = requests.get(self.TUM_URUNLER)
+        try:
+            data = response.json()
+            return data
+        except ValueError:
+            print("API boş veya hatalı JSON döndü")
+            data = []
+            return data
+        
+    def GunlukToplamFatura(self):
+        response = requests.get(self.FATURALAR)
         try:
             deger = response.json()
+            return deger
         except ValueError:
             deger = []
         return deger
+
+    
 
 
 if __name__ == '__main__':
