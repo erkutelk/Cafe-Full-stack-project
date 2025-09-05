@@ -7,8 +7,8 @@ class Stok_Takip(models.Model):
         max_digits=12,
         decimal_places=2,
         blank=True,
-        null=0,
-        default=None,
+        null=True,
+        default=0,
         help_text='Stok girdiğiniz değerin altına düştüğünde uyarı mesajı verir')
     #Kullanıcı stok kaça düşerse uyarı versin diyoruz
 
