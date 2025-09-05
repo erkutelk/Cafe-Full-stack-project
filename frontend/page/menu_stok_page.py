@@ -10,7 +10,7 @@ class MenuStokService:
         try:
             url = 'http://127.0.0.1:8000/stok/'
             response = requests.get(url, timeout=5)
-            response.raise_for_status()  # HTTP hataları için istisna oluştur
+            response.raise_for_status()
             return response.json()
         except requests.exceptions.RequestException as e:
             print(f"API'den veri alınırken hata oluştu: {e}")
@@ -30,11 +30,11 @@ class MenuStokService:
 class MenuStokMain(QtWidgets.QWidget):
     """
     Menü Stok Yönetimi için ana pencere sınıfı.
-    Bu sınıf, minimalist ve modern bir UI'a sahiptir.
-    Veriler API'den çekilir ve kullanıcıya düzenli bir şekilde sunulur.
+    Bu sınıf, minimalist ve şık bir kafe yönetim paneli sunar.
+    Veriler API'den çekilir ve kullanıcıya modern bir şekilde sunulur.
     """
-    PENCERE_ISMI = 'Menü Stok'
-    PENCERE_BOYUT = (100, 100, 1200, 800)
+    PENCERE_ISMI = 'Cafe Stok Yönetimi'
+    PENCERE_BOYUT = (100, 100, 1600, 1000)
 
     def __init__(self):
         super().__init__()
@@ -44,8 +44,8 @@ class MenuStokMain(QtWidgets.QWidget):
         
         # Ana düzeni oluştur
         self.main_layout = QtWidgets.QVBoxLayout(self)
-        self.main_layout.setContentsMargins(40, 40, 40, 40)
-        self.main_layout.setSpacing(30)
+        self.main_layout.setContentsMargins(50, 50, 50, 50)
+        self.main_layout.setSpacing(40)
 
         # UI'ı kur
         self.setup_ui()
@@ -57,30 +57,43 @@ class MenuStokMain(QtWidgets.QWidget):
         # Verileri 60 saniyede bir güncellemek için zamanlayıcı
         self.timer = QtCore.QTimer()
         self.timer.timeout.connect(self.load_data)
-        self.timer.start(60000) # 60 saniye = 60000 ms
+        self.timer.start(60000)
 
     def setup_ui(self):
         """Pencere arayüzünü oluşturur."""
         
-        # Başlık etiketi
-        title_label = QtWidgets.QLabel('Menü Stok Paneli')
-        title_label.setObjectName("titleLabel")
-        self.main_layout.addWidget(title_label, alignment=QtCore.Qt.AlignmentFlag.AlignHCenter)
-
-        # Ana konteyner (Neumorphism etkisi için)
-        container = QtWidgets.QWidget()
-        container.setObjectName("mainContainer")
-        container_layout = QtWidgets.QHBoxLayout(container)
-        container_layout.setSpacing(30)
-
-        # Sol bölüm: Tüm stok
-        left_panel = QtWidgets.QWidget()
-        left_panel.setObjectName("panel")
-        left_layout = QtWidgets.QVBoxLayout(left_panel)
+        # Başlık ve kontrol butonu
+        header_widget = QtWidgets.QWidget()
+        header_layout = QtWidgets.QHBoxLayout(header_widget)
+        header_layout.setContentsMargins(0, 0, 0, 0)
         
-        all_stock_title = QtWidgets.QLabel('Tüm Stok Bilgileri')
+        title_label = QtWidgets.QLabel('Stok Yönetimi')
+        title_label.setObjectName("titleLabel")
+        header_layout.addWidget(title_label)
+        header_layout.addStretch()
+
+        refresh_button = QtWidgets.QPushButton("Yenile")
+        refresh_button.setObjectName("refreshButton")
+        refresh_button.clicked.connect(self.load_data)
+        header_layout.addWidget(refresh_button)
+        
+        self.main_layout.addWidget(header_widget)
+
+        # Ana içerik alanı
+        content_container = QtWidgets.QWidget()
+        content_container.setObjectName("contentContainer")
+        content_layout = QtWidgets.QHBoxLayout(content_container)
+        content_layout.setSpacing(25)
+        
+        # Sol taraf: Tüm Stoklar Tablosu
+        all_stock_panel = QtWidgets.QFrame()
+        all_stock_panel.setObjectName("panel")
+        all_stock_layout = QtWidgets.QVBoxLayout(all_stock_panel)
+        all_stock_layout.setSpacing(15)
+        
+        all_stock_title = QtWidgets.QLabel('Tüm Ürünlerin Stoğu')
         all_stock_title.setObjectName("sectionTitle")
-        left_layout.addWidget(all_stock_title, alignment=QtCore.Qt.AlignmentFlag.AlignHCenter)
+        all_stock_layout.addWidget(all_stock_title)
         
         self.all_stock_table = QtWidgets.QTableWidget()
         self.all_stock_table.setObjectName("allStockTable")
@@ -89,128 +102,140 @@ class MenuStokMain(QtWidgets.QWidget):
         self.all_stock_table.setEditTriggers(QtWidgets.QAbstractItemView.EditTrigger.NoEditTriggers)
         self.all_stock_table.horizontalHeader().setStretchLastSection(True)
         self.all_stock_table.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectionBehavior.SelectRows)
-        left_layout.addWidget(self.all_stock_table)
-
-        container_layout.addWidget(left_panel, 2) # Daha geniş
-
-        # Sağ bölüm: Tükenmeye yakın ürünler
-        right_panel = QtWidgets.QWidget()
-        right_panel.setObjectName("panel_warning")
-        right_layout = QtWidgets.QVBoxLayout(right_panel)
-
-        low_stock_title_container = QtWidgets.QWidget()
-        low_stock_title_container_layout = QtWidgets.QHBoxLayout(low_stock_title_container)
-        low_stock_title_container_layout.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
-        low_stock_title_container_layout.setSpacing(10)
-
-        low_stock_icon = QtWidgets.QLabel("⚠️") # Dikkat çekici ikon
-        low_stock_icon.setObjectName("lowStockIcon")
-        low_stock_title_container_layout.addWidget(low_stock_icon)
+        all_stock_layout.addWidget(self.all_stock_table)
         
-        low_stock_title = QtWidgets.QLabel('Tükenmeye Yakın Ürünler')
-        low_stock_title.setObjectName("sectionTitleWarning")
-        low_stock_title_container_layout.addWidget(low_stock_title)
-        right_layout.addWidget(low_stock_title_container)
+        content_layout.addWidget(all_stock_panel, 3)
+
+        # Sağ taraf: Özet ve Tükenmeye Yakın Ürünler
+        summary_panel = QtWidgets.QFrame()
+        summary_panel.setObjectName("panel")
+        summary_layout = QtWidgets.QVBoxLayout(summary_panel)
+        summary_layout.setSpacing(20)
+
+        # Özet bölümü
+        summary_title = QtWidgets.QLabel("Stok Özeti")
+        summary_title.setObjectName("sectionTitle")
+        summary_layout.addWidget(summary_title)
         
-        self.low_stock_table = QtWidgets.QTableWidget()
-        self.low_stock_table.setObjectName("lowStockTable")
-        self.low_stock_table.setColumnCount(2)
-        self.low_stock_table.setHorizontalHeaderLabels(['Ürün Adı', 'Kalan Stok'])
-        self.low_stock_table.setEditTriggers(QtWidgets.QAbstractItemView.EditTrigger.NoEditTriggers)
-        self.low_stock_table.horizontalHeader().setStretchLastSection(True)
-        self.low_stock_table.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectionBehavior.SelectRows)
-        right_layout.addWidget(self.low_stock_table)
+        self.total_items_label = QtWidgets.QLabel("Toplam Ürün: 0")
+        self.total_items_label.setObjectName("summaryLabel")
+        self.low_stock_label = QtWidgets.QLabel("Tükenmeye Yakın: 0")
+        self.low_stock_label.setObjectName("summaryLabelWarning")
+        
+        summary_layout.addWidget(self.total_items_label)
+        summary_layout.addWidget(self.low_stock_label)
+        
+        summary_layout.addStretch()
+        
+        content_layout.addWidget(summary_panel, 1)
 
-        container_layout.addWidget(right_panel, 1) # Daha dar
-
-        self.main_layout.addWidget(container)
+        self.main_layout.addWidget(content_container)
 
     def apply_stylesheet(self):
-        """Uygulamaya modern, beyaz tonlarında bir stil uygular."""
+        """Uygulamaya minimalist ve şık bir stil uygular."""
         style = """
         QWidget {
-            background-color: #F0F2F5; /* Açık gri arka plan */
-            color: #333333; /* Koyu yazı rengi */
-            font-family: 'Poppins', 'Segoe UI', 'Helvetica', sans-serif;
-            font-size: 14px;
+            background-color: #F8F9FA;
+            color: #495057;
+            font-family: 'Inter', 'Helvetica', sans-serif;
+            font-size: 15px;
         }
 
         #titleLabel {
             font-size: 48px;
-            font-weight: bold;
-            color: #212121;
+            font-weight: 700;
+            color: #212529;
             margin-bottom: 20px;
         }
 
         #sectionTitle {
-            font-size: 24px;
+            font-size: 26px;
             font-weight: 600;
-            color: #424242;
+            color: #495057;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
         }
         
-        #sectionTitleWarning {
-            font-size: 24px;
-            font-weight: 600;
-            color: #D32F2F; /* Kırmızı uyarı rengi */
-        }
-        
-        #lowStockIcon {
-            font-size: 24px;
-            margin-right: 5px;
-        }
-
-        #mainContainer {
+        #contentContainer {
             background-color: #FFFFFF;
             border-radius: 20px;
-            padding: 25px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08); /* Yumuşak ve belirgin gölge */
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
         }
 
         #panel {
             background-color: #F8F9FA;
             border-radius: 15px;
-            padding: 20px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-        }
-        
-        #panel_warning {
-            background-color: #FBEAEA; /* Çok açık kırmızı arka plan */
-            border-radius: 15px;
-            padding: 20px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            border: 1px solid #FFCDD2;
+            padding: 25px;
+            border: 1px solid #dee2e6;
         }
 
         QTableWidget {
             background-color: #FFFFFF;
-            border: none;
-            border-radius: 10px;
-            gridline-color: #EEEEEE;
-            selection-background-color: #E0EFFF; /* Açık mavi vurgu */
-            selection-color: #333333;
-            color: #333333;
+            border: 1px solid #dcdfe6;
+            border-radius: 12px;
+            gridline-color: #e9ecef;
+            selection-background-color: #eef2ff;
+            selection-color: #212529;
+            padding: 5px;
         }
         
         QTableWidget::item {
-            padding: 8px;
-            border-bottom: 1px solid #EEEEEE;
-        }
-        
-        QTableWidget::item:selected {
-            font-weight: 500;
-        }
-        
-        QTableWidget::item:last-child {
-            border-bottom: none;
+            padding: 12px;
+            border-bottom: 1px solid #e9ecef;
         }
         
         QHeaderView::section {
-            background-color: #F8F9FA;
-            color: #555555;
-            padding: 12px;
+            background-color: #e9ecef;
+            color: #6c757d;
+            padding: 15px;
             border: none;
             font-weight: bold;
-            text-transform: uppercase;
+        }
+        
+        QScrollBar:vertical {
+            border: none;
+            background: #e9ecef;
+            width: 10px;
+            margin: 0px 0 0px 0;
+            border-radius: 5px;
+        }
+        QScrollBar::handle:vertical {
+            background: #adb5bd;
+            border-radius: 5px;
+            min-height: 20px;
+        }
+        
+        #summaryLabel {
+            font-size: 20px;
+            font-weight: 500;
+            color: #495057;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ced4da;
+        }
+        
+        #summaryLabelWarning {
+            font-size: 20px;
+            font-weight: 500;
+            color: #e03131;
+            background-color: #fff5f5;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #e03131;
+        }
+        
+        #refreshButton {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+        }
+        #refreshButton:hover {
+            background-color: #43a047;
         }
         """
         self.setStyleSheet(style)
@@ -219,8 +244,14 @@ class MenuStokMain(QtWidgets.QWidget):
         """API'den verileri çeker ve tabloya yükler."""
         print("Veriler yenileniyor...")
         
-        # Tüm stok verilerini al ve tabloya ekle
         all_stock_data = self.MenuStok.tum_stok()
+        low_stock_data = self.MenuStok.tukenmeye_yakin().get('data', [])
+
+        # Özet etiketlerini güncelle
+        self.total_items_label.setText(f"Toplam Ürün: {len(all_stock_data)}")
+        self.low_stock_label.setText(f"Tükenmeye Yakın: {len(low_stock_data)}")
+
+        # Tüm stok verilerini tabloya ekle
         self.all_stock_table.setRowCount(len(all_stock_data))
         for row, item in enumerate(all_stock_data):
             urun_adi = item['Menu_Urun_ID']['isim']
@@ -228,24 +259,15 @@ class MenuStokMain(QtWidgets.QWidget):
             
             self.all_stock_table.setItem(row, 0, QtWidgets.QTableWidgetItem(urun_adi))
             self.all_stock_table.setItem(row, 1, QtWidgets.QTableWidgetItem(str(stok_miktari)))
+            
+            # Tükenmeye yakın olanları vurgula
+            if item in low_stock_data:
+                for col in range(2):
+                    self.all_stock_table.item(row, col).setBackground(QtGui.QColor("#fff5f5"))
+                    self.all_stock_table.item(row, col).setForeground(QtGui.QColor("#e03131"))
+
             self.all_stock_table.item(row, 0).setTextAlignment(QtCore.Qt.AlignmentFlag.AlignVCenter)
             self.all_stock_table.item(row, 1).setTextAlignment(QtCore.Qt.AlignmentFlag.AlignVCenter | QtCore.Qt.AlignmentFlag.AlignRight)
-
-        # Tükenmeye yakın verileri al ve tabloya ekle
-        low_stock_data = self.MenuStok.tukenmeye_yakin().get('data', [])
-        self.low_stock_table.setRowCount(len(low_stock_data))
-        for row, item in enumerate(low_stock_data):
-            urun_adi = item['Menu_Urun_ID']['isim']
-            stok_miktari = item['Stok']
-            
-            self.low_stock_table.setItem(row, 0, QtWidgets.QTableWidgetItem(urun_adi))
-            self.low_stock_table.setItem(row, 1, QtWidgets.QTableWidgetItem(str(stok_miktari)))
-            
-            # Uyarı satırlarını vurgula
-            for col in range(2):
-                self.low_stock_table.item(row, col).setForeground(QtGui.QColor("#D32F2F")) # Koyu kırmızı yazı
-                self.low_stock_table.item(row, col).setTextAlignment(QtCore.Qt.AlignmentFlag.AlignVCenter)
-            self.low_stock_table.item(row, 1).setTextAlignment(QtCore.Qt.AlignmentFlag.AlignVCenter | QtCore.Qt.AlignmentFlag.AlignRight)
 
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
