@@ -7,6 +7,8 @@ from page.alinan_urun_ekleme_page import AlinanUrunler
 from page.alinan_urun_dashboard import AlinanUrunlerDashboard
 from page.masaya_urun_ekleme_page import MasaSiparis
 from page.onceki_siparisler_page import OncekiSiparisler
+from page.menu_stok_page import MenuStokMain
+
 
 class MyApp(QtWidgets.QMainWindow):
     def __init__(self):
@@ -111,7 +113,8 @@ class MyApp(QtWidgets.QMainWindow):
         self.setCentralWidget(page)
 
     def stokSayfasiniAc(self):
-        print('Stok sayfasını aç')
+        page=MenuStokMain()
+        self.setCentralWidget(page)
 
     def dockWidgetOlusturma(self):
         self.dock = QtWidgets.QDockWidget("Menü", self)

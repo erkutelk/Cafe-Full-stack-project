@@ -20,9 +20,7 @@ def stok_uyari_listesi(request):
     serializer = StokTakipSerializer(stoklar, many=True)
     return Response({
         'mesaj': 'Stok uyarı stoğunun altına düştü',
-        'Stok': Stok,
-        'uyarı_stok': uyari_stok,
-        'detay': serializer.data
+        'data':serializer.data
     })
 
 
