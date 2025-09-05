@@ -20,4 +20,4 @@ class StokTakipSerializer(serializers.ModelSerializer):
     Menu_Urun_ID = UrunSerializer(read_only=True)
     class Meta:
         model = Stok_Takip
-        fields = ['id', 'Son_Guncelleme', 'Stok', 'Menu_Urun_ID']
+        fields = ['id', 'Son_Guncelleme', 'Stok', 'Menu_Urun_ID','Uyari_Stok']
