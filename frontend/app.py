@@ -48,7 +48,8 @@ class MyApp(QtWidgets.QMainWindow):
             ("Alınan Ürün Ekle", self.alinanUrunlerSayfasiniAc),
             ("Dashboard", self.alinanUrunDashboardSayfasiniAc),
             ("Siparişler", self.siparisSayfasiniAc),
-            ("Geçmiş Siparişler", self.oncekiSiparislerSayfasiniAc)
+            ("Geçmiş Siparişler", self.oncekiSiparislerSayfasiniAc),
+            ("Menü Stok", self.stokSayfasiniAc)
         ]
         for text, callback in buttons_data:
             button = self._create_button(text, self.dock_container, callback)
@@ -108,6 +109,9 @@ class MyApp(QtWidgets.QMainWindow):
     def oncekiSiparislerSayfasiniAc(self):
         page = OncekiSiparisler()
         self.setCentralWidget(page)
+
+    def stokSayfasiniAc(self):
+        print('Stok sayfasını aç')
 
     def dockWidgetOlusturma(self):
         self.dock = QtWidgets.QDockWidget("Menü", self)
