@@ -3,7 +3,7 @@ from rest_framework.decorators import api_view
 from .serializer import StokTakipSerializer
 from .models import Stok_Takip
 from django.db.models import F
-
+from rest_framework import status
 @api_view(['GET'])
 def tum_stok(request):
     stoklar = Stok_Takip.objects.all()
@@ -23,8 +23,14 @@ def stok_uyari_listesi(request):
         'data':serializer.data
     })
 
-
-
+@api_view(['PUT'])
+def stok_guncelle(request,id):
+    stok = Stok_Takip.objects.get(pk=id)
+    serializer = StokTakipSerializer(stok, data=request.data)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data)
+    return Response({'mesaj':'stok güncellenirken hata meydana geldi'}, status=status.HTTP_400_BAD_REQUEST)
 
 # @api_view(['GET'])
 # def stok_tükenmeye_yakin(request):
