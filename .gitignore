@@ -34,3 +34,5 @@ Thumbs.db
 
 docs/_build/
 .pytest_cache
+*.pyc
+__pycache__/
