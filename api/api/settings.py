@@ -40,7 +40,8 @@ INSTALLED_APPS = [
     'menu_api',
     'rest_framework',
     'satin_alinan_urunler_api',
-    'masa_api'
+    'masa_api',
+    'stok_api'
 ]
 
 MIDDLEWARE = [

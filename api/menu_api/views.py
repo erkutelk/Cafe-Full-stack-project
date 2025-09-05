@@ -13,6 +13,25 @@ def liste(request):
     serializer = UrunSerializer(menu, many=True)
     return Response(serializer.data)
 
+
+@api_view(['GET'])
+def dashboardMenu(request):
+    toplam_urun = urun.objects.count()
+    aktif_urun = urun.objects.filter(durum=True).count()
+    pasif_urun = urun.objects.filter(durum=False).count()
+    toplam_kategori = UrunKategori.objects.count()
+
+    # Response
+    data = {
+        'toplam-urun': toplam_urun,
+        'aktif-urun': aktif_urun,
+        'pasif-urun': pasif_urun,
+        'toplam-kategori': toplam_kategori
+    }
+
+    return Response(data, status=status.HTTP_200_OK)
+
+
 @api_view(['GET'])
 def search(request,text):
     menu=urun.objects.filter(Q(isim__icontains=text) |Q (fiyat__icontains=text))
@@ -95,6 +114,15 @@ def urunKategori(request):
     menu = UrunKategori.objects.all()
     serializer = KategoriSerializer(menu, many=True)
     return Response(serializer.data)
+
+
+@api_view(['GET'])
+def toplamKategoriSayisi(request):
+    menu = UrunKategori.objects.all()
+    serializer = KategoriSerializer(menu, many=True)
+    toplam_kategori_sayisi=len(serializer.data)
+    return Response({'kategori-sayisi':toplam_kategori_sayisi},status=status.HTTP_200_OK)
+
 
 @api_view(['POST'])
 def urunKategoriCreate(request):
