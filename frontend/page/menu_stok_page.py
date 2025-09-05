@@ -30,8 +30,6 @@ class MenuStokService:
 class MenuStokMain(QtWidgets.QWidget):
     """
     Menü Stok Yönetimi için ana pencere sınıfı.
-    Bu sınıf, minimalist ve şık bir kafe yönetim paneli sunar.
-    Veriler API'den çekilir ve kullanıcıya modern bir şekilde sunulur.
     """
     PENCERE_ISMI = 'Cafe Stok Yönetimi'
     PENCERE_BOYUT = (100, 100, 1600, 1000)
@@ -105,6 +103,8 @@ class MenuStokMain(QtWidgets.QWidget):
         self.all_stock_table.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectionBehavior.SelectRows)
         all_stock_layout.addWidget(self.all_stock_table)
         
+        self.all_stock_table.itemDoubleClicked.connect(self.on_item_double_clicked)#Çift tıklayınca çalışsın
+        
         content_layout.addWidget(all_stock_panel, 3)
 
         # Sağ taraf: Özet ve Tükenmeye Yakın Ürünler
@@ -156,95 +156,10 @@ class MenuStokMain(QtWidgets.QWidget):
             border-bottom: 2px solid #e9ecef;
             padding-bottom: 10px;
         }
-        
-        #contentContainer {
-            background-color: #FFFFFF;
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-        }
-
-        #panel {
-            background-color: #F8F9FA;
-            border-radius: 15px;
-            padding: 25px;
-            border: 1px solid #dee2e6;
-        }
-
-        QTableWidget {
-            background-color: #FFFFFF;
-            border: 1px solid #dcdfe6;
-            border-radius: 12px;
-            gridline-color: #e9ecef;
-            selection-background-color: #eef2ff;
-            selection-color: #212529;
-            padding: 5px;
-        }
-        
-        QTableWidget::item {
-            padding: 12px;
-            border-bottom: 1px solid #e9ecef;
-        }
-        
-        QHeaderView::section {
-            background-color: #e9ecef;
-            color: #6c757d;
-            padding: 15px;
-            border: none;
-            font-weight: bold;
-        }
-        
-        QScrollBar:vertical {
-            border: none;
-            background: #e9ecef;
-            width: 10px;
-            margin: 0px 0 0px 0;
-            border-radius: 5px;
-        }
-        QScrollBar::handle:vertical {
-            background: #adb5bd;
-            border-radius: 5px;
-            min-height: 20px;
-        }
-        
-        #summaryLabel {
-            font-size: 20px;
-            font-weight: 500;
-            color: #495057;
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid #ced4da;
-        }
-        
-        #summaryLabelWarning {
-            font-size: 20px;
-            font-weight: 500;
-            color: #e03131;
-            background-color: #fff5f5;
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid #e03131;
-        }
-        
-        #refreshButton {
-            background-color: #4CAF50;
-            color: white;
-            padding: 12px 25px;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 16px;
-            border: none;
-        }
-        #refreshButton:hover {
-            background-color: #43a047;
-        }
         """
         self.setStyleSheet(style)
 
-    def load_data(self):
-        """API'den verileri çeker ve tabloya yükler."""
-        print("Veriler yenileniyor...")
-        
+    def load_data(self):        
         all_stock_data = self.MenuStok.tum_stok()
         low_stock_data = self.MenuStok.tukenmeye_yakin().get('data', [])
 
@@ -256,23 +171,22 @@ class MenuStokMain(QtWidgets.QWidget):
         self.all_stock_table.setRowCount(len(all_stock_data))
         for row, item in enumerate(all_stock_data):
             urun = item['Menu_Urun_ID']
+            urun_id = urun['id'] 
             urun_adi = urun['isim']
             stok_miktari = item['Stok']
             kategori = urun['kategori']['kategoriName']
             fiyat = urun['fiyat']
             durum = "Aktif" if urun['durum'] else "Pasif"
 
-            self.all_stock_table.setItem(row, 0, QtWidgets.QTableWidgetItem(urun_adi))
+            # ID'yi ilk hücreye gizli data olarak ekle
+            urun_item = QtWidgets.QTableWidgetItem(urun_adi)
+            urun_item.setData(QtCore.Qt.UserRole, urun_id)
+
+            self.all_stock_table.setItem(row, 0, urun_item)
             self.all_stock_table.setItem(row, 1, QtWidgets.QTableWidgetItem(str(stok_miktari)))
             self.all_stock_table.setItem(row, 2, QtWidgets.QTableWidgetItem(kategori))
             self.all_stock_table.setItem(row, 3, QtWidgets.QTableWidgetItem(f"{fiyat} ₺"))
             self.all_stock_table.setItem(row, 4, QtWidgets.QTableWidgetItem(durum))
-
-            # Tükenmeye yakın olanları vurgula
-            if item in low_stock_data:
-                for col in range(5):
-                    self.all_stock_table.item(row, col).setBackground(QtGui.QColor("#fff5f5"))
-                    self.all_stock_table.item(row, col).setForeground(QtGui.QColor("#e03131"))
 
             # Hücre hizalama
             self.all_stock_table.item(row, 0).setTextAlignment(QtCore.Qt.AlignmentFlag.AlignVCenter)
@@ -280,6 +194,13 @@ class MenuStokMain(QtWidgets.QWidget):
             self.all_stock_table.item(row, 2).setTextAlignment(QtCore.Qt.AlignmentFlag.AlignVCenter)
             self.all_stock_table.item(row, 3).setTextAlignment(QtCore.Qt.AlignmentFlag.AlignVCenter | QtCore.Qt.AlignmentFlag.AlignRight)
             self.all_stock_table.item(row, 4).setTextAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
+
+    def on_item_double_clicked(self, item):
+        """Tabloda çift tıklanınca ürün ID’sini yakalar."""
+        row = item.row()
+        urun_item = self.all_stock_table.item(row, 0)# Buradaki tabloyu alsın
+        urun_id = urun_item.data(QtCore.Qt.UserRole)
+        print("Seçilen ürün ID:", urun_id)
 
 
 if __name__ == '__main__':
