@@ -97,8 +97,9 @@ class MenuStokMain(QtWidgets.QWidget):
         
         self.all_stock_table = QtWidgets.QTableWidget()
         self.all_stock_table.setObjectName("allStockTable")
-        self.all_stock_table.setColumnCount(2)
-        self.all_stock_table.setHorizontalHeaderLabels(['Ürün Adı', 'Miktar'])
+        self.all_stock_table.setColumnCount(5)
+        self.all_stock_table.setHorizontalHeaderLabels(['Ürün Adı', 'Miktar', 'Kategori', 'Fiyat', 'Durum'])
+
         self.all_stock_table.setEditTriggers(QtWidgets.QAbstractItemView.EditTrigger.NoEditTriggers)
         self.all_stock_table.horizontalHeader().setStretchLastSection(True)
         self.all_stock_table.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectionBehavior.SelectRows)
@@ -254,20 +255,32 @@ class MenuStokMain(QtWidgets.QWidget):
         # Tüm stok verilerini tabloya ekle
         self.all_stock_table.setRowCount(len(all_stock_data))
         for row, item in enumerate(all_stock_data):
-            urun_adi = item['Menu_Urun_ID']['isim']
+            urun = item['Menu_Urun_ID']
+            urun_adi = urun['isim']
             stok_miktari = item['Stok']
-            
+            kategori = urun['kategori']['kategoriName']
+            fiyat = urun['fiyat']
+            durum = "Aktif" if urun['durum'] else "Pasif"
+
             self.all_stock_table.setItem(row, 0, QtWidgets.QTableWidgetItem(urun_adi))
             self.all_stock_table.setItem(row, 1, QtWidgets.QTableWidgetItem(str(stok_miktari)))
-            
+            self.all_stock_table.setItem(row, 2, QtWidgets.QTableWidgetItem(kategori))
+            self.all_stock_table.setItem(row, 3, QtWidgets.QTableWidgetItem(f"{fiyat} ₺"))
+            self.all_stock_table.setItem(row, 4, QtWidgets.QTableWidgetItem(durum))
+
             # Tükenmeye yakın olanları vurgula
             if item in low_stock_data:
-                for col in range(2):
+                for col in range(5):
                     self.all_stock_table.item(row, col).setBackground(QtGui.QColor("#fff5f5"))
                     self.all_stock_table.item(row, col).setForeground(QtGui.QColor("#e03131"))
 
+            # Hücre hizalama
             self.all_stock_table.item(row, 0).setTextAlignment(QtCore.Qt.AlignmentFlag.AlignVCenter)
             self.all_stock_table.item(row, 1).setTextAlignment(QtCore.Qt.AlignmentFlag.AlignVCenter | QtCore.Qt.AlignmentFlag.AlignRight)
+            self.all_stock_table.item(row, 2).setTextAlignment(QtCore.Qt.AlignmentFlag.AlignVCenter)
+            self.all_stock_table.item(row, 3).setTextAlignment(QtCore.Qt.AlignmentFlag.AlignVCenter | QtCore.Qt.AlignmentFlag.AlignRight)
+            self.all_stock_table.item(row, 4).setTextAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
+
 
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
