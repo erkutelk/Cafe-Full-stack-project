@@ -10,6 +10,11 @@ def tum_stok(request):
     serializer = StokTakipSerializer(stoklar, many=True)
     return Response(serializer.data)
 
+@api_view(['GET'])
+def stok_get(request,id):
+    stok=Stok_Takip.objects.get(pk=id)
+    serializer=StokTakipSerializer(stok)
+    return Response(serializer.data)
 
 @api_view(['GET'])
 def stok_uyari_listesi(request):
