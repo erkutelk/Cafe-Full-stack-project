@@ -1,62 +1,136 @@
 import sys
-import os
-from PyQt5 import QtWidgets, QtCore, QtGui
-from PyQt5.QtGui import QPixmap
+from PyQt5 import QtWidgets, QtCore
 import requests
+
 
 class Stok_Guncelle(QtWidgets.QWidget):
     PENCERE_ISMI = 'Ürün Güncelle'
     PENCERE_BOYUT = (600, 100, 500, 650)
 
-    def __init__(self, item, parent=None):
+    def __init__(self, item=1, parent=None):
         super().__init__(parent)
 
         self.setWindowTitle(self.PENCERE_ISMI)
         self.setGeometry(*self.PENCERE_BOYUT)
-        self.setStyleSheet("background-color: #f8f9fa; font-family: 'Segoe UI';")
+        self.setStyleSheet("""
+            QWidget {
+                background-color: #f8f9fa;
+                font-family: 'Segoe UI';
+                font-size: 14px;
+            }
+            QGroupBox {
+                font-weight: bold;
+                border: 1px solid #ccc;
+                border-radius: 10px;
+                margin-top: 10px;
+                padding: 10px;
+            }
+            QPushButton {
+                background-color: #007bff;
+                color: white;
+                padding: 8px 16px;
+                border-radius: 8px;
+            }
+            QPushButton:hover {
+                background-color: #0056b3;
+            }
+            QLineEdit, QTextEdit {
+                background-color: white;
+                border: 1px solid #ccc;
+                border-radius: 6px;
+                padding: 5px;
+            }
+        """)
         self.setWindowFlags(QtCore.Qt.Window | QtCore.Qt.WindowCloseButtonHint)
         self.setFixedSize(500, 650)
 
         self.item = item
         self.resim_path = None
-        self.urunGuncelleme()
+        self.initUI()
         self.UrunGet(item)
 
-    
-    def urunGuncelleme(self):
-        self.urun_label = QtWidgets.QLabel('Stok', self)
-        self.urun_label.setGeometry(20, 20, 60, 30)
+    def initUI(self):
+        main_layout = QtWidgets.QVBoxLayout(self)
 
-        self.stok_input = QtWidgets.QTextEdit(self)
-        self.stok_input.setGeometry(20, 90, 150, 30)
+        stok_group = QtWidgets.QGroupBox("Stok Güncelleme")
+        stok_layout = QtWidgets.QFormLayout()
 
+        self.stok_input = QtWidgets.QLineEdit()
+        self.uyari_stok_input = QtWidgets.QLineEdit()
 
-        self.uyari_stok_label = QtWidgets.QLabel('Uyarı Stok', self)
-        self.urun_label.setGeometry(20, 160, 60, 30)
+        stok_layout.addRow("Stok:", self.stok_input)
+        stok_layout.addRow("Uyarı Stok:", self.uyari_stok_input)
 
-        self.uyari_stok_input = QtWidgets.QTextEdit(self)
-        self.uyari_stok_input.setGeometry(20, 220, 150, 30)
+        stok_group.setLayout(stok_layout)
+        main_layout.addWidget(stok_group)
 
-    def UrunGet(self,item):
-        service=StokTakipGuncelleService()
-        print(service.stok_get(item))
+        self.info_group = QtWidgets.QGroupBox("Ürün Bilgileri")
+        self.info_layout = QtWidgets.QFormLayout()
+
+        self.label_isim = QtWidgets.QLabel("-")
+        self.label_fiyat = QtWidgets.QLabel("-")
+        self.label_tarih = QtWidgets.QLabel("-")
+        self.label_id = QtWidgets.QLabel("-")
+        self.label_kategori = QtWidgets.QLabel("-")
+        self.label_son_guncelleme = QtWidgets.QLabel("-")
+        self.label_stok = QtWidgets.QLabel("-")
+        self.label_uyari_stok = QtWidgets.QLabel("-") 
+
+        self.info_layout.addRow("İsim:", self.label_isim)
+        self.info_layout.addRow("Fiyat:", self.label_fiyat)
+        self.info_layout.addRow("Tarih:", self.label_tarih)
+        self.info_layout.addRow("ID:", self.label_id)
+        self.info_layout.addRow("Kategori:", self.label_kategori)
+        self.info_layout.addRow("Son Güncelleme:", self.label_son_guncelleme)
+        self.info_layout.addRow("Stok:", self.label_stok)
+        self.info_layout.addRow("Uyarı Stok:", self.label_uyari_stok) 
+
+        self.info_group.setLayout(self.info_layout)
+        main_layout.addWidget(self.info_group)
+
+        btn_layout = QtWidgets.QHBoxLayout()
+        self.btn_guncelle = QtWidgets.QPushButton("Güncelle")
+        self.btn_kapat = QtWidgets.QPushButton("Kapat")
+        self.btn_kapat.clicked.connect(self.close)
+
+        btn_layout.addWidget(self.btn_guncelle)
+        btn_layout.addWidget(self.btn_kapat)
+        main_layout.addLayout(btn_layout)
+
+    def UrunGet(self, item):
+        service = StokTakipGuncelleService()
+        stok_ = service.stok_get(item)
+
+        deger = stok_['Menu_Urun_ID']
+        kategori = deger['kategori']
+
+        self.label_isim.setText(str(deger['isim']))
+        self.label_fiyat.setText(str(deger['fiyat']))
+        self.label_tarih.setText(str(deger['tarih']))
+        self.label_id.setText(str(deger['id']))
+        self.label_kategori.setText(str(kategori['kategoriName']))
+        self.label_son_guncelleme.setText(str(stok_['Son_Guncelleme']))
+        self.label_stok.setText(str(stok_['Stok']))
+        self.label_uyari_stok.setText(str(stok_['Uyari_Stok']))
 
 
 class StokTakipGuncelleService:
-    BASE_URL='http://127.0.0.1:8000'
-    def stok_get(self,id):
-        url=f'{self.BASE_URL}/stok-get/{id}'
-        response=requests.get(url)
+    BASE_URL = 'http://127.0.0.1:8000'
+
+    def stok_get(self, id):
+        url = f'{self.BASE_URL}/stok-get/{id}'
+        response = requests.get(url)
         return response.json()
-    
-    def stok_guncelle(self,id):
-        url=f'{self.BASE_URL}/stok-guncelle/{id}'
-        data={
-            "Stok":100,
-            "Uyari_Stok":5
+
+    def stok_guncelle(self, id):
+        url = f'{self.BASE_URL}/stok-guncelle/{id}'
+        data = {
+            "Stok": 100,
+            "Uyari_Stok": 5
         }
-        response=requests.put(url=url,json=data)
+        response = requests.put(url=url, json=data)
         return response.json()
+
 
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
