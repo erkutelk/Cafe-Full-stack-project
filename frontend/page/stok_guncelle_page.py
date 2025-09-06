@@ -58,6 +58,8 @@ class Stok_Guncelle(QtWidgets.QWidget):
         self.stok_input = QtWidgets.QLineEdit()
         self.uyari_stok_input = QtWidgets.QLineEdit()
 
+
+
         stok_layout.addRow("Stok:", self.stok_input)
         stok_layout.addRow("Uyarı Stok:", self.uyari_stok_input)
 
@@ -90,6 +92,7 @@ class Stok_Guncelle(QtWidgets.QWidget):
 
         btn_layout = QtWidgets.QHBoxLayout()
         self.btn_guncelle = QtWidgets.QPushButton("Güncelle")
+        self.btn_guncelle.clicked.connect(self.guncelle_button_click_funcation)
         self.btn_kapat = QtWidgets.QPushButton("Kapat")
         self.btn_kapat.clicked.connect(self.close)
 
@@ -113,6 +116,14 @@ class Stok_Guncelle(QtWidgets.QWidget):
         self.label_stok.setText(str(stok_['Stok']))
         self.label_uyari_stok.setText(str(stok_['Uyari_Stok']))
 
+    def guncelle_button_click_funcation(self):
+        stok = self.stok_input.text()# Inputların textlerini almak için yazdık
+        uyari_stok = self.uyari_stok_input.text() # Inputların textlerini almak
+
+        service = StokTakipGuncelleService()
+        value = service.stok_guncelle(self.item, stok, uyari_stok)
+
+        print("API Cevabı:", value)
 
 class StokTakipGuncelleService:
     BASE_URL = 'http://127.0.0.1:8000'
@@ -122,11 +133,11 @@ class StokTakipGuncelleService:
         response = requests.get(url)
         return response.json()
 
-    def stok_guncelle(self, id):
+    def stok_guncelle(self, id, stok, uyari_stok):
         url = f'{self.BASE_URL}/stok-guncelle/{id}'
         data = {
-            "Stok": 100,
-            "Uyari_Stok": 5
+            "Stok": stok,
+            "Uyari_Stok": uyari_stok
         }
         response = requests.put(url=url, json=data)
         return response.json()
