@@ -3,30 +3,6 @@ from PyQt5 import QtWidgets, QtCore, QtGui
 import requests
 import json
 
-class MenuStokService:
-    """API'den menü stok verilerini çeken servis sınıfı."""
-    def tum_stok(self):
-        """Tüm stok verilerini döndürür."""
-        try:
-            url = 'http://127.0.0.1:8000/stok/'
-            response = requests.get(url, timeout=5)
-            response.raise_for_status()
-            return response.json()
-        except requests.exceptions.RequestException as e:
-            print(f"API'den veri alınırken hata oluştu: {e}")
-            return []
-
-    def tukenmeye_yakin(self):
-        """Tükenmeye yakın stok verilerini döndürür."""
-        try:
-            url = 'http://127.0.0.1:8000/stok-tukenmeye-yakin/'
-            response = requests.get(url, timeout=5)
-            response.raise_for_status()
-            return response.json()
-        except requests.exceptions.RequestException as e:
-            print(f"API'den veri alınırken hata oluştu: {e}")
-            return {'data': []}
-
 class MenuStokMain(QtWidgets.QWidget):
     """
     Menü Stok Yönetimi için ana pencere sınıfı.
@@ -196,13 +172,42 @@ class MenuStokMain(QtWidgets.QWidget):
             self.all_stock_table.item(row, 4).setTextAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
 
     def on_item_double_clicked(self, item):
-        """Tabloda çift tıklanınca ürün ID’sini yakalar."""
+        from page.stok_guncelle_page import Stok_Guncelle
         row = item.row()
         urun_item = self.all_stock_table.item(row, 0)# Buradaki tabloyu alsın
         urun_id = urun_item.data(QtCore.Qt.UserRole)
+
+        # Çift tıkladığımda pencere gözüksün
+        self.deger=Stok_Guncelle(urun_id)
+        self.deger.show()
+
         print("Seçilen ürün ID:", urun_id)
 
 
+class MenuStokService:
+    """API'den menü stok verilerini çeken servis sınıfı."""
+    def tum_stok(self):
+        """Tüm stok verilerini döndürür."""
+        try:
+            url = 'http://127.0.0.1:8000/stok/'
+            response = requests.get(url, timeout=5)
+            response.raise_for_status()
+            return response.json()
+        except requests.exceptions.RequestException as e:
+            print(f"API'den veri alınırken hata oluştu: {e}")
+            return []
+
+    def tukenmeye_yakin(self):
+        """Tükenmeye yakın stok verilerini döndürür."""
+        try:
+            url = 'http://127.0.0.1:8000/stok-tukenmeye-yakin/'
+            response = requests.get(url, timeout=5)
+            response.raise_for_status()
+            return response.json()
+        except requests.exceptions.RequestException as e:
+            print(f"API'den veri alınırken hata oluştu: {e}")
+            return {'data': []}
+        
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
     window = MenuStokMain()
