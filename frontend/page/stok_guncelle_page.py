@@ -117,13 +117,19 @@ class Stok_Guncelle(QtWidgets.QWidget):
         self.label_uyari_stok.setText(str(stok_['Uyari_Stok']))
 
     def guncelle_button_click_funcation(self):
+        from PyQt5.QtWidgets import QMessageBox
+
+
         stok = self.stok_input.text()# Inputların textlerini almak için yazdık
         uyari_stok = self.uyari_stok_input.text() # Inputların textlerini almak
-
         service = StokTakipGuncelleService()
-        value = service.stok_guncelle(self.item, stok, uyari_stok)
+        if uyari_stok>stok:
+            QMessageBox.warning(self, "Hata", "Lütfen stok ve uyarı stok değerlerini giriniz.")
+        else:
+            QMessageBox.information(self, "Başarılı", "Başarılı bir şekilde güncellendi")
 
-        print("API Cevabı:", value)
+            value = service.stok_guncelle(self.item, stok, uyari_stok)
+
 
 class StokTakipGuncelleService:
     BASE_URL = 'http://127.0.0.1:8000'
