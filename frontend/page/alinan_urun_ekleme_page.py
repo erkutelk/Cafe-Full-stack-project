@@ -8,12 +8,6 @@ class AlinanUrunler(QtWidgets.QWidget):
     PENCERE_ISMI=' '
     PENCERE_BOYUT=(600,100,800,600)
 
-
-    BASE_URL='http://127.0.0.1:8000/api/alinan-urun'
-    ALINAN_YER_LISTE_URL=f'{BASE_URL}/list'
-    ALINAN_URUN_OLUSUTRMA_URL=f'{BASE_URL}/create'
-
-
     def __init__(self, item=None):
         super().__init__()
         self.item = item
@@ -54,7 +48,7 @@ class AlinanUrunler(QtWidgets.QWidget):
         self.alinan_yer.setStyleSheet('border-radius:10px;')
         self.alinan_yer.setFont(font)
         self.alinan_yer.setStyleSheet('border-radius:10px;')
-        self.combobax_kategoriler(combobox=self.alinan_yer,url=AlinanUrunler.ALINAN_YER_LISTE_URL)
+        self.combobax_kategoriler(combobox=self.alinan_yer)
         
 
 
@@ -70,16 +64,19 @@ class AlinanUrunler(QtWidgets.QWidget):
 
 
     def create(self):
+        alinan_yer_id = int(self.alinan_yer.currentData())
+        print("alinan ürün id",alinan_yer_id)
         data = {
             "isim": self.isim.text(),
             "miktar": self.adet.text(),
             "birim": self.birim_secme(),
             "birim_fiyat": self.birimFiyati.text(),
-            "alinan_yer_id": self.alinan_yer.currentData(),
+            "alinan_yer_id": alinan_yer_id,
             "aciklama": self.aciklama.text()
         }
         try:
-            response = requests.post(url=AlinanUrunler.ALINAN_URUN_OLUSUTRMA_URL, data=data)
+            servis=AlinanUrunServis()
+            response=servis.alinan_urun_olustur(data)
             if response.status_code == 201:
                 self.mesaj.setText('Başarıyla eklendi')
                 self.mesaj.setStyleSheet('color: green; font-weight: bold;')
@@ -91,13 +88,13 @@ class AlinanUrunler(QtWidgets.QWidget):
             self.mesaj.setStyleSheet('color: red; font-weight: bold;')
 
         self.mesaj.show()
-        print(response.json())
 
 
-    def combobax_kategoriler(self,combobox,url):
+    def combobax_kategoriler(self,combobox):
         try:
-            response = requests.get(url)
-            kategoriler = response.json()
+            servis=AlinanUrunServis()
+            kategoriler=servis.alinan_yer_liste()
+            print(kategoriler)
             for k in kategoriler:
                 combobox.addItem(k['Satici_ismi'], k['id'])
         except Exception as e:
@@ -109,17 +106,35 @@ class AlinanUrunler(QtWidgets.QWidget):
     
     
     def _create_line_edit(self,konum,text):
-        self.isim=QtWidgets.QLineEdit(self)
-        self.isim.setPlaceholderText(text)
-        self.isim.setGeometry(*konum)
-        self.isim.setStyleSheet('border-radius:10px;')
-        font = self.isim.font()
+        isim=QtWidgets.QLineEdit(self)
+        isim.setPlaceholderText(text)
+        isim.setGeometry(*konum)
+        isim.setStyleSheet('border-radius:10px;')
+        font = isim.font()
         font.setPointSize(12)
-        self.isim.setFont(font)
-        return self.isim
+        isim.setFont(font)
+        return isim
     
     
+
+class AlinanUrunServis:
+    BASE_URL='http://127.0.0.1:8000/api/alinan-urun/'
+    ALINAN_YER_LISTE_URL=f'{BASE_URL}list'
+    ALINAN_URUN_OLUSUTRMA_URL=f'{BASE_URL}urunler/create'
+
+    def alinan_urun_olustur(self,data):
+        try:
+            response = requests.post(url=self.ALINAN_URUN_OLUSUTRMA_URL,data=data)
+            return response
+        except Exception as e:
+            print('Eklenirken bir hata oluştu',e)
     
+    def alinan_yer_liste(self):
+        response = requests.get(url=self.ALINAN_YER_LISTE_URL)
+        kategoriler = response.json()
+        return kategoriler
+
+
     
 
     
