@@ -855,9 +855,9 @@ class MasaSiparis(QtWidgets.QMainWindow):
             if isinstance(w, QtWidgets.QPushButton):
                 busy = w.property("tableBusy")
                 if busy:
-                    w.setStyleSheet(w.styleSheet() + f"background:rgba(239,68,68,0.1); color:{danger};")
-                else:
                     w.setStyleSheet(w.styleSheet() + f"background:rgba(16,185,129,0.1); color:{success};")
+                else:
+                    w.setStyleSheet(w.styleSheet() + f"background:rgba(239,68,68,0.1); color:{danger};")
 
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
