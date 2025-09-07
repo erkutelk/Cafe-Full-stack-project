@@ -48,14 +48,39 @@ def siparisOlustur(request):
         return Response({'hata':f'Sipariş oluşturulurken hata meydana geldi{e}'},status=status.HTTP_400_BAD_REQUEST)
 
 
+from stok_api.models import Stok_Takip
+
 @api_view(['POST'])
 def siparisKalemiCreate(request):
-    serializer=SiparisKalemiSerializer(data=request.data)
-    if serializer.is_valid():
-        serializer.save()
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
-    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    data = request.data
+    siparis_id = data.get('siparis_id')
+    urun_id = data.get('urun_id')
+    adet = int(data.get('adet', 1))#Müşterinin istediği adet
 
+    try:
+        stok_obj = Stok_Takip.objects.get(Menu_Urun_ID=urun_id)#Stokta olan miktar
+        if stok_obj.Stok < adet:
+            return Response({"hata": f"{stok_obj.Menu_Urun_ID.isim} stokta yeterli değil!"}, status=status.HTTP_400_BAD_REQUEST)
+    except Stok_Takip.DoesNotExist:
+        return Response({"hata": "Stok kaydı bulunamadı!"}, status=status.HTTP_400_BAD_REQUEST)
+
+    # Aynı sipariş kalemi var mı kontrol et
+    kalem, created = SiparisKalemi_model.objects.get_or_create(#Eğer sipariş varsa ekle yoksa yeninde oluştur
+        siparis_id=siparis_id,
+        urun_id=urun_id,
+        defaults={'adet': 0, 'notlar': data.get('notlar', '')}
+    )
+
+    # Yeni eklenen miktarı ekle
+    kalem.adet += adet #Müştrei aynı üründen sipariş verdiğinde onun üzerine yaz
+    kalem.save()
+
+    # Stoktan düş
+    stok_obj.Stok -= adet #Müşteri sipariş verdiğinde stoktan düş
+    stok_obj.save()
+
+    serializer = SiparisKalemiSerializer(kalem)
+    return Response(serializer.data, status=status.HTTP_201_CREATED)
 
 
 
