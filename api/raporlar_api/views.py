@@ -5,6 +5,9 @@ from masa_api.models import Masa_model
 from masa_api.serializer import SiparisSerializer
 from masa_api.models import Siparis_model
 
+from menu_api.serializer import UrunSerializer
+from menu_api.models import urun
+
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
 
@@ -84,3 +87,33 @@ def ortalama_gelen_musteri_sayisi(request):
                        for tarih in gunluk_toplam}
     
     return Response(gunluk_ortalama)
+
+
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from collections import Counter
+@api_view(['GET'])
+def en_cok_siparis_edilen_urun(request):
+    siparisler = Siparis_model.objects.filter(tamamlandi=True)
+    serializer = SiparisSerializer(siparisler, many=True)
+
+    urun_bilgileri = []
+
+    for siparis in serializer.data:
+        for kalem in siparis['kalemler']:
+            urun_bilgileri.append({
+                'urun': kalem['urun']['isim'],
+                'urun_id': kalem['urun']['id'],
+                'fiyat': kalem['urun']['fiyat'],
+                'adet': kalem['adet'],
+            })
+
+    urun_adet_toplam = defaultdict(int)
+    for urun in urun_bilgileri:
+        urun_adet_toplam[urun['urun']] += urun['adet']
+
+    urunler_toplam_listesi = [{'Ürün': k, 'Toplam Adet': v} for k, v in urun_adet_toplam.items()]
+
+    print(urunler_toplam_listesi)
+    return Response({'data': urunler_toplam_listesi})
+
