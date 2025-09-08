@@ -18,7 +18,7 @@ class AlinanUrunlerDashboard(QtWidgets.QWidget):
     def set_style(self):
         self.setStyleSheet("""
             QWidget {
-                background-color: #F0F2F5;
+                background-color: transparent;
                 font-family: 'Segoe UI', sans-serif;
             }
             QLabel {
