@@ -5,5 +5,8 @@ urlpatterns = [
     path('masa-sayisi/',views.masa_list),
 
     #SIPARISLER
-    path('siparisler/',views.siparis_list)
+    path('siparisler/',views.siparis_list),
+
+    #En Çok Oturulan Masa
+    path('en-cok-sipariş-verilen-masa/',views.en_cok_siparis_oturulan_masa)
 ]
