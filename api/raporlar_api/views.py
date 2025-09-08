@@ -61,3 +61,26 @@ def en_cok_siparis_oturulan_masa(request):
         'En çok sipariş verilen masa id': en_cok_tekrar_eden,
         'Kaç Kez Tekrar etti': f'{en_cok_tekrar_eden_adet} Adet',
     })
+
+from collections import defaultdict
+from datetime import datetime
+
+@api_view(['GET'])
+def ortalama_gelen_musteri_sayisi(request):
+    models = Siparis_model.objects.filter(tamamlandi=True)
+    serializer = SiparisSerializer(models, many=True)
+    
+    gunluk_toplam = defaultdict(int)
+    gunluk_siparis_sayisi = defaultdict(int)
+    
+    for siparis in serializer.data:
+        tarih = datetime.fromisoformat(siparis['tarih']).strftime('%d/%m/%Y')
+        musteri_sayisi = siparis.get('musteri_sayisi', 1)
+        gunluk_toplam[tarih] += musteri_sayisi
+        gunluk_siparis_sayisi[tarih] += 1
+    
+    # Günlük ortalama
+    gunluk_ortalama = {tarih: gunluk_toplam[tarih]/gunluk_siparis_sayisi[tarih] 
+                       for tarih in gunluk_toplam}
+    
+    return Response(gunluk_ortalama)
