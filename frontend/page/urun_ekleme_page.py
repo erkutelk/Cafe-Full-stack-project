@@ -131,10 +131,9 @@ class urunEkleme(QtWidgets.QWidget):
         main_layout.addWidget(self.gonder_button)
 
     def load_categories(self):
-        url = 'http://127.0.0.1:8000/api/kategori/'
         try:
-            response = requests.get(url)
-            kategoriler = response.json()
+            servis=MenuUrunEklemeServis()
+            kategoriler=servis.Kategoriler()
             for k in kategoriler:
                 self.kategori_combo.addItem(k['kategoriName'], k['id'])
         except Exception as e:
@@ -149,29 +148,17 @@ class urunEkleme(QtWidgets.QWidget):
             print("Seçilen resim:", self.resim_path)
 
     def test_post(self):
-        isim = self.isim_edit.text()
-        fiyat = self.fiyat_edit.text() or '100'
-        durum = self.durum_radio.isChecked()
-        kategori_id = self.kategori_combo.currentData()
-
-        if not hasattr(self, "resim_path") or not self.resim_path:
-            QtWidgets.QMessageBox.warning(self, "Hata", "Lütfen bir resim seçin!")
-            return
-
-        url = 'http://127.0.0.1:8000/api/create/'
-        data = {
-            'isim': isim,
-            'fiyat': fiyat,
-            'kategori_id': kategori_id,
-            'durum': str(durum).lower()
-        }
-        files = {"resim": open(self.resim_path, "rb")}
         try:
-            response = requests.post(url, data=data, files=files)
-            print(response.json())
+            isim = self.isim_edit.text()
+            fiyat = self.fiyat_edit.text() or '100'
+            durum = self.durum_radio.isChecked()
+            kategori_id = self.kategori_combo.currentData()
+            servis=MenuUrunEklemeServis()
+            servis.create(isim=isim,fiyat=fiyat,durum=durum,kategori_id=kategori_id)
             self.clear_form()
         except Exception as e:
             QtWidgets.QMessageBox.warning(self, "Hata", f"Veri gönderilemedi: {e}")
+
 
     def clear_form(self):
         self.isim_edit.clear()
@@ -180,6 +167,45 @@ class urunEkleme(QtWidgets.QWidget):
         self.kategori_combo.setCurrentIndex(0)
         self.resim_label.clear()
         self.resim_path = None
+
+
+class MenuUrunEklemeServis:
+    KATEGORILER_API='http://127.0.0.1:8000/api/kategori/'
+    CREATE_API='http://127.0.0.1:8000/api/create/'
+
+    def Kategoriler(self):
+        try:
+            response = requests.get(self.KATEGORILER_API)
+            kategoriler = response.json()
+
+            return kategoriler
+        except Exception as e:
+            print("Kategori yüklenemedi:", e)
+
+    def create(self,isim:str,fiyat:float,kategori_id:int,durum:bool):
+        data = {
+            'isim': isim,
+            'fiyat': fiyat,
+            'kategori_id': kategori_id,
+            'durum': str(durum).lower()
+        }
+
+        files = {}
+        try:
+            if hasattr(self, "resim_path") and self.resim_path:
+                files["resim"] = open(self.resim_path, "rb")
+
+            if files:
+                response = requests.post(self.CREATE_API, data=data, files=files)
+            else:
+                response = requests.post(self.CREATE_API, data=data)
+        except Exception as e:
+            print('Hata meydana geldi')
+
+        finally:
+            if files:
+                files["resim"].close()
+
 
 
 if __name__ == '__main__':

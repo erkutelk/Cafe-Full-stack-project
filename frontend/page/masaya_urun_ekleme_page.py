@@ -11,10 +11,6 @@ URUN_API = "http://127.0.0.1:8000/api/list/"
 SIPARIS_KALEMI_API = "http://127.0.0.1:8000/api/siparis-olusturma/siparis-kalemi/create"
 SIPARIS_GET = 'http://127.0.0.1:8000/api/siparis-olusturma/siparis/'
 SIPARIS_OLUSTUR_URL = 'http://127.0.0.1:8000/api/siparis-olusturma/siparis-olustur/siparis-create'
-
-# Statik resim klasörü: BURAYI KESİNLİKLE KONTROL EDİN VE DOĞRU YOLU VERİN
-# API'den gelen resim yolları genellikle 'media/menu_resimleri/resim_adi.jpg' şeklinde olur.
-# Bu durumda IMAGE_BASE_PATH'in doğrudan 'menu_resimleri' klasörünü işaret etmesi gerekir.
 IMAGE_BASE_PATH = r"C:\Users\erkut\Cafe-Projects\api\menu_resimleri"
 
 
@@ -240,7 +236,7 @@ class MasaSiparis(QtWidgets.QMainWindow):
         filters.addWidget(self.search, 2)
 
         self.category_area = QtWidgets.QScrollArea()
-        self.category_area.setStyleSheet("border: 0px; background: #93D929; border-radius:12px;")
+        self.category_area.setStyleSheet("border: 0px; background: #727273; border-radius:12px;")
         
 
         self.category_area.setWidgetResizable(True)
@@ -855,9 +851,9 @@ class MasaSiparis(QtWidgets.QMainWindow):
             if isinstance(w, QtWidgets.QPushButton):
                 busy = w.property("tableBusy")
                 if busy:
-                    w.setStyleSheet(w.styleSheet() + f"background:rgba(239,68,68,0.1); color:{danger};")
-                else:
                     w.setStyleSheet(w.styleSheet() + f"background:rgba(16,185,129,0.1); color:{success};")
+                else:
+                    w.setStyleSheet(w.styleSheet() + f"background:rgba(239,68,68,0.1); color:{danger};")
 
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
