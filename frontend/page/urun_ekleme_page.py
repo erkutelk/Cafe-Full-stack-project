@@ -154,10 +154,6 @@ class urunEkleme(QtWidgets.QWidget):
         durum = self.durum_radio.isChecked()
         kategori_id = self.kategori_combo.currentData()
 
-        if not hasattr(self, "resim_path") or not self.resim_path:
-            QtWidgets.QMessageBox.warning(self, "Hata", "Lütfen bir resim seçin!")
-            return
-
         url = 'http://127.0.0.1:8000/api/create/'
         data = {
             'isim': isim,
@@ -165,13 +161,25 @@ class urunEkleme(QtWidgets.QWidget):
             'kategori_id': kategori_id,
             'durum': str(durum).lower()
         }
-        files = {"resim": open(self.resim_path, "rb")}
+
+        files = {}
+        if hasattr(self, "resim_path") and self.resim_path:  # ✅ sadece varsa ekle
+            files["resim"] = open(self.resim_path, "rb")
+
         try:
-            response = requests.post(url, data=data, files=files)
+            if files:
+                response = requests.post(url, data=data, files=files)
+            else:
+                response = requests.post(url, data=data)
+
             print(response.json())
             self.clear_form()
         except Exception as e:
             QtWidgets.QMessageBox.warning(self, "Hata", f"Veri gönderilemedi: {e}")
+        finally:
+            # Açık dosyayı kapatalım (memory leak olmasın)
+            if files:
+                files["resim"].close()
 
     def clear_form(self):
         self.isim_edit.clear()
