@@ -47,11 +47,12 @@ class MyApp(QtWidgets.QMainWindow):
         layout.addWidget(version_label)
         buttons_data = [
             ("Tüm Ürünler", self.tumUrunlerSayfasiniAc),
-            ("Alınan Ürün Ekle", self.alinanUrunlerSayfasiniAc),
+            # ("Alınan Ürün Ekle", self.alinanUrunlerSayfasiniAc),
             ("Dashboard", self.alinanUrunDashboardSayfasiniAc),
             ("Siparişler", self.siparisSayfasiniAc),
             ("Geçmiş Siparişler", self.oncekiSiparislerSayfasiniAc),
-            ("Menü Stok", self.stokSayfasiniAc)
+            ("Menü Stok", self.stokSayfasiniAc),
+            ("Raporlar",self.RaporlarPage)
         ]
         for text, callback in buttons_data:
             button = self._create_button(text, self.dock_container, callback)
@@ -96,10 +97,9 @@ class MyApp(QtWidgets.QMainWindow):
         second_window_widget = SecondWindow()
         self.setCentralWidget(second_window_widget)
 
-    def alinanUrunlerSayfasiniAc(self):
-        AlinanUrunlerPage = AlinanUrunler()
-        self.setCentralWidget(AlinanUrunlerPage)
-
+    def RaporlarPage(self):
+        print('Raporlar sayfası açılıyor')
+    
     def alinanUrunDashboardSayfasiniAc(self):
         page = AlinanUrunlerDashboard()
         self.setCentralWidget(page)
