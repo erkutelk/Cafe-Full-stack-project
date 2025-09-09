@@ -98,6 +98,9 @@ class MyApp(QtWidgets.QMainWindow):
         self.setCentralWidget(second_window_widget)
 
     def RaporlarPage(self):
+        from page.raporlar_page import SecondWindow
+        window=SecondWindow()
+        self.setCentralWidget(window)
         print('Raporlar sayfası açılıyor')
     
     def alinanUrunDashboardSayfasiniAc(self):
