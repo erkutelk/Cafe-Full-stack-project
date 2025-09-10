@@ -9,8 +9,8 @@ class AlinanUrunlerDashboard(QtWidgets.QWidget):
 
     def __init__(self, item=None):
         super().__init__()
-        self.setWindowTitle(AlinanUrunlerDashboard.PENCERE_ISMI)
-        self.setGeometry(*AlinanUrunlerDashboard.PENCERE_BOYUT)
+        self.setWindowTitle(self.PENCERE_ISMI)
+        self.setGeometry(*self.PENCERE_BOYUT)
         self.set_style()
         self.init_ui()
         self.load_data()
@@ -67,13 +67,20 @@ class AlinanUrunlerDashboard(QtWidgets.QWidget):
         header_layout.addWidget(title_label)
         header_layout.addStretch()
 
-        self.add_product_btn = QtWidgets.QPushButton("Yeni Alınan Ürün Ekle")
+        self.add_product_btn = QtWidgets.QPushButton("Yeni Ürün Ekle")
         self.add_product_btn.setObjectName("addButton")
         self.add_product_btn.setFixedSize(200, 45)
         self.add_product_btn.clicked.connect(self.add_new_product)
-        header_layout.addWidget(self.add_product_btn)
-        main_layout.addLayout(header_layout)
 
+        self.alinan_yer_ekleme = QtWidgets.QPushButton("Yeni Alınan Yer Ekle") 
+        self.alinan_yer_ekleme.setObjectName("addButton") 
+        self.alinan_yer_ekleme.setFixedSize(200, 45)
+
+        header_layout.addWidget(self.add_product_btn)
+        header_layout.addWidget(self.alinan_yer_ekleme)
+        
+        main_layout.addLayout(header_layout)
+        self.alinan_yer_ekleme.clicked.connect(self.alinan_yer_ekle)
         raporlar = self.alinan_urun_giderler()
         cards_layout = QtWidgets.QHBoxLayout()
         cards_layout.setSpacing(20)
@@ -170,8 +177,12 @@ class AlinanUrunlerDashboard(QtWidgets.QWidget):
         except Exception as e:
             print(e)
             QtWidgets.QMessageBox.critical(self, "Hata", f"Pencere açılamadı: {e}")
-
-
+            
+    def alinan_yer_ekle(self):
+        from alinan_yer_ekleme import AlinanYerEkle
+        self.deger=AlinanYerEkle()
+        self.deger.show()
+        
 
 
 class AlinanUrunlerService:
