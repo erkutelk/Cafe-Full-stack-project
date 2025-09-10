@@ -20,14 +20,18 @@ class AlinanUrun(models.Model):
         ],
         default="adet"
     )
-    birim_fiyat = models.DecimalField(max_digits=10,decimal_places=2,help_text="Birim başına fiyat")
+    birim_fiyat = models.DecimalField(max_digits=10, decimal_places=2, help_text="Birim başına fiyat")
     tarih = models.DateField(auto_now_add=True)
     alinan_yer = models.ForeignKey(NeredenAlindi, on_delete=models.CASCADE, null=True)
-    aciklama=models.TextField(blank=True,null=True)
+    aciklama = models.TextField(blank=True, null=True)
 
+    @property
+    def toplam_fiyat(self):
+        return self.birim_fiyat * 1  
 
     def __str__(self):
-        return f"{self.isim} - {self.miktar} {self.birim} - {self.toplam_fiyat} ₺"
+        return f"{self.isim} - {self.birim_fiyat} ₺"
+
 
 class GunlukSiparisToplam(models.Model):
     tarih=models.DateField(unique=True)
@@ -61,3 +65,12 @@ class AlinanUrunlerFatura(models.Model):
     @property
     def toplam_tutar(self):
         return sum([urun.toplam_fiyat for urun in self.urunler.all()])
+
+class FaturaUrun(models.Model):
+    fatura = models.ForeignKey(AlinanUrunlerFatura, on_delete=models.CASCADE)
+    urun = models.ForeignKey('AlinanUrun', on_delete=models.CASCADE)
+    miktar = models.DecimalField(max_digits=8, decimal_places=2, default=1)
+    alinan_yer = models.ForeignKey(NeredenAlindi, on_delete=models.CASCADE)
+
+    def __str__(self):
+        return f"{self.urun.isim} - {self.miktar} {self.urun.birim}"

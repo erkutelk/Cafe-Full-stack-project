@@ -14,7 +14,9 @@ urlpatterns = [
     path('list',views.AlinanYerGet),
     path('create',views.AlinanYerPost),
     path('guncelle/<int:id>',views.AlinanYerPut),
-    path('delete/<int:id>',views.AlinanYerDelete)
+    path('delete/<int:id>',views.AlinanYerDelete),
+
+    path('fatura',views.fatura_olustur),
 
 
 

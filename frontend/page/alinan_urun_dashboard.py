@@ -188,11 +188,16 @@ class AlinanUrunlerDashboard(QtWidgets.QWidget):
 class AlinanUrunlerService:
     TUM_URUNLER = 'http://127.0.0.1:8000/api/alinan-urun/urunler'
     FATURALAR = 'http://127.0.0.1:8000/api/alinan-urun/urunler/gunluk-toplam-fatura'
+    FATURALAR_EKLEME='http://127.0.0.1:8000/api/alinan-urun/fatura'
 
     def AlinanUrunlerTamami(self):
         try:
             response = requests.get(self.TUM_URUNLER)
             response.raise_for_status()
+            self.FaturaGiris(1,5,1)
+            self.FaturaGiris(1,2,1)
+            self.FaturaGiris(1,3,1)
+            self.FaturaGiris(1,1,1)
             return response.json()
         except requests.exceptions.RequestException as e:
             return []
@@ -208,6 +213,16 @@ class AlinanUrunlerService:
             return []
         except ValueError:
             return []
+    
+    def FaturaGiris(self,urun_id,miktar,alinan_yer_id):
+        liste=[]
+        url=self.FATURALAR_EKLEME
+        data={"urunler": [
+            {"urun_id": urun_id, "miktar": miktar, "alinan_yer_id": int(alinan_yer_id)},
+            ]
+        }
+        # requests.post(url=url,data=liste)
+        liste.append(data)
 
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
