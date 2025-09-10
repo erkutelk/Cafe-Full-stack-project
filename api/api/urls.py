@@ -7,5 +7,6 @@ urlpatterns = [
     path('api/alinan-urun/', include('satin_alinan_urunler_api.urls')),
     path('api/siparis-olusturma/', include('masa_api.urls')),
     path('',include('stok_api.urls')),
+    path('',include('raporlar_api.urls')),
     path('admin/', admin.site.urls),
 ]
