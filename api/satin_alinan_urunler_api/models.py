@@ -55,3 +55,14 @@ def gunluk_toplam_guncelle(sender, instance, **kwargs):
         defaults={'günlük_toplam': bugun_toplam}
     )
 
+
+class AlinanUrunlerFatura(models.Model):
+    urunler = models.ManyToManyField(AlinanUrun)
+    fatura_tarih = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Fatura #{self.id} - {self.fatura_tarih.date()}"
+    
+    @property
+    def toplam_tutar(self):
+        return sum([urun.toplam_fiyat for urun in self.urunler.all()])
