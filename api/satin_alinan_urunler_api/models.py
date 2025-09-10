@@ -10,7 +10,6 @@ class NeredenAlindi(models.Model):
     
 class AlinanUrun(models.Model):
     isim = models.CharField(max_length=100)  
-    miktar = models.DecimalField(max_digits=8,decimal_places=2,help_text="Ürün miktarı (örn: 10.00, 2.50)")
     birim = models.CharField(
         max_length=20,
         choices=[
@@ -22,14 +21,10 @@ class AlinanUrun(models.Model):
         default="adet"
     )
     birim_fiyat = models.DecimalField(max_digits=10,decimal_places=2,help_text="Birim başına fiyat")
-    toplam_fiyat = models.DecimalField(max_digits=12,decimal_places=2,editable=False)
     tarih = models.DateField(auto_now_add=True)
     alinan_yer = models.ForeignKey(NeredenAlindi, on_delete=models.CASCADE, null=True)
     aciklama=models.TextField(blank=True,null=True)
-    
-    def save(self, *args, **kwargs):
-        self.toplam_fiyat = self.miktar * self.birim_fiyat
-        super().save(*args, **kwargs)
+
 
     def __str__(self):
         return f"{self.isim} - {self.miktar} {self.birim} - {self.toplam_fiyat} ₺"
