@@ -14,12 +14,12 @@ class AlinanUrunlerDashboard(QtWidgets.QWidget):
         self.setGeometry(*self.PENCERE_BOYUT)
         self.daha_onceden_alinan_tum_urunler()
         self.buton=QtWidgets.QPushButton(self)
-
-    def daha_onceden_alinan_tum_urunler(self):
-        deger=self.servis.alinan_tum_urunler()
-        print(deger)
-        for a in deger:
-            print(a)
+        self.servis.FaturayaUrunEkle(1,2)
+        self.servis.FaturayaUrunEkle(2,3)
+        self.servis.FaturayaUrunEkle(3,1)
+        self.servis.FaturayaUrunEkle(2,1)
+        self.servis.FaturayaUrunEkle(3,1)
+        self.servis.fatura_kaydet()
         
 
 
@@ -27,7 +27,20 @@ class AlinanUrunlerDashboard(QtWidgets.QWidget):
 
 
 class AlinanUrunlerService:
+    FATURADAKI_URUNLER=[]
     FATURALAR_EKLEME='http://127.0.0.1:8000/api/alinan-urun/fatura'
+
+    def FaturayaUrunEkle(self,urun_id,miktar):
+        data={'urun_id':urun_id,'miktar':miktar}
+        self.FATURADAKI_URUNLER.append(data)
+    
+    def fatura_kaydet(self):
+        fatura_gonder_dicit={'urunler':self.FATURADAKI_URUNLER}
+        print(fatura_gonder_dicit)
+
+
+
+
     def FaturaGiris(self, urun_id, miktar):
         url = self.FATURALAR_EKLEME
         data = {
