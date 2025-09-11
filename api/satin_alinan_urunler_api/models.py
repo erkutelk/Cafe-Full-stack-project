@@ -25,10 +25,6 @@ class AlinanUrun(models.Model):
     alinan_yer = models.ForeignKey(NeredenAlindi, on_delete=models.CASCADE, null=True)
     aciklama = models.TextField(blank=True, null=True)
 
-    @property
-    def toplam_fiyat(self):
-        return self.birim_fiyat * 1  
-
     def __str__(self):
         return f"{self.isim} - {self.birim_fiyat} ₺"
 

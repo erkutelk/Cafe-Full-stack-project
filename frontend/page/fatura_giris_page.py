@@ -13,11 +13,14 @@ class AlinanUrunlerDashboard(QtWidgets.QWidget):
         self.setWindowTitle(self.PENCERE_ISMI)
         self.setGeometry(*self.PENCERE_BOYUT)
         self.daha_onceden_alinan_tum_urunler()
+        self.buton=QtWidgets.QPushButton(self)
 
     def daha_onceden_alinan_tum_urunler(self):
         deger=self.servis.alinan_tum_urunler()
+        print(deger)
         for a in deger:
             print(a)
+        
 
 
     

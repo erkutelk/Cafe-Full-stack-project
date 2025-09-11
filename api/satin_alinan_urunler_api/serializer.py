@@ -17,8 +17,8 @@ class AlinanUrunSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = AlinanUrun
-        fields = ['id', 'isim', 'birim', 'birim_fiyat', 'toplam_fiyat', 'tarih', 'alinan_yer', 'alinan_yer_id', 'aciklama']
-        read_only_fields = ['toplam_fiyat', 'tarih']
+        fields = ['id', 'isim', 'birim', 'birim_fiyat', 'tarih', 'alinan_yer', 'alinan_yer_id', 'aciklama']
+        read_only_fields = ['tarih']
 
 from rest_framework import serializers
 from .models import FaturaUrun, AlinanUrun
