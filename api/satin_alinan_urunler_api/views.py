@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from satin_alinan_urunler_api.models import AlinanUrun,GunlukSiparisToplam,NeredenAlindi,FaturaUrun
-from satin_alinan_urunler_api.serializer import AlinanUrunSerializer,NeredenAlindiSerializer,GunlukSiparisToplamSerializer
+from satin_alinan_urunler_api.serializer import AlinanUrunSerializer,NeredenAlindiSerializer,GunlukSiparisToplamSerializer,TumFaturalarSerializer
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
 from rest_framework import status
@@ -141,7 +141,7 @@ def fatura_olustur(request):
 @api_view(['GET'])
 def tum_faturalar(request):
     faturalar = AlinanUrunlerFatura.objects.all()
-    serializer = AlinanUrunlerFaturaSerializer(faturalar, many=True)
+    serializer = TumFaturalarSerializer(faturalar, many=True)
     return Response(serializer.data)
 
 

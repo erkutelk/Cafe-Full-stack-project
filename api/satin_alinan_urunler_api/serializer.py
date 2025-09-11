@@ -60,3 +60,9 @@ class GunlukSiparisToplamSerializer(serializers.ModelSerializer):
     class Meta:
         model = GunlukSiparisToplam
         fields = ['tarih', 'günlük_toplam']
+
+class TumFaturalarSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = AlinanUrunlerFatura
+        fields = ["id", "fatura_tarih", "toplam_tutar"]
+
