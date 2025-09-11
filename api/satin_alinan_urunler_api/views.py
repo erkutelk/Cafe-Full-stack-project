@@ -138,4 +138,11 @@ def fatura_olustur(request):
     return Response(serializer.data, status=status.HTTP_201_CREATED)
 
 
+@api_view(['GET'])
+def tum_faturalar(request):
+    faturalar = AlinanUrunlerFatura.objects.all()
+    serializer = AlinanUrunlerFaturaSerializer(faturalar, many=True)
+    return Response(serializer.data)
+
+
 

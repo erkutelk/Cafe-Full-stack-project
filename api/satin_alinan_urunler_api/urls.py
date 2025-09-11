@@ -17,6 +17,7 @@ urlpatterns = [
     path('delete/<int:id>',views.AlinanYerDelete),
 
     path('fatura',views.fatura_olustur),
+    path('tum-faturalar',views.tum_faturalar),
 
 
 
