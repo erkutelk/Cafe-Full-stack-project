@@ -127,13 +127,15 @@ def fatura_olustur(request):
 
     for item in urunler_data:
         urun = AlinanUrun.objects.get(id=item['urun_id'])
-        alinan_yer = NeredenAlindi.objects.get(id=item['alinan_yer_id'])
+        # alinan_yer = NeredenAlindi.objects.get(id=item['alinan_yer_id'])
         FaturaUrun.objects.create(
             fatura=fatura,
             urun=urun,
-            miktar=item['miktar'],
-            alinan_yer=alinan_yer
+            miktar=item['miktar']
         )
 
     serializer = AlinanUrunlerFaturaSerializer(fatura)
     return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+
+
