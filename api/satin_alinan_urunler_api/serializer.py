@@ -1,51 +1,15 @@
 from rest_framework import serializers
-from .models import AlinanUrun,NeredenAlindi,GunlukSiparisToplam
+from .models import AlinanUrun, NeredenAlindi, GunlukSiparisToplam, AlinanUrunlerFatura, FaturaUrun
 import re
 
-
-
 class NeredenAlindiSerializer(serializers.ModelSerializer):
-    Satici_ismi = serializers.CharField(
-    max_length=100,
-    error_messages={
-        'blank': 'Satıcı ismi boş olamaz.',
-        'required': 'Satıcı ismi gereklidir.'
-    }
-    )
-
     class Meta:
         model = NeredenAlindi
         fields = ['id', 'Satici_ismi']
-    
-
-    # Burası view dışında kontrol etmek için kullanılır, değer buradan kontrol edilir
-    def validate_Satici_ismi(self, value):
-        if len(value.strip()) < 3:
-            raise serializers.ValidationError('Satıcı ismi en az 3 karakter olmalı')
-        
-        # Burası sadece harf rakam boşluk kontrolü yapar, emoji girmek istediğimizde hata verir
-        if not re.match(r'^[\w\s]+$', value):
-                raise serializers.ValidationError('Satıcı ismi sadece harf, sayı ve boşluk içerebilir.')
-        
-        return value
-
-
-
 
 class AlinanUrunSerializer(serializers.ModelSerializer):
     alinan_yer = NeredenAlindiSerializer(read_only=True)
-    birim = serializers.ChoiceField(
-        choices=[choice[0] for choice in AlinanUrun._meta.get_field('birim').choices],
-        error_messages={
-            'invalid_choice': "Lütfen geçerli bir birim girin. Örnek: adet, kg, lt, paket"
-        }
-    )
-    # AlinanUrun._meta.get_field('birim') Model alanındaki birim alanını alır
-    # choices modeldeki tanımlı değerler listesini alır
-    # [choice[0] for choice in ...] Sadece veritabanına kaydedilecek verilerin listesi için kullanılır
-
-
-    alinan_yer_id = serializers.PrimaryKeyRelatedField(    
+    alinan_yer_id = serializers.PrimaryKeyRelatedField(
         queryset=NeredenAlindi.objects.all(),
         source='alinan_yer',
         write_only=True
@@ -53,25 +17,46 @@ class AlinanUrunSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = AlinanUrun
-        fields = [
-            'id', 'isim', 'miktar', 'birim', 'birim_fiyat',
-            'toplam_fiyat', 'tarih', 'alinan_yer', 'alinan_yer_id', 'aciklama'
-        ]
-        read_only_fields = ['toplam_fiyat', 'tarih']
+        fields = ['id', 'isim', 'birim', 'birim_fiyat', 'tarih', 'alinan_yer', 'alinan_yer_id', 'aciklama']
+        read_only_fields = ['tarih']
 
-    def validate_isim(self, value):
-        if len(value.strip()) < 2:
-            raise serializers.ValidationError("İsim en az 2 karakter olmalı")
-        return value
+from rest_framework import serializers
+from .models import FaturaUrun, AlinanUrun
 
-    def validate_miktar(self, value):
-        if value <= 0:
-            raise serializers.ValidationError("Miktar 0 veya negatif olamaz")
-        return value
-    
+class FaturaUrunSerializer(serializers.ModelSerializer):
+    urun = serializers.PrimaryKeyRelatedField(queryset=AlinanUrun.objects.all())
+    urun_isim = serializers.CharField(source='urun.isim', read_only=True)
+    birim_fiyat = serializers.DecimalField(source='urun.birim_fiyat', max_digits=10, decimal_places=2, read_only=True)
+    alinan_yer_isim = serializers.CharField(source='alinan_yer.Satici_ismi', read_only=True)
 
+    class Meta:
+        model = FaturaUrun
+        fields = ['urun','urun_isim','birim_fiyat','miktar','alinan_yer_isim']
+
+    def get_toplam_fiyat(self, obj):
+        return obj.urun.birim_fiyat * obj.miktar
+
+
+class AlinanUrunlerFaturaSerializer(serializers.ModelSerializer):
+    urunler = FaturaUrunSerializer(source='faturaurun_set', many=True)
+    toplam_tutar = serializers.ReadOnlyField()
+
+    class Meta:
+        model = AlinanUrunlerFatura
+        fields = ['id', 'fatura_tarih', 'toplam_tutar', 'urunler']
+
+    def create(self, validated_data):
+        urunler_data = validated_data.pop('faturaurun_set', [])
+        fatura = AlinanUrunlerFatura.objects.create(**validated_data)
+        for item in urunler_data:
+            FaturaUrun.objects.create(
+                fatura=fatura,
+                urun=item['urun'],
+                miktar=item['miktar']
+            )
+        return fatura
 
 class GunlukSiparisToplamSerializer(serializers.ModelSerializer):
     class Meta:
-        model=GunlukSiparisToplam
-        fields=['tarih','günlük_toplam']
+        model = GunlukSiparisToplam
+        fields = ['tarih', 'günlük_toplam']

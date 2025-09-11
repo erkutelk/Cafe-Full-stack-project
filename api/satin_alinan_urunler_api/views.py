@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from satin_alinan_urunler_api.models import AlinanUrun,GunlukSiparisToplam,NeredenAlindi
+from satin_alinan_urunler_api.models import AlinanUrun,GunlukSiparisToplam,NeredenAlindi,FaturaUrun
 from satin_alinan_urunler_api.serializer import AlinanUrunSerializer,NeredenAlindiSerializer,GunlukSiparisToplamSerializer
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
@@ -107,4 +107,35 @@ def AlinanYerDelete(request, id):
             {"message": "Kayıt bulunamadı"},
             status=status.HTTP_404_NOT_FOUND
         )
+
+from .models import AlinanUrunlerFatura
+from .serializer import AlinanUrunlerFaturaSerializer
+
+@api_view(['POST'])
+def fatura_olustur(request):
+    """
+    POST JSON Örneği:
+    {
+        "urunler": [
+            {"urun_id": 1, "miktar": 5},
+            {"urun_id": 2, "miktar": 3}
+        ]
+    }
+    """#Burası api sayfasında nasıl veririn gözükceğini veya nası lvei ekleniceğini göstermek için kullanılıyor
+    urunler_data = request.data.get('urunler', [])
+    fatura = AlinanUrunlerFatura.objects.create()
+
+    for item in urunler_data:
+        urun = AlinanUrun.objects.get(id=item['urun_id'])
+        # alinan_yer = NeredenAlindi.objects.get(id=item['alinan_yer_id'])
+        FaturaUrun.objects.create(
+            fatura=fatura,
+            urun=urun,
+            miktar=item['miktar']
+        )
+
+    serializer = AlinanUrunlerFaturaSerializer(fatura)
+    return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+
 

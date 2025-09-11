@@ -177,16 +177,18 @@ class AlinanUrunlerDashboard(QtWidgets.QWidget):
         except Exception as e:
             print(e)
             QtWidgets.QMessageBox.critical(self, "Hata", f"Pencere açılamadı: {e}")
-
+            
     def alinan_yer_ekle(self):
         from alinan_yer_ekleme import AlinanYerEkle
         self.deger=AlinanYerEkle()
         self.deger.show()
+        
 
 
 class AlinanUrunlerService:
     TUM_URUNLER = 'http://127.0.0.1:8000/api/alinan-urun/urunler'
     FATURALAR = 'http://127.0.0.1:8000/api/alinan-urun/urunler/gunluk-toplam-fatura'
+    FATURALAR_EKLEME='http://127.0.0.1:8000/api/alinan-urun/fatura'
 
     def AlinanUrunlerTamami(self):
         try:
@@ -207,6 +209,7 @@ class AlinanUrunlerService:
             return []
         except ValueError:
             return []
+    
 
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
