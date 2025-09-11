@@ -27,13 +27,13 @@ class FaturaUrunSerializer(serializers.ModelSerializer):
     urun = serializers.PrimaryKeyRelatedField(queryset=AlinanUrun.objects.all())
     urun_isim = serializers.CharField(source='urun.isim', read_only=True)
     birim_fiyat = serializers.DecimalField(source='urun.birim_fiyat', max_digits=10, decimal_places=2, read_only=True)
-    alinan_yer = serializers.PrimaryKeyRelatedField(queryset=NeredenAlindi.objects.all())
+    # alinan_yer = serializers.PrimaryKeyRelatedField(queryset=NeredenAlindi.objects.all())
     alinan_yer_isim = serializers.CharField(source='alinan_yer.Satici_ismi', read_only=True)
-    toplam_fiyat = serializers.SerializerMethodField()
+    # toplam_fiyat = serializers.SerializerMethodField() #Eklenen üründe topam fiyatın olması hatalı
 
     class Meta:
         model = FaturaUrun
-        fields = ['urun','urun_isim','birim_fiyat','miktar', 'alinan_yer','alinan_yer_isim', 'toplam_fiyat']
+        fields = ['urun','urun_isim','birim_fiyat','miktar','alinan_yer_isim']
 
     def get_toplam_fiyat(self, obj):
         return obj.urun.birim_fiyat * obj.miktar
