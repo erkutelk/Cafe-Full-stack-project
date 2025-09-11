@@ -117,8 +117,8 @@ def fatura_olustur(request):
     POST JSON Örneği:
     {
         "urunler": [
-            {"urun_id": 1, "miktar": 5, "alinan_yer_id": 2},
-            {"urun_id": 2, "miktar": 3, "alinan_yer_id": 1}
+            {"urun_id": 1, "miktar": 5},
+            {"urun_id": 2, "miktar": 3}
         ]
     }
     """#Burası api sayfasında nasıl veririn gözükceğini veya nası lvei ekleniceğini göstermek için kullanılıyor

@@ -66,7 +66,8 @@ class FaturaUrun(models.Model):
     fatura = models.ForeignKey(AlinanUrunlerFatura, on_delete=models.CASCADE)
     urun = models.ForeignKey('AlinanUrun', on_delete=models.CASCADE)
     miktar = models.DecimalField(max_digits=8, decimal_places=2, default=1)
-    alinan_yer = models.ForeignKey(NeredenAlindi, on_delete=models.CASCADE)
+    # alinan_yer = models.ForeignKey(NeredenAlindi, on_delete=models.CASCADE)
+    # Burası gereksiz zatan alınan ürünler listesinde yazıyor gereksiz
 
     def __str__(self):
         return f"{self.urun.isim} - {self.miktar} {self.urun.birim}"
