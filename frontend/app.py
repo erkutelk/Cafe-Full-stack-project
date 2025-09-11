@@ -8,6 +8,7 @@ from page.alinan_urun_dashboard import AlinanUrunlerDashboard
 from page.masaya_urun_ekleme_page import MasaSiparis
 from page.onceki_siparisler_page import OncekiSiparisler
 from page.menu_stok_page import MenuStokMain
+from page.fatura_giris_page import AlinanUrunlerDashboard
 
 
 class MyApp(QtWidgets.QMainWindow):
@@ -52,7 +53,8 @@ class MyApp(QtWidgets.QMainWindow):
             ("Siparişler", self.siparisSayfasiniAc),
             ("Geçmiş Siparişler", self.oncekiSiparislerSayfasiniAc),
             ("Menü Stok", self.stokSayfasiniAc),
-            ("Raporlar",self.RaporlarPage)
+            ("Raporlar",self.RaporlarPage),
+            ("Fatura Gir",self.fatura_giris),
         ]
         for text, callback in buttons_data:
             button = self._create_button(text, self.dock_container, callback)
@@ -117,6 +119,10 @@ class MyApp(QtWidgets.QMainWindow):
 
     def stokSayfasiniAc(self):
         page=MenuStokMain()
+        self.setCentralWidget(page)
+
+    def fatura_giris(self):
+        page=AlinanUrunlerDashboard()
         self.setCentralWidget(page)
 
     def dockWidgetOlusturma(self):
