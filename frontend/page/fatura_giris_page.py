@@ -28,12 +28,11 @@ class AlinanUrunlerDashboard(QtWidgets.QWidget):
 
 class AlinanUrunlerService:
     FATURALAR_EKLEME='http://127.0.0.1:8000/api/alinan-urun/fatura'
-
-    def FaturaGiris(self, urun_id, miktar, alinan_yer_id):
+    def FaturaGiris(self, urun_id, miktar):
         url = self.FATURALAR_EKLEME
         data = {
             "urunler": [
-                {"urun_id": urun_id, "miktar": miktar, "alinan_yer_id": int(alinan_yer_id)}
+                {"urun_id": urun_id, "miktar": miktar}
             ]
         }
 
