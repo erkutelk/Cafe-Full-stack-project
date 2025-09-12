@@ -151,3 +151,29 @@ def fatura_get(request,id):
     return Response(serializer.data)
 
 
+from django.db.models import Q
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+
+@api_view(['GET'])
+def fatura_search(request):
+    id_param = request.query_params.get('id')
+    tarih_param = request.query_params.get('tarih')
+
+    filters = Q()
+    if id_param:
+        filters &= Q(pk=id_param)
+    if tarih_param:
+        filters &= Q(fatura_tarih__date=tarih_param) 
+
+    if filters:
+        fatura = AlinanUrunlerFatura.objects.filter(filters)
+    else:
+        fatura = AlinanUrunlerFatura.objects.all()
+
+    serializer = TumFaturalarSerializer(fatura, many=True)
+    return Response(serializer.data)
+
+
+
+
