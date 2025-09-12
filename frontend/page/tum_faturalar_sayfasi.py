@@ -34,20 +34,20 @@ class Faturalar(QtWidgets.QWidget):
     def hucre_cift_tiklandi(self, row, column):
         # row tıklanan satır
         # column tıklanan sütun
+        from fatura_get_page import Fatura
+        servis=FaturalarServis()
+        id_item = self.table.item(row, 0) # Ürünün fatura id bilgisini alıyoruz, sonra bu id değerini servise gönderiyoruz
 
-        id_item = self.table.item(row, 0) 
-        tarih_item = self.table.item(row, 1)  
-        tutar_item = self.table.item(row, 2) 
-
-        if id_item and tarih_item and tutar_item:
-            fatura_id = id_item.text()
-            fatura_tarih = tarih_item.text()
-            toplam_tutar = tutar_item.text()
+        fatura_id = id_item.text()
+        self.deger=Fatura(fatura_id)
+        self.deger.show()
+        # print(servis.fatura(fatura_id))
+            
 
 
 class FaturalarServis:
     FATURALAR_API='http://127.0.0.1:8000/api/alinan-urun/tum-faturalar'
-    
+    FATURA_API='http://127.0.0.1:8000/api/alinan-urun/fatura/'
     def faturalar(self):
         try:
             response = requests.get(url=self.FATURALAR_API, timeout=5)
@@ -57,6 +57,10 @@ class FaturalarServis:
             return 'Bağlantı sırasında hata meydana geldi'
         except Exception as e:
             return str(e)
+        
+    def fatura(self,fatura_id):
+        response=requests.get(url=f'{self.FATURA_API}{fatura_id}').json()
+        return response
 
 
 if __name__ == '__main__':
