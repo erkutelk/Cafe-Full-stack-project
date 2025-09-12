@@ -164,7 +164,16 @@ def fatura_search(request):
     if id_param:
         filters &= Q(pk=id_param)
     if tarih_param:
-        filters &= Q(fatura_tarih__date=tarih_param) 
+        try:
+            parts = tarih_param.split("-")#Gelen  değerde iki adet - çizgi varsa
+            if len(parts) == 2: 
+                year, month = parts
+                filters &= Q(fatura_tarih__year=year, fatura_tarih__month=month)
+            else: 
+                filters &= Q(fatura_tarih__date=tarih_param)
+        except:
+            pass
+
 
     if filters:
         fatura = AlinanUrunlerFatura.objects.filter(filters)
