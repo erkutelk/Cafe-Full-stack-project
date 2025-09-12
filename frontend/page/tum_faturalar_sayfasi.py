@@ -12,54 +12,85 @@ class Faturalar(QtWidgets.QWidget):
         self.setWindowTitle(self.PENCERE_ISMI)
         self.setGeometry(*self.PENCERE_BOYUT)
 
-        self.layout = QtWidgets.QVBoxLayout(self)#Çerçeve
+        self.layout = QtWidgets.QVBoxLayout(self)  # Çerçeve
+
+        self.search_box = QtWidgets.QLineEdit()
+        self.search_box.setPlaceholderText("Fatura ID veya Tarih giriniz...")
+        self.search_box.textChanged.connect(self.ara)
+        self.layout.addWidget(self.search_box)
 
         self.table = QtWidgets.QTableWidget()
-
         self.table.setColumnCount(3)
         self.table.setHorizontalHeaderLabels(["ID", "Fatura Tarihi", "Toplam Tutar"])
         self.layout.addWidget(self.table)
-        servis = FaturalarServis()
-        faturalar = servis.faturalar()
 
-        self.table.setRowCount(len(faturalar))  # Satır sayısı kadar
+        self.servis = FaturalarServis()
 
-        for row, a in enumerate(faturalar):
+        self.faturalar = self.servis.faturalar()
+        self.verileri_goster(self.faturalar)
+
+        self.table.cellDoubleClicked.connect(self.hucre_cift_tiklandi)
+
+    def verileri_goster(self, data):
+        self.table.setRowCount(len(data))
+        for row, a in enumerate(data):
             self.table.setItem(row, 0, QtWidgets.QTableWidgetItem(str(a.get("id", ""))))
             self.table.setItem(row, 1, QtWidgets.QTableWidgetItem(str(a.get("fatura_tarih", ""))))
             self.table.setItem(row, 2, QtWidgets.QTableWidgetItem(str(a.get("toplam_tutar", ""))))
 
-        self.table.cellDoubleClicked.connect(self.hucre_cift_tiklandi)
+    def ara(self, text):
+        """Backend API üzerinden arama"""
+        if not text:  # boşsa tüm faturaları yükle
+            self.faturalar = self.servis.faturalar()
+        else:
+            if text.isdigit():
+                self.faturalar = self.servis.fatura_ara(id=text)
+            else:
+                self.faturalar = self.servis.fatura_ara(tarih=text)
+
+        self.verileri_goster(self.faturalar)
 
     def hucre_cift_tiklandi(self, row, column):
-        # row tıklanan satır
-        # column tıklanan sütun
         from page.fatura_get_page import Fatura
-        id_item = self.table.item(row, 0) # Ürünün fatura id bilgisini alıyoruz, sonra bu id değerini servise gönderiyoruz
-
+        id_item = self.table.item(row, 0)
         fatura_id = id_item.text()
-        self.deger=Fatura(fatura_id)
+        self.deger = Fatura(fatura_id)
         self.deger.show()
-        # print(servis.fatura(fatura_id))
-            
 
 
 class FaturalarServis:
-    FATURALAR_API='http://127.0.0.1:8000/api/alinan-urun/tum-faturalar'
-    FATURA_API='http://127.0.0.1:8000/api/alinan-urun/fatura/'
+    FATURALAR_API = 'http://127.0.0.1:8000/api/alinan-urun/tum-faturalar'
+    FATURA_API = 'http://127.0.0.1:8000/api/alinan-urun/fatura/'
+    FATURA_ARA_API = 'http://127.0.0.1:8000/api/alinan-urun/fatura-ara/'
+
     def faturalar(self):
         try:
             response = requests.get(url=self.FATURALAR_API, timeout=5)
             response.raise_for_status()
             return response.json()
-        except requests.ConnectionError:
-            return 'Bağlantı sırasında hata meydana geldi'
-        except Exception as e:
-            return str(e)
-        
-    def fatura(self,fatura_id):
-        response=requests.get(url=f'{self.FATURA_API}{fatura_id}').json()
-        return response
+        except:
+            return []
+
+    def fatura(self, fatura_id):
+        try:
+            response = requests.get(url=f'{self.FATURA_API}{fatura_id}', timeout=5)
+            return response.json()
+        except:
+            return {}
+
+    def fatura_ara(self, id=None, tarih=None):
+        try:
+            params = {}
+            if id:
+                params['id'] = id
+            if tarih:
+                params['tarih'] = tarih
+
+            response = requests.get(url=self.FATURA_ARA_API, params=params, timeout=5)
+            response.raise_for_status()
+            return response.json()
+        except:
+            return []
 
 
 if __name__ == '__main__':
