@@ -34,8 +34,7 @@ class Faturalar(QtWidgets.QWidget):
     def hucre_cift_tiklandi(self, row, column):
         # row tıklanan satır
         # column tıklanan sütun
-        from fatura_get_page import Fatura
-        servis=FaturalarServis()
+        from page.fatura_get_page import Fatura
         id_item = self.table.item(row, 0) # Ürünün fatura id bilgisini alıyoruz, sonra bu id değerini servise gönderiyoruz
 
         fatura_id = id_item.text()
