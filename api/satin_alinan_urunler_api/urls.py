@@ -18,6 +18,7 @@ urlpatterns = [
 
     path('fatura',views.fatura_olustur),
     path('tum-faturalar',views.tum_faturalar),
+    path('fatura/<int:id>',views.fatura_get),
 
 
 

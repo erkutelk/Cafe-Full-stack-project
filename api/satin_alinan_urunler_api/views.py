@@ -144,5 +144,10 @@ def tum_faturalar(request):
     serializer = TumFaturalarSerializer(faturalar, many=True)
     return Response(serializer.data)
 
+@api_view(['GET'])
+def fatura_get(request,id):
+    fatura=AlinanUrunlerFatura.objects.get(pk=id)
+    serializer=AlinanUrunlerFaturaSerializer(fatura)
+    return Response(serializer.data)
 
 
