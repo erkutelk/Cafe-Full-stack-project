@@ -172,7 +172,7 @@ class MenuStokMain(QtWidgets.QWidget):
             self.all_stock_table.item(row, 4).setTextAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
 
     def on_item_double_clicked(self, item):
-        from page.stok_guncelle_page import Stok_Guncelle
+        from page._menu_stok.stok_guncelle_page import Stok_Guncelle
         row = item.row()
         urun_item = self.all_stock_table.item(row, 0)# Buradaki tabloyu alsın
         urun_id = urun_item.data(QtCore.Qt.UserRole)

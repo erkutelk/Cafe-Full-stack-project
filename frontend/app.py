@@ -7,7 +7,7 @@ from page._alinan_urunler.alinan_urun_ekleme_page import AlinanUrunler
 from page._alinan_urunler.alinan_urun_dashboard import AlinanUrunlerDashboard
 from page._siparis.masaya_urun_ekleme_page import MasaSiparis
 from page.onceki_siparisler_page import OncekiSiparisler
-from page.menu_stok_page import MenuStokMain
+from page._menu_stok.menu_stok_page import MenuStokMain
 
 from page._faturalar.fatura_giris_page import AlinanUrunlerDashboard
 from page._faturalar.tum_faturalar_sayfasi import Faturalar
