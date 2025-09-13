@@ -3,7 +3,7 @@ from PyQt5 import QtWidgets
 import requests
 
 
-class AlinanUrunlerDashboard(QtWidgets.QWidget):
+class FaturaGiris(QtWidgets.QWidget):
     PENCERE_ISMI = 'Fatura Giriş'
     PENCERE_BOYUT = (100, 100, 600, 400)
 
@@ -149,6 +149,6 @@ class AlinanUrunlerService:
 
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
-    window = AlinanUrunlerDashboard()
+    window = FaturaGiris()
     window.show()
     sys.exit(app.exec_())

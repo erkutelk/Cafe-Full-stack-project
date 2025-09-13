@@ -9,7 +9,7 @@ from page._siparis.masaya_urun_ekleme_page import MasaSiparis
 from page._onceki_siparisler.onceki_siparisler_page import OncekiSiparisler
 from page._menu_stok.menu_stok_page import MenuStokMain
 
-from page._faturalar.fatura_giris_page import AlinanUrunlerDashboard
+from page._faturalar.fatura_giris_page import FaturaGiris
 from page._faturalar.tum_faturalar_sayfasi import Faturalar
 
 
@@ -126,7 +126,7 @@ class MyApp(QtWidgets.QMainWindow):
         self.setCentralWidget(page)
 
     def fatura_giris(self):
-        page=AlinanUrunlerDashboard()
+        page=FaturaGiris()
         self.setCentralWidget(page)
 
     def tum_faturalar(self):
