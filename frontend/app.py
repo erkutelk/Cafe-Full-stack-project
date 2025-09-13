@@ -3,8 +3,8 @@ from PyQt5 import QtWidgets, QtCore, QtGui
 from main import Ui_MainWindow
 from page._menu.tum_urunler_page import SecondWindow
 from page._menu.urun_ekleme_page import urunEkleme
-from page.alinan_urun_ekleme_page import AlinanUrunler
-from page.alinan_urun_dashboard import AlinanUrunlerDashboard
+from page._alinan_urunler.alinan_urun_ekleme_page import AlinanUrunler
+from page._alinan_urunler.alinan_urun_dashboard import AlinanUrunlerDashboard
 from page._siparis.masaya_urun_ekleme_page import MasaSiparis
 from page.onceki_siparisler_page import OncekiSiparisler
 from page.menu_stok_page import MenuStokMain
