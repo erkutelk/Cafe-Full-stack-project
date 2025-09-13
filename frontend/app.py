@@ -8,8 +8,10 @@ from page.alinan_urun_dashboard import AlinanUrunlerDashboard
 from page.masaya_urun_ekleme_page import MasaSiparis
 from page.onceki_siparisler_page import OncekiSiparisler
 from page.menu_stok_page import MenuStokMain
-from page.fatura_giris_page import AlinanUrunlerDashboard
-from page.tum_faturalar_sayfasi import Faturalar
+
+from page._faturalar.fatura_giris_page import AlinanUrunlerDashboard
+from page._faturalar.tum_faturalar_sayfasi import Faturalar
+
 
 
 class MyApp(QtWidgets.QMainWindow):

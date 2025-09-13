@@ -51,7 +51,7 @@ class Faturalar(QtWidgets.QWidget):
         self.verileri_goster(self.faturalar)
 
     def hucre_cift_tiklandi(self, row, column):
-        from page.fatura_get_page import Fatura
+        from page._faturalar.fatura_get_page import Fatura
         id_item = self.table.item(row, 0)
         fatura_id = id_item.text()
         self.deger = Fatura(fatura_id)
