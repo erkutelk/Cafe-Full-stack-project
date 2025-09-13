@@ -1,8 +1,8 @@
 import sys
 from PyQt5 import QtWidgets, QtCore, QtGui
 from main import Ui_MainWindow
-from page.tum_urunler_page import SecondWindow
-from page.urun_ekleme_page import urunEkleme
+from page._menu.tum_urunler_page import SecondWindow
+from page._menu.urun_ekleme_page import urunEkleme
 from page.alinan_urun_ekleme_page import AlinanUrunler
 from page.alinan_urun_dashboard import AlinanUrunlerDashboard
 from page.masaya_urun_ekleme_page import MasaSiparis

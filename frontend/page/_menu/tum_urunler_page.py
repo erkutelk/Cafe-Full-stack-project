@@ -3,8 +3,8 @@ import requests
 from PyQt5 import QtWidgets, QtCore, QtGui
 
 # Assuming these modules are available
-from page.urun_ekleme_page import urunEkleme
-from page.urun_guncelleme import urunGuncelleme
+from page._menu.urun_ekleme_page import urunEkleme
+from page._menu.urun_guncelleme import urunGuncelleme
 
 class SecondWindow(QtWidgets.QWidget):
     def __init__(self):
