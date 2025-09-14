@@ -19,6 +19,7 @@ class MyApp(QtWidgets.QMainWindow):
         super().__init__()
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
+        
         self.showMaximized()
         self.dock_container = self.dockWidgetOlusturma()
         self.create_menu_buttons()
