@@ -15,20 +15,25 @@ from page._faturalar.tum_faturalar_sayfasi import Faturalar
 
 
 class MyApp(QtWidgets.QMainWindow):
-    def __init__(self):
+    def __init__(self,user=None):
         super().__init__()
+        self.user=user
+            
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
-        
+        self.initUI()
+
         self.showMaximized()
         self.dock_container = self.dockWidgetOlusturma()
         self.create_menu_buttons()
 
+    def initUI(self):
+        self.setWindowTitle(f"Cafe Yönetim - Hoşgeldin {self.user['username']}" if self.user else "Cafe Yönetim")
     def create_menu_buttons(self):
         layout = QtWidgets.QVBoxLayout(self.dock_container)
         layout.setContentsMargins(15, 15, 15, 15)
         layout.setSpacing(12)
-        app_name_label = QtWidgets.QLabel("Cafe Yönetim Sistemi", self.dock_container)
+        app_name_label = QtWidgets.QLabel(f"Cafe Yönetim {self.user['username']}{self.user['role']}", self.dock_container)
         app_name_label.setAlignment(QtCore.Qt.AlignLeft)
         app_name_label.setStyleSheet("""
             QLabel {
