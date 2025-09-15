@@ -8,5 +8,6 @@ urlpatterns = [
     path('api/siparis-olusturma/', include('masa_api.urls')),
     path('',include('stok_api.urls')),
     path('',include('raporlar_api.urls')),
+    path('users/',include('users.urls')),
     path('admin/', admin.site.urls),
 ]
