@@ -42,7 +42,8 @@ INSTALLED_APPS = [
     'satin_alinan_urunler_api',
     'masa_api',
     'stok_api',
-    'raporlar_api'
+    'raporlar_api',
+    'users'
 ]
 
 MIDDLEWARE = [
@@ -75,6 +76,14 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'api.wsgi.application'
 
+#Buradaki kod kullanıcın giriş ve çıkış işlemleri için
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    )
+}
+
+AUTH_USER_MODEL = "users.CustomUser"
 
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases

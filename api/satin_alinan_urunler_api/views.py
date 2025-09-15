@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from satin_alinan_urunler_api.models import AlinanUrun,GunlukSiparisToplam,NeredenAlindi,FaturaUrun
-from satin_alinan_urunler_api.serializer import AlinanUrunSerializer,NeredenAlindiSerializer,GunlukSiparisToplamSerializer
+from satin_alinan_urunler_api.serializer import AlinanUrunSerializer,NeredenAlindiSerializer,GunlukSiparisToplamSerializer,TumFaturalarSerializer
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
 from rest_framework import status
@@ -136,6 +136,53 @@ def fatura_olustur(request):
 
     serializer = AlinanUrunlerFaturaSerializer(fatura)
     return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+
+@api_view(['GET'])
+def tum_faturalar(request):
+    faturalar = AlinanUrunlerFatura.objects.all()
+    serializer = TumFaturalarSerializer(faturalar, many=True)
+    return Response(serializer.data)
+
+@api_view(['GET'])
+def fatura_get(request,id):
+    fatura=AlinanUrunlerFatura.objects.get(pk=id)
+    serializer=AlinanUrunlerFaturaSerializer(fatura)
+    return Response(serializer.data)
+
+
+from django.db.models import Q
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+
+@api_view(['GET'])
+def fatura_search(request):
+    id_param = request.query_params.get('id')
+    tarih_param = request.query_params.get('tarih')
+
+    filters = Q()
+    if id_param:
+        filters &= Q(pk=id_param)
+    if tarih_param:
+        try:
+            parts = tarih_param.split("-")#Gelen  değerde iki adet - çizgi varsa
+            if len(parts) == 2: 
+                year, month = parts
+                filters &= Q(fatura_tarih__year=year, fatura_tarih__month=month)
+            else: 
+                filters &= Q(fatura_tarih__date=tarih_param)
+        except:
+            pass
+
+
+    if filters:
+        fatura = AlinanUrunlerFatura.objects.filter(filters)
+    else:
+        fatura = AlinanUrunlerFatura.objects.all()
+
+    serializer = TumFaturalarSerializer(fatura, many=True)
+    return Response(serializer.data)
+
 
 
 

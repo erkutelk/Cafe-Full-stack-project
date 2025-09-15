@@ -60,7 +60,10 @@ class AlinanUrunlerFatura(models.Model):
     
     @property
     def toplam_tutar(self):
-        return sum([urun.toplam_fiyat for urun in self.urunler.all()])
+        toplam = 0
+        for fu in self.faturaurun_set.all():
+            toplam += fu.urun.birim_fiyat * fu.miktar
+        return toplam
 
 class FaturaUrun(models.Model):
     fatura = models.ForeignKey(AlinanUrunlerFatura, on_delete=models.CASCADE)

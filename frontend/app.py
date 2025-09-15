@@ -1,30 +1,43 @@
 import sys
 from PyQt5 import QtWidgets, QtCore, QtGui
 from main import Ui_MainWindow
-from page.tum_urunler_page import SecondWindow
-from page.urun_ekleme_page import urunEkleme
-from page.alinan_urun_ekleme_page import AlinanUrunler
-from page.alinan_urun_dashboard import AlinanUrunlerDashboard
-from page.masaya_urun_ekleme_page import MasaSiparis
-from page.onceki_siparisler_page import OncekiSiparisler
-from page.menu_stok_page import MenuStokMain
-from page.fatura_giris_page import AlinanUrunlerDashboard
+from page._menu.tum_urunler_page import SecondWindow
+from page._menu.urun_ekleme_page import urunEkleme
+from page._alinan_urunler.alinan_urun_ekleme_page import AlinanUrunler
+from page._alinan_urunler.alinan_urun_dashboard import AlinanUrunlerDashboard
+from page._siparis.masaya_urun_ekleme_page import MasaSiparis
+from page._onceki_siparisler.onceki_siparisler_page import OncekiSiparisler
+from page._menu_stok.menu_stok_page import MenuStokMain
+
+from page._faturalar.fatura_giris_page import FaturaGiris
+from page._faturalar.tum_faturalar_sayfasi import Faturalar
+
 
 
 class MyApp(QtWidgets.QMainWindow):
-    def __init__(self):
+    def __init__(self,user=None):
         super().__init__()
+        self.user=user
+            
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
+        self.initUI()
+
         self.showMaximized()
         self.dock_container = self.dockWidgetOlusturma()
         self.create_menu_buttons()
 
+    def initUI(self):
+        self.setWindowTitle(f"Cafe Yönetim - Hoşgeldin {self.user['username']}" if self.user else "Cafe Yönetim")
     def create_menu_buttons(self):
         layout = QtWidgets.QVBoxLayout(self.dock_container)
         layout.setContentsMargins(15, 15, 15, 15)
         layout.setSpacing(12)
-        app_name_label = QtWidgets.QLabel("Cafe Yönetim Sistemi", self.dock_container)
+        try:
+            app_name_label = QtWidgets.QLabel(f"Cafe Yönetim {self.user['username']}{self.user['role']}", self.dock_container)
+        except:
+            app_name_label = QtWidgets.QLabel(f"Cafe Yönetim Admin Yönetim", self.dock_container)
+        # Buradki blok programı buradan çalıştırdığımda hata vermesin diye ekledim o yüzden burası silinebilir
         app_name_label.setAlignment(QtCore.Qt.AlignLeft)
         app_name_label.setStyleSheet("""
             QLabel {
@@ -55,6 +68,7 @@ class MyApp(QtWidgets.QMainWindow):
             ("Menü Stok", self.stokSayfasiniAc),
             ("Raporlar",self.RaporlarPage),
             ("Fatura Gir",self.fatura_giris),
+            ("Tüm Faturalar",self.tum_faturalar)
         ]
         for text, callback in buttons_data:
             button = self._create_button(text, self.dock_container, callback)
@@ -122,7 +136,11 @@ class MyApp(QtWidgets.QMainWindow):
         self.setCentralWidget(page)
 
     def fatura_giris(self):
-        page=AlinanUrunlerDashboard()
+        page=FaturaGiris()
+        self.setCentralWidget(page)
+
+    def tum_faturalar(self):
+        page=Faturalar()
         self.setCentralWidget(page)
 
     def dockWidgetOlusturma(self):
