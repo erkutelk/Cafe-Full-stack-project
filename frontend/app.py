@@ -33,7 +33,11 @@ class MyApp(QtWidgets.QMainWindow):
         layout = QtWidgets.QVBoxLayout(self.dock_container)
         layout.setContentsMargins(15, 15, 15, 15)
         layout.setSpacing(12)
-        app_name_label = QtWidgets.QLabel(f"Cafe Yönetim {self.user['username']}{self.user['role']}", self.dock_container)
+        try:
+            app_name_label = QtWidgets.QLabel(f"Cafe Yönetim {self.user['username']}{self.user['role']}", self.dock_container)
+        except:
+            app_name_label = QtWidgets.QLabel(f"Cafe Yönetim Admin Yönetim", self.dock_container)
+        # Buradki blok programı buradan çalıştırdığımda hata vermesin diye ekledim o yüzden burası silinebilir
         app_name_label.setAlignment(QtCore.Qt.AlignLeft)
         app_name_label.setStyleSheet("""
             QLabel {
