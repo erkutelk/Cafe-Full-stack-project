@@ -68,7 +68,8 @@ class MyApp(QtWidgets.QMainWindow):
             ("Menü Stok", self.stokSayfasiniAc),
             ("Raporlar",self.RaporlarPage),
             ("Fatura Gir",self.fatura_giris),
-            ("Tüm Faturalar",self.tum_faturalar)
+            ("Tüm Faturalar",self.tum_faturalar),
+            ("Masa Oluştur",self.masa_olustur)
         ]
         for text, callback in buttons_data:
             button = self._create_button(text, self.dock_container, callback)
@@ -165,6 +166,10 @@ class MyApp(QtWidgets.QMainWindow):
         if title_bar:
             title_bar.hide()
         return dock_container
+    
+    def masa_olustur(self):
+        print('Masa oluştur butonuna basıldı')
+        
 
 def app():
     app = QtWidgets.QApplication(sys.argv)
