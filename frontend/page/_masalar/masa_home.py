@@ -18,6 +18,7 @@ class MasaHome(QtWidgets.QWidget):
 
         # Her masa için ayrı GroupBox
         for a in self.servis.MasaList():
+            
             group_box = QtWidgets.QGroupBox(f"")
             group_box.setStyleSheet('background-color:#8b8b8b; border-radius:12px;')    # Groupbox oluşturamk iin kullanıyoruz
             group_layout = QtWidgets.QVBoxLayout()
@@ -28,7 +29,11 @@ class MasaHome(QtWidgets.QWidget):
             button=QtWidgets.QPushButton('Detay')
             button.setStyleSheet('background-color:white;')
             button.setMaximumHeight(150)
+            combobax=QtWidgets.QCheckBox(self)
 
+            
+
+            group_layout.addWidget(combobax)
             group_layout.addWidget(label)                                  
             group_layout.addWidget(masaNumarasi_label)                                
             group_layout.addWidget(button)
