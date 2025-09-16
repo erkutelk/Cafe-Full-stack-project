@@ -1,15 +1,13 @@
 import sys
 from PyQt5 import QtWidgets
 
-from masa_ekle_page import MasaEkleServis
-
 class MasaHome(QtWidgets.QWidget):
     PENCERE_ISMI = 'Masa'
     PENCERE_BOYUT = (100, 100, 1600, 1000)
 
     def __init__(self):
         super().__init__()
-        self.servis = MasaEkleServis()
+        self.servis = MasaHomeServis()
         self.setWindowTitle(self.PENCERE_ISMI)
         self.setGeometry(*self.PENCERE_BOYUT)
         
@@ -17,7 +15,6 @@ class MasaHome(QtWidgets.QWidget):
         self.main_layout = QtWidgets.QHBoxLayout(self)
 
 
-        print(self.servis.MasaList())
 
         # Her masa için ayrı GroupBox
         for a in self.servis.MasaList():
@@ -26,7 +23,7 @@ class MasaHome(QtWidgets.QWidget):
             group_layout = QtWidgets.QVBoxLayout()
 
 
-            label = QtWidgets.QLabel(f"Durum: {a['durum']}")
+            label = QtWidgets.QLabel(f"Durum: {str(a['durum'])}")
             masaNumarasi_label = QtWidgets.QLabel(f"Masa Numarası: {a['masaNumarası']}")       
             button=QtWidgets.QPushButton('Detay')
             button.setStyleSheet('background-color:white;')
@@ -44,6 +41,18 @@ class MasaHome(QtWidgets.QWidget):
 
     def button_connect(self,numara):
         print(f'--{numara} Butonuna tıklandı')
+
+
+import requests
+class MasaHomeServis:
+    MASA_LIST='http://127.0.0.1:8000/api/siparis-olusturma/masa-list/'
+    def MasaList(self):
+        try:
+            response=requests.get(url=self.MASA_LIST)
+            return response.json()        
+        except:
+            return 'hata meydana geldi'
+        
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
     window = MasaHome()

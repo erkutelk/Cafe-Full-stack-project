@@ -12,6 +12,7 @@ from page._menu_stok.menu_stok_page import MenuStokMain
 from page._faturalar.fatura_giris_page import FaturaGiris
 from page._faturalar.tum_faturalar_sayfasi import Faturalar
 
+from page._masalar.masa_home import MasaHome
 
 
 class MyApp(QtWidgets.QMainWindow):
@@ -168,7 +169,8 @@ class MyApp(QtWidgets.QMainWindow):
         return dock_container
     
     def masa_olustur(self):
-        print('Masa oluştur butonuna basıldı')
+        page=MasaHome()
+        self.setCentralWidget(page)
         
 
 def app():

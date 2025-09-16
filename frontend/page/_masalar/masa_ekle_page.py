@@ -87,12 +87,7 @@ class MasaEkleServis:
             return('hata',e)
         
     
-    def MasaList(self):
-        try:
-            response=requests.get(url=self.MASA_LIST)
-            return response.json()        
-        except:
-            return 'hata meydana geldi'
+
 
 
 if __name__ == '__main__':
