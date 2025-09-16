@@ -3,7 +3,7 @@ from PyQt5 import QtWidgets
 
 from masa_ekle_page import MasaEkleServis
 
-class MenuStokMain(QtWidgets.QWidget):
+class MasaHome(QtWidgets.QWidget):
     PENCERE_ISMI = 'Masa'
     PENCERE_BOYUT = (100, 100, 1600, 1000)
 
@@ -46,6 +46,6 @@ class MenuStokMain(QtWidgets.QWidget):
         print(f'--{numara} Butonuna tıklandı')
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
-    window = MenuStokMain()
+    window = MasaHome()
     window.show()
     sys.exit(app.exec_())
