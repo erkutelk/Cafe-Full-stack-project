@@ -112,11 +112,32 @@ class MasaHome(QtWidgets.QWidget):
         self.ekle_pencere.show()
 
     def masa_sil(self):
-        for a in self.secilen_idler:
-            url=f'http://127.0.0.1:8000/api/siparis-olusturma/masa-sil/{a}'
-            response=requests.delete(url=url)
-            print(a)
-            print(response.json())
+        if not self.secilen_idler:
+            QtWidgets.QMessageBox.warning(self, "Uyarı", "Hiç masa seçilmedi!")
+            return
+
+        secilen_text = "\n".join([str(a) for a in self.secilen_idler])
+        msg = QtWidgets.QMessageBox(self)# Onay penceresi bu şekilde oluşturulyor
+        msg.setWindowTitle("Masa Silme Onayı")
+        msg.setIcon(QtWidgets.QMessageBox.Question)
+        msg.setText(f"Aşağıdaki masaları silmek istiyor musunuz?\n\n{secilen_text}")
+        msg.setStandardButtons(QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No)
+        msg.setDefaultButton(QtWidgets.QMessageBox.No)
+
+        sonuc = msg.exec_()#Tıkladığım butonu buradan alıyoruz
+
+        if sonuc == QtWidgets.QMessageBox.Yes:
+            for a in self.secilen_idler:
+                url = f'http://127.0.0.1:8000/api/siparis-olusturma/masa-sil/{a}'
+                response = requests.delete(url=url)
+                print(f"Masa {a} silindi -> {response.json()}")
+            
+            # Silme işlemi bitince listeyi temizle
+            self.secilen_idler.clear()
+            QtWidgets.QMessageBox.information(self, "Bilgi", "Seçilen masalar silindi.")
+        else:
+            QtWidgets.QMessageBox.information(self, "Bilgi", "Silme işlemi iptal edildi.")
+
             
 
 
