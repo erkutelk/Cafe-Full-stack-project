@@ -57,7 +57,7 @@ class MasaHome(QtWidgets.QWidget):
 
 
     def masa_ekle_fun(self):
-        from masa_ekle_page import MasaEkle
+        from page._masalar.masa_ekle_page import MasaEkle
         self.ekle_pencere = MasaEkle()
         self.ekle_pencere.show()
 
