@@ -16,6 +16,9 @@ class MasaHome(QtWidgets.QWidget):
         self.main_layout = QtWidgets.QHBoxLayout(self)
     
         # Her masa için ayrı GroupBox
+        yeni_masa_ekle=QtWidgets.QPushButton('Masa Ekle',self)
+        yeni_masa_ekle.clicked.connect(self.masa_ekle_fun)
+
         for a in self.servis.MasaList():
             group_box = QtWidgets.QGroupBox(f"")
             group_box.setStyleSheet('background-color:#8b8b8b; border-radius:12px;')    # Groupbox oluşturamk iin kullanıyoruz
@@ -51,6 +54,13 @@ class MasaHome(QtWidgets.QWidget):
 
     def button_connect(self,numara):
         print(f'--{numara} Butonuna tıklandı')
+
+
+    def masa_ekle_fun(self):
+        from masa_ekle_page import MasaEkle
+        self.ekle_pencere = MasaEkle()
+        self.ekle_pencere.show()
+
 
 
 import requests
