@@ -23,6 +23,20 @@ def MasaList(request):
 
 
 
+@api_view(['DELETE'])
+def MasaSil(request, id):
+    try:
+        masa = Masa_model.objects.get(pk=id)
+        masa.delete()
+        return Response({'mesaj': 'Başarıyla silindi'}, status=status.HTTP_200_OK)
+    except Masa_model.DoesNotExist:
+        return Response({'mesaj': 'Bu id değeri mevcut değil'}, status=status.HTTP_404_NOT_FOUND)
+    except Exception as e:
+        # Diğer hatalar için
+        return Response({'mesaj': f'Hata oluştu: {str(e)}'}, status=status.HTTP_400_BAD_REQUEST)
+
+
+
 @api_view(['PUT'])
 def MasaUpdata(request,id):
     masa=Masa_model.objects.get(pk=id)
