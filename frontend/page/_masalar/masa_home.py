@@ -11,19 +11,18 @@ class MasaHome(QtWidgets.QWidget):
         self.setWindowTitle(self.PENCERE_ISMI)
         self.setGeometry(*self.PENCERE_BOYUT)
         
+        
         # Ana layout
         self.main_layout = QtWidgets.QHBoxLayout(self)
-
-
-
+    
         # Her masa için ayrı GroupBox
         for a in self.servis.MasaList():
-            
             group_box = QtWidgets.QGroupBox(f"")
             group_box.setStyleSheet('background-color:#8b8b8b; border-radius:12px;')    # Groupbox oluşturamk iin kullanıyoruz
+
+            #Groupbox içindeki alt alta getirmek için kullanılır
             group_layout = QtWidgets.QVBoxLayout()
-
-
+            
             label = QtWidgets.QLabel(f"Durum: {str(a['durum'])}")
             masaNumarasi_label = QtWidgets.QLabel(f"Masa Numarası: {a['masaNumarası']}")       
             button=QtWidgets.QPushButton('Detay')
@@ -31,16 +30,22 @@ class MasaHome(QtWidgets.QWidget):
             button.setMaximumHeight(150)
             combobax=QtWidgets.QCheckBox(self)
 
-            
+            button_guncelle=QtWidgets.QPushButton('Güncelle')
+            button_guncelle.setStyleSheet('background-color:white;')
+            button_guncelle.setMaximumHeight(150)
 
+
+            #Groupbox içindeki veriler
             group_layout.addWidget(combobax)
             group_layout.addWidget(label)                                  
             group_layout.addWidget(masaNumarasi_label)                                
             group_layout.addWidget(button)
+            group_layout.addWidget(button_guncelle)
 
             group_box.setLayout(group_layout)                               
             group_box.setMinimumSize(150, 100)  # minimum boyut
             group_box.setMaximumSize(300, 200)  # maksimum boyut
+
             self.main_layout.addWidget(group_box)
             button.clicked.connect(lambda checked, num=a['masaNumarası']: self.button_connect(num))
 
