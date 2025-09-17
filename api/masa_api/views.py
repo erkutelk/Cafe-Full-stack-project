@@ -32,9 +32,11 @@ def MasaUpdata(request,id):
         return Response(serializer.data)
     return Response({'hata':'Hata Meydana geldi'})
 
-
-
-
+@api_view(['GET'])
+def MasaGet(request,id):
+    masa=Masa_model.objects.get(pk=id)
+    serializer=MasaSerializer(masa)
+    return Response(serializer.data)
 
 
 @api_view(['POST'])

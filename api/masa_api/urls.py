@@ -5,6 +5,8 @@ urlpatterns = [
     path('masa-list/', views.MasaList),
     path('masa-update/<int:id>',views.MasaUpdata ),
     path('masa-olustur/', views.masaOlustur),
+    path('masa/<int:id>', views.MasaGet),
+
 
     path('siparis-kalemi/create',views.siparisKalemiCreate),
 
