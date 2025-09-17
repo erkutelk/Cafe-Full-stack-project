@@ -63,7 +63,7 @@ class MasaHome(QtWidgets.QWidget):
             group_layout = QtWidgets.QVBoxLayout()
 
             combobox = QtWidgets.QCheckBox(self)
-            combobox.setProperty("masa_id", a['masaNumarası'])
+            combobox.setProperty("masa_id", a['id'])
             combobox.stateChanged.connect(self.checkbox_degisti)
 
             label = QtWidgets.QLabel(f"Durum: {a['durum']}")
@@ -112,7 +112,12 @@ class MasaHome(QtWidgets.QWidget):
         self.ekle_pencere.show()
 
     def masa_sil(self):
-        print("Seçilen masalar silinecek:", self.secilen_idler)
+        for a in self.secilen_idler:
+            url=f'http://127.0.0.1:8000/api/siparis-olusturma/masa-sil/{a}'
+            response=requests.delete(url=url)
+            print(a)
+            print(response.json())
+            
 
 
 if __name__ == '__main__':
