@@ -7,6 +7,8 @@ class MasaHome(QtWidgets.QWidget):
 
     def __init__(self):
         super().__init__()
+        self.secilen_idler = []  # <-- buraya ekledik
+
         self.servis = MasaHomeServis()
         self.setWindowTitle(self.PENCERE_ISMI)
         self.setGeometry(*self.PENCERE_BOYUT)
@@ -18,6 +20,11 @@ class MasaHome(QtWidgets.QWidget):
         # Her masa için ayrı GroupBox
         yeni_masa_ekle=QtWidgets.QPushButton('Masa Ekle',self)
         yeni_masa_ekle.clicked.connect(self.masa_ekle_fun)
+
+
+        secilen_id_sil=QtWidgets.QPushButton('Masa sil',self)
+        secilen_id_sil.clicked.connect(self.masa_sil)
+        
 
         for a in self.servis.MasaList():
             group_box = QtWidgets.QGroupBox(f"")
@@ -32,6 +39,9 @@ class MasaHome(QtWidgets.QWidget):
             button.setStyleSheet('background-color:white;')
             button.setMaximumHeight(150)
             combobax=QtWidgets.QCheckBox(self)
+
+            combobax.setProperty("masa_id", a['masaNumarası'])  # bir id değerini checkboxın içine eklemek için bunu kullandık
+            combobax.stateChanged.connect(self.checkbox_degisti)
 
             button_guncelle=QtWidgets.QPushButton('Güncelle')
             button_guncelle.setStyleSheet('background-color:white;')
@@ -52,6 +62,19 @@ class MasaHome(QtWidgets.QWidget):
             self.main_layout.addWidget(group_box)
             button.clicked.connect(lambda checked, num=a['masaNumarası']: self.button_connect(num))
 
+
+
+    # Checkbox işartelendiğinde işaretlenen veririn id değerini almak için kullanılıyor
+    def checkbox_degisti(self, state):
+        
+        checkbox = self.sender()
+        masa_id = checkbox.property("masa_id")
+        if state == 2:
+            print(f"Masa {masa_id} işaretlendi")
+            self.secilen_idler.append(masa_id)
+        else:
+            print(f"Masa {masa_id} işareti kaldırıldı")
+            self.secilen_idler.remove(masa_id)
     def button_connect(self,numara):
         print(f'--{numara} Butonuna tıklandı')
 
@@ -61,6 +84,8 @@ class MasaHome(QtWidgets.QWidget):
         self.ekle_pencere = MasaEkle()
         self.ekle_pencere.show()
 
+    def masa_sil(self):
+        print(self.secilen_idler)
 
 
 import requests
