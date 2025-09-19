@@ -176,6 +176,9 @@ class MyApp(QtWidgets.QMainWindow):
             top_button.toggled.connect(toggle_submenu)
             
         layout.addStretch()
+        version_label = QtWidgets.QLabel("v1.2.0", self.dock_container)
+        version_label.setStyleSheet("color: #888888; font-size: 12px; margin-top: 10px;")
+        layout.addWidget(version_label, alignment=QtCore.Qt.AlignCenter)
 
     # --- Sayfa açma fonksiyonları ---
     def tumUrunlerSayfasiniAc(self):
