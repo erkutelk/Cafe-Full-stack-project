@@ -102,7 +102,7 @@ class MyApp(QtWidgets.QMainWindow):
                 font-weight: bold;
             }
             QDockWidget > QWidget { 
-                background-color: #121212;
+                background-color: #0b0d10;
             }
         """)
         return dock_container
@@ -125,29 +125,29 @@ class MyApp(QtWidgets.QMainWindow):
         # Menü verisi (akordiyon menü)
         menu_data = {
             "📦 Ürün ve Stok Yönetimi": [
-                ("Tüm Ürünler", self.tumUrunlerSayfasiniAc),
-                ("Menü Stok", self.stokSayfasiniAc),
-                ("Yeni Ürün Ekle", self.urun_ekle),
+                ("- Tüm Ürünler", self.tumUrunlerSayfasiniAc),
+                ("- Menü Stok", self.stokSayfasiniAc),
+                ("- Yeni Ürün Ekle", self.urun_ekle),
             ],
-            "Alınan Ürünler": [
-                ("Dashboard", self.alinanUrunDashboardSayfasiniAc)
+            "🗄️Cafe Alınan Ürünler": [
+                ("- Dashboard", self.alinanUrunDashboardSayfasiniAc)
             ],
             "🛒 Sipariş Yönetimi": [
-                ("Masaya Ürün Ekle", self.siparisSayfasiniAc),
-                ("Geçmiş Siparişler", self.oncekiSiparislerSayfasiniAc)
+                ("-Masaya Ürün Ekle", self.siparisSayfasiniAc),
+                ("-Geçmiş Siparişler", self.oncekiSiparislerSayfasiniAc)
             ],
             "🗒️Stok & Menü": [
-                ("Menü Stok", self.stokSayfasiniAc)
+                ("- Menü Stok", self.stokSayfasiniAc)
             ],
-            "Faturalar": [
-                ("Fatura Giriş", self.fatura_giris),
-                ("Tüm Faturalar", self.tum_faturalar)
+            "💰Faturalar": [
+                ("- Fatura Giriş", self.fatura_giris),
+                ("- Tüm Faturalar", self.tum_faturalar)
             ],
-            "Masalar": [
-                ("Masa Oluştur", self.masa_olustur)
+            "🪑 Masa Yönetimi": [
+                ("- Masa Oluştur", self.masa_olustur)
             ],
-            "Raporlar": [
-                ("Raporlar", self.raporlarSayfasiniAc)
+            "Raporlama": [
+                ("- Raporlar", self.raporlarSayfasiniAc)
             ]
         }
 
