@@ -128,16 +128,17 @@ class MyApp(QtWidgets.QMainWindow):
                 ("- Tüm Ürünler", self.tumUrunlerSayfasiniAc),
                 ("- Menü Stok", self.stokSayfasiniAc),
                 ("- Yeni Ürün Ekle", self.urun_ekle),
+                ("- Kategori Ekle", self.menu_kategori),
             ],
             "🗄️Cafe Alınan Ürünler": [
-                ("- Dashboard", self.alinanUrunDashboardSayfasiniAc)
+                ("- Alınan Ürünler", self.alinanUrunDashboardSayfasiniAc),
+                ("- Alınan Ürün Ekle",self.alinan_urun_ekle),
+                ("- Tedarikçi Ekle",self.tefarikci_ekle),
+
             ],
             "🛒 Sipariş Yönetimi": [
                 ("-Masaya Ürün Ekle", self.siparisSayfasiniAc),
                 ("-Geçmiş Siparişler", self.oncekiSiparislerSayfasiniAc)
-            ],
-            "🗒️Stok & Menü": [
-                ("- Menü Stok", self.stokSayfasiniAc)
             ],
             "💰Faturalar": [
                 ("- Fatura Giriş", self.fatura_giris),
@@ -208,6 +209,14 @@ class MyApp(QtWidgets.QMainWindow):
         self.deger=urunEkleme()
         self.deger.show()
 
+    def menu_kategori(self):
+        pass
+
+    def alinan_urun_ekle(self):
+        pass
+
+    def tefarikci_ekle(self):
+        pass
 def app():
     app = QtWidgets.QApplication(sys.argv)
     win = MyApp(user={"username":"Erkut", "role": "Yönetici"})
