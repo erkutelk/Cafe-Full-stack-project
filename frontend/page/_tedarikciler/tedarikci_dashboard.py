@@ -1,0 +1,51 @@
+import sys
+from PyQt5 import QtWidgets, QtCore, QtGui
+import requests
+import datetime
+
+class TedarikciDesigin(QtWidgets.QMainWindow):
+    PENCERE_ISMI = 'Cafe Gider Takibi'
+
+    def __init__(self, item=None):
+        super().__init__()
+        from .main import Ui_MainWindow
+
+        self.ui=Ui_MainWindow()
+        self.ui.setupUi(self)
+        self.servis=TedarikciServis()
+        self.setWindowTitle(self.PENCERE_ISMI)
+        self.tedarikciler_desigin()
+
+    def tedarikciler_desigin(self):
+            table = self.ui.tableWidget
+            #Tasarımdan table widgete erişmek
+
+            tedarikciler = self.servis.tedarikciler()
+
+            table.setRowCount(len(tedarikciler))
+            table.setColumnCount(2)
+            table.setHorizontalHeaderLabels(["ID", "Satıcı İsmi"])
+
+            for row, item in enumerate(tedarikciler):
+                table.setItem(row, 0, QtWidgets.QTableWidgetItem(str(item['id'])))
+                table.setItem(row, 1, QtWidgets.QTableWidgetItem(item['Satici_ismi']))
+
+            table.horizontalHeader().setStretchLastSection(True)
+            table.horizontalHeader().setSectionResizeMode(QtWidgets.QHeaderView.Stretch)
+
+
+
+class TedarikciServis:
+    def tedarikciler(self):
+        url='http://127.0.0.1:8000/api/alinan-urun/list'
+        response=requests.get(url=url)
+        return response.json()
+
+        
+
+
+if __name__ == '__main__':
+    app = QtWidgets.QApplication(sys.argv)
+    window = TedarikciDesigin()
+    window.show()
+    sys.exit(app.exec_())

@@ -16,6 +16,7 @@ from page._masalar.masa_home import MasaHome
 from page.raporlar_page import SecondWindow as RaporlarPage
 from page._alinan_urunler.alinan_yer_ekleme import AlinanYerEkle
 from page._alinan_urunler.alinan_urun_ekleme_page import AlinanUrunler as alinanurunEkle
+from page._tedarikciler.tedarikci_dashboard import TedarikciDesigin
 
 class AccordionButton(QtWidgets.QPushButton):
     """Akordiyon üst menü butonu"""
@@ -135,7 +136,7 @@ class MyApp(QtWidgets.QMainWindow):
             "🗄️Cafe Alınan Ürünler": [
                 ("- Alınan Ürünler", self.alinanUrunDashboardSayfasiniAc),
                 ("- Alınan Ürün Ekle",self.alinan_urun_ekle),
-                ("- Tedarikçi Ekle",self.tefarikci_ekle),
+                ("- Tedarikçi Ekle",self.tedarikciler_desigin),
 
             ],
             "🛒 Sipariş Yönetimi": [
@@ -217,6 +218,10 @@ class MyApp(QtWidgets.QMainWindow):
 
     def tefarikci_ekle(self):
         self.value=AlinanYerEkle()
+        self.value.show()
+
+    def tedarikciler_desigin(self):
+        self.value=TedarikciDesigin()
         self.value.show()
 
     def menu_kategori(self):
