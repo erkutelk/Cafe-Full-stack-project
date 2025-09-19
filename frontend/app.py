@@ -127,7 +127,7 @@ class MyApp(QtWidgets.QMainWindow):
             "📦 Ürün ve Stok Yönetimi": [
                 ("Tüm Ürünler", self.tumUrunlerSayfasiniAc),
                 ("Menü Stok", self.stokSayfasiniAc),
-                ("Yeni Ürün Ekle", urunEkleme),
+                ("Yeni Ürün Ekle", self.urun_ekle),
             ],
             "Alınan Ürünler": [
                 ("Dashboard", self.alinanUrunDashboardSayfasiniAc)
@@ -203,6 +203,10 @@ class MyApp(QtWidgets.QMainWindow):
 
     def raporlarSayfasiniAc(self):
         self.setCentralWidget(RaporlarPage())
+
+    def urun_ekle(self):
+        self.deger=urunEkleme()
+        self.deger.show()
 
 def app():
     app = QtWidgets.QApplication(sys.argv)
