@@ -14,6 +14,8 @@ from page._faturalar.fatura_giris_page import FaturaGiris
 from page._faturalar.tum_faturalar_sayfasi import Faturalar
 from page._masalar.masa_home import MasaHome
 from page.raporlar_page import SecondWindow as RaporlarPage
+from page._alinan_urunler.alinan_yer_ekleme import AlinanYerEkle
+from page._alinan_urunler.alinan_urun_ekleme_page import AlinanUrunler as alinanurunEkle
 
 class AccordionButton(QtWidgets.QPushButton):
     """Akordiyon üst menü butonu"""
@@ -212,14 +214,20 @@ class MyApp(QtWidgets.QMainWindow):
         self.deger=urunEkleme()
         self.deger.show()
 
+
+    def tefarikci_ekle(self):
+        self.value=AlinanYerEkle()
+        self.value.show()
+
     def menu_kategori(self):
         pass
 
     def alinan_urun_ekle(self):
-        pass
+        self.value=alinanurunEkle()
+        self.value.show()
 
-    def tefarikci_ekle(self):
-        pass
+
+
 def app():
     app = QtWidgets.QApplication(sys.argv)
     win = MyApp(user={"username":"Erkut", "role": "Yönetici"})
