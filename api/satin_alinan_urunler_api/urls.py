@@ -15,6 +15,7 @@ urlpatterns = [
     path('create',views.AlinanYerPost),
     path('guncelle/<int:id>',views.AlinanYerPut),
     path('delete/<int:id>',views.AlinanYerDelete),
+    path('tedarikci/<int:id>',views.tedarikci),
 
     path('fatura',views.fatura_olustur),
     path('tum-faturalar',views.tum_faturalar),

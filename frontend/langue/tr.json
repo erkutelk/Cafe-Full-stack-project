@@ -1,0 +1,29 @@
+{
+  "menu": {
+    "product_inventory": "📦Ürün ve Stok Yönetimi",
+    "purchased_products": "🗄️Kafe Satın Alınan Ürünler",
+    "order_management": "🛒Sipariş Yönetimi",
+    "invoices": "💰Faturalar",
+    "table_management": "🪑Masa Yönetimi",
+    "reporting": "🗒️Raporlama"
+  },
+  "submenu": {
+    "all_products": "Tüm Ürünler",
+    "menu_stock": "Menü Stoku",
+    "add_new_product": "Yeni Ürün Ekle",
+    "add_category": "Kategori Ekle",
+    "purchased_products": "Satın Alınan Ürünler",
+    "add_purchased_product": "Satın Alınan Ürün Ekle",
+    "add_supplier": "Tedarikçi Ekle",
+    "add_product_to_table": "Ürünü Masaya Ekle",
+    "previous_orders": "Önceki Siparişler",
+    "invoice_entry": "Fatura Girişi",
+    "all_invoices": "Tüm Faturalar",
+    "create_table": "Masa Oluştur",
+    "reports": "Raporlar"
+  },
+  "user": {
+    "welcome": "Hoş Geldiniz",
+    "authority": "Yetki"
+  }
+}

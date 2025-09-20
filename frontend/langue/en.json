@@ -1,0 +1,30 @@
+{
+  "menu": {
+    "product_inventory": "📦Product and Inventory Management",
+    "purchased_products": "🗄️Cafe Purchased Products",
+    "order_management": "🛒Order Management",
+    "invoices": "💰Invoices",
+    "table_management": "🪑Table Management",
+    "reporting": "🗒️Reporting"
+  },
+  "submenu": {
+    "all_products": "All Products",
+    "menu_stock": "Menu Stock",
+    "add_new_product": "Add New Product",
+    "add_category": "Add Category",
+    "purchased_products": "Purchased Products",
+    "add_purchased_product": "Add Purchased Product",
+    "add_supplier": "Add Supplier",
+    "add_product_to_table": "Add Product to Table",
+    "previous_orders": "Previous Orders",
+    "invoice_entry": "Invoice Entry",
+    "all_invoices": "All Invoices",
+    "create_table": "Create Table",
+    "reports": "Reports"
+  },
+  "user":{
+    "welcome":"Welcome",
+    "authority":"authority"
+  }
+}
+

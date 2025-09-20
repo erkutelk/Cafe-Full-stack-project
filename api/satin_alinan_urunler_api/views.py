@@ -108,6 +108,12 @@ def AlinanYerDelete(request, id):
             status=status.HTTP_404_NOT_FOUND
         )
 
+@api_view(['GET'])
+def tedarikci(request,id):
+    model=NeredenAlindi.objects.get(pk=id)
+    serializer=NeredenAlindiSerializer(model)
+    return Response(serializer.data)
+
 from .models import AlinanUrunlerFatura
 from .serializer import AlinanUrunlerFaturaSerializer
 

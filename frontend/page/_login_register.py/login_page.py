@@ -15,7 +15,7 @@ APP_NAME = "CafeYonetimApp"
 class LoginWindow(QWidget):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Cafe Yönetimi - Giriş")
+        self.setWindowTitle("Cafe Yönetim - Giriş")
         self.setFixedSize(800, 500)
         self.setStyleSheet("background-color: #f5f7fa; font-family: 'Arial', sans-serif;")
 
