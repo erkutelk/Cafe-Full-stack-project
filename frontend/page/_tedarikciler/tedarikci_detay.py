@@ -142,7 +142,15 @@ class DetayPenceresi(QtWidgets.QWidget):
         self.id = id_
         self.ui = Ui_Form()
         self.ui.setupUi(self)
-        self.ui.lineEdit.setText(str(self.id))
+
+        self.servis=TedarikciDetayServis()
+        response_api=self.servis.tedarikci(self.id)
+
+        id_value=response_api['id']
+        satici_ismi=response_api['Satici_ismi']
+
+        self.ui.lineEdit.setText(str(id_value))
+        self.ui.lineEdit_2.setText(satici_ismi)
 
         self.ui.pushButton.clicked.connect(self.kaydet)
         self.ui.pushButton_2.clicked.connect(self.sil)
@@ -152,6 +160,16 @@ class DetayPenceresi(QtWidgets.QWidget):
 
     def sil(self):
         print(f"{self.id} silindi")
+
+
+
+class TedarikciDetayServis:
+    def tedarikci(self,id):
+        import requests
+        url=f'http://127.0.0.1:8000/api/alinan-urun/tedarikci/{id}'
+        response=requests.get(url=url)
+        return response.json()
+
 
 if __name__ == "__main__":
     import sys
