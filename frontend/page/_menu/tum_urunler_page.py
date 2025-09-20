@@ -9,8 +9,6 @@ from page._menu.urun_guncelleme import urunGuncelleme
 class SecondWindow(QtWidgets.QWidget):
     def __init__(self):
         super().__init__()
-        
-        # Initial data fetch for dashboard cards
         try:
             menu = requests.get('http://127.0.0.1:8000/api/menu-dashboard/').json()
         except requests.exceptions.RequestException as e:
@@ -198,17 +196,8 @@ class SecondWindow(QtWidgets.QWidget):
         return container
 
     def load_data(self, search=None):
-        try:
-            if search:
-                url = f'http://127.0.0.1:8000/api/search/{search}'
-            else:
-                url = 'http://127.0.0.1:8000/api/list/'
-            response = requests.get(url)
-            response.raise_for_status()
-            data = response.json()
-        except requests.exceptions.RequestException as e:
-            QtWidgets.QMessageBox.warning(self, "Hata", f"Veri alınamadı: {e}")
-            return
+        servis=MenuServis()
+        data=servis.tum_urunler(search)
 
         self.table.setColumnCount(7)
         self.table.setHorizontalHeaderLabels(["ID", "Ürün Adı", "Fiyat", "Resim", "Kategori", "Eklenme Tarihi", "Durum"])
@@ -254,6 +243,21 @@ class SecondWindow(QtWidgets.QWidget):
     def eklemePage(self):
         self.ekle_pencere = urunEkleme()
         self.ekle_pencere.show()
+
+class MenuServis:
+    def tum_urunler(self,search=None):
+        try:
+            if search:
+                url = f'http://127.0.0.1:8000/api/search/{search}'
+            else:
+                url = 'http://127.0.0.1:8000/api/list/'
+            response = requests.get(url)
+            response.raise_for_status()
+            data = response.json()
+            return data
+        except requests.exceptions.RequestException as e:
+            QtWidgets.QMessageBox.warning(self, "Hata", f"Veri alınamadı: {e}")
+            return
 
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
