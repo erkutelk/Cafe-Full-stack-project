@@ -126,6 +126,11 @@ def toplamKategoriSayisi(request):
 
 @api_view(['POST'])
 def urunKategoriCreate(request):
+    """
+    {
+    "kategoriName":"str"
+    }
+    """
     serializer = KategoriSerializer(data=request.data)
     deger=serializer.initial_data['kategoriName']
     if UrunKategori.objects.filter(kategoriName=deger):
