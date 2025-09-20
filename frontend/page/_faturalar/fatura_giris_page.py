@@ -19,6 +19,11 @@ class FaturaGiris(QtWidgets.QWidget):
         self.table.setColumnCount(2)
         self.table.setHorizontalHeaderLabels(["Ürün ID", "Miktar"])
         self.table.horizontalHeader().setStretchLastSection(True)
+        self.table.setStyleSheet("""
+            QTableWidget { font-size: 11px; }
+            QTableWidget::item { padding: 2px; }
+        """)
+        self.table.verticalHeader().setDefaultSectionSize(20)  # satır yüksekliği
         layout.addWidget(self.table)
 
         btn_layout = QtWidgets.QHBoxLayout()
@@ -67,6 +72,11 @@ class FaturaOnizlemeDialog(QtWidgets.QDialog):
         layout = QtWidgets.QVBoxLayout(self)
 
         self.table = QtWidgets.QTableWidget()
+        self.table.setStyleSheet("""
+            QTableWidget { font-size: 11px; }
+            QTableWidget::item { padding: 2px; }
+        """)
+        self.table.verticalHeader().setDefaultSectionSize(20)  # satır yüksekliği
         self.table.setColumnCount(7)
         self.table.setHorizontalHeaderLabels([
             "Ürün ID", "Ürün Adı", "Miktar", "Birim", "Birim Fiyat", "Toplam Fiyat", "Alınan Yer"
