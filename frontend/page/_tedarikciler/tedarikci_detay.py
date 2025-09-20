@@ -12,6 +12,71 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 
 
 class Ui_Form(object):
+    def __init__(self,id):
+        self.id=id
+        self.setupUi(self)  # Burada kendisine kurulum yapar
+
+    def setupUi(self, Form):
+        Form.setObjectName("Form")
+        Form.resize(470, 400)
+        self.widget = QtWidgets.QWidget(Form)
+        self.widget.setGeometry(QtCore.QRect(10, 30, 431, 71))
+        self.widget.setStyleSheet("background-color: rgb(189, 189, 189);\n"
+"border-radius:15px;")
+        self.widget.setObjectName("widget")
+        self.verticalLayout = QtWidgets.QVBoxLayout(self.widget)
+        self.verticalLayout.setContentsMargins(0, 0, 0, 0)
+        self.verticalLayout.setObjectName("verticalLayout")
+        self.label = QtWidgets.QLabel(self.widget)
+        self.label.setObjectName("label")
+        self.verticalLayout.addWidget(self.label)
+        self.pushButton = QtWidgets.QPushButton(Form)
+        self.pushButton.setGeometry(QtCore.QRect(20, 320, 93, 28))
+        self.pushButton.setObjectName("pushButton")
+        self.pushButton_2 = QtWidgets.QPushButton(Form)
+        self.pushButton_2.setGeometry(QtCore.QRect(150, 320, 93, 28))
+        self.pushButton_2.setObjectName("pushButton_2")
+        self.widget_2 = QtWidgets.QWidget(Form)
+        self.widget_2.setGeometry(QtCore.QRect(10, 120, 431, 81))
+        self.widget_2.setStyleSheet("background-color: rgb(190, 190, 190);\n"
+"border-radius:10px;")
+        self.widget_2.setObjectName("widget_2")
+        self.verticalLayout_2 = QtWidgets.QVBoxLayout(self.widget_2)
+        self.verticalLayout_2.setContentsMargins(0, 0, 0, 0)
+        self.verticalLayout_2.setObjectName("verticalLayout_2")
+        self.formLayout = QtWidgets.QFormLayout()
+        self.formLayout.setObjectName("formLayout")
+        self.label_2 = QtWidgets.QLabel(self.widget_2)
+        self.label_2.setObjectName("label_2")
+        self.formLayout.setWidget(0, QtWidgets.QFormLayout.LabelRole, self.label_2)
+        self.lineEdit = QtWidgets.QLineEdit(self.widget_2)
+        self.lineEdit.setStyleSheet("background-color: rgb(255, 255, 255);")
+        self.lineEdit.setObjectName("lineEdit")
+        self.formLayout.setWidget(0, QtWidgets.QFormLayout.FieldRole, self.lineEdit)
+        self.label_3 = QtWidgets.QLabel(self.widget_2)
+        self.label_3.setObjectName("label_3")
+        self.formLayout.setWidget(1, QtWidgets.QFormLayout.LabelRole, self.label_3)
+        self.lineEdit_2 = QtWidgets.QLineEdit(self.widget_2)
+        self.lineEdit_2.setStyleSheet("background-color: rgb(255, 255, 255);")
+        self.lineEdit_2.setObjectName("lineEdit_2")
+        self.formLayout.setWidget(1, QtWidgets.QFormLayout.FieldRole, self.lineEdit_2)
+        self.verticalLayout_2.addLayout(self.formLayout)
+
+        self.retranslateUi(Form)
+        QtCore.QMetaObject.connectSlotsByName(Form)
+
+    def retranslateUi(self, Form):
+        _translate = QtCore.QCoreApplication.translate
+        Form.setWindowTitle(_translate("Form", "Form"))
+        self.label.setText(_translate("Form", "Tedarikçi Bilgileri"))
+        self.pushButton.setText(_translate("Form", "Kaydet"))
+        self.pushButton_2.setText(_translate("Form", "Sil"))
+        self.label_2.setText(_translate("Form", "ID"))
+        self.label_3.setText(_translate("Form", "Tedarikçi"))
+
+from PyQt5 import QtCore, QtGui, QtWidgets
+
+class Ui_Form(object):
     def setupUi(self, Form):
         Form.setObjectName("Form")
         Form.resize(470, 400)
@@ -71,11 +136,29 @@ class Ui_Form(object):
         self.label_3.setText(_translate("Form", "Tedarikçi"))
 
 
+class DetayPenceresi(QtWidgets.QWidget):
+    def __init__(self, id_, parent=None):
+        super().__init__(parent)
+        self.id = id_
+        self.ui = Ui_Form()
+        self.ui.setupUi(self)
+        self.ui.lineEdit.setText(str(self.id))
+
+        self.ui.pushButton.clicked.connect(self.kaydet)
+        self.ui.pushButton_2.clicked.connect(self.sil)
+
+    def kaydet(self):
+        print(f"{self.id} kaydedildi")
+
+    def sil(self):
+        print(f"{self.id} silindi")
+
 if __name__ == "__main__":
     import sys
     app = QtWidgets.QApplication(sys.argv)
     Form = QtWidgets.QWidget()
-    ui = Ui_Form()
+    ui = Ui_Form(id=1)
+    #id değerini bu şekilde gönderdim
     ui.setupUi(Form)
     Form.show()
     sys.exit(app.exec_())

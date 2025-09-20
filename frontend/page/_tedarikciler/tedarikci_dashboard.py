@@ -8,13 +8,18 @@ class TedarikciDesigin(QtWidgets.QMainWindow):
 
     def __init__(self, item=None):
         super().__init__()
-        from .main import Ui_MainWindow
+        try:
+            from .main import Ui_MainWindow
+        except:
+            from main import Ui_MainWindow
+
 
         self.ui=Ui_MainWindow()
         self.ui.setupUi(self)
         self.servis=TedarikciServis()
         self.setWindowTitle(self.PENCERE_ISMI)
         self.tedarikciler_desigin()
+        self.ui.tableWidget.cellDoubleClicked.connect(self.tedarikci_id)
 
     def tedarikciler_desigin(self):
             table = self.ui.tableWidget
@@ -33,6 +38,17 @@ class TedarikciDesigin(QtWidgets.QMainWindow):
             table.horizontalHeader().setStretchLastSection(True)
             table.horizontalHeader().setSectionResizeMode(QtWidgets.QHeaderView.Stretch)
 
+    def tedarikci_id(self, row, column):
+        try:
+            from tedarikci_detay import DetayPenceresi
+        except:
+            from .tedarikci_detay import DetayPenceresi
+        #Seçtiğim satır Row seçtiğim sütün column bir 0 ıncı sütünu alıyoruz
+        id_item = self.ui.tableWidget.item(row, 0)
+        if id_item:
+            id_ = id_item.text()
+            self.detay_penceresi = DetayPenceresi(id_)
+            self.detay_penceresi.show()
 
 
 class TedarikciServis:
@@ -40,7 +56,7 @@ class TedarikciServis:
         url='http://127.0.0.1:8000/api/alinan-urun/list'
         response=requests.get(url=url)
         return response.json()
-
+    
         
 
 
