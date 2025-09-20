@@ -111,49 +111,63 @@ class MyApp(QtWidgets.QMainWindow):
         return dock_container
 
     def create_menu(self):
+        en=0
+        import os, json
+        BASE_DIR = os.path.dirname(os.path.abspath(__file__))# Dosyanın bulunduğu kısım önemli
+        print(BASE_DIR)
+        if en==1:
+            json_path = os.path.join(BASE_DIR, 'langue', 'en.json')
+        else:
+            json_path = os.path.join(BASE_DIR, 'langue', 'tr.json')
+
+
+        
+
         layout = QtWidgets.QVBoxLayout(self.dock_container)
         layout.setContentsMargins(10, 10, 10, 10)
         layout.setSpacing(5)
-
-        # Kullanıcı Adı Başlığı
-        user_name_label = QtWidgets.QLabel(f"Hoş Geldiniz, {self.user['username']}", self.dock_container)
-        user_name_label.setStyleSheet("color: #FFD700; font-size: 18px; font-weight: bold; text-align: center;")
-        layout.addWidget(user_name_label, alignment=QtCore.Qt.AlignCenter)
-        
-        # Kullanıcı Yetkisi
-        user_role_label = QtWidgets.QLabel(f"Yetki: {self.user['role']}", self.dock_container)
-        user_role_label.setStyleSheet("color: #B0B0B0; font-size: 12px; font-weight: normal; margin-bottom: 20px; text-align: center;")
-        layout.addWidget(user_role_label, alignment=QtCore.Qt.AlignCenter)
-        
+        with open(json_path, 'r', encoding='utf-8') as dosya:
+            oku = json.load(dosya)
+            # Kullanıcı Adı Başlığı
+            user_name_label = QtWidgets.QLabel(f"{oku['user']['welcome']},{self.user['username']}", self.dock_container)
+            user_name_label.setStyleSheet("color: #FFD700; font-size: 18px; font-weight: bold; text-align: center;")
+            layout.addWidget(user_name_label, alignment=QtCore.Qt.AlignCenter)
+            
+            # Kullanıcı Yetkisi
+            user_role_label = QtWidgets.QLabel(f"{oku['user']['authority']} {self.user['role']}", self.dock_container)
+            user_role_label.setStyleSheet("color: #B0B0B0; font-size: 12px; font-weight: normal; margin-bottom: 20px; text-align: center;")
+            layout.addWidget(user_role_label, alignment=QtCore.Qt.AlignCenter)
+            
         # Menü verisi (akordiyon menü)
-        menu_data = {
-            "📦 Ürün ve Stok Yönetimi": [
-                ("- Tüm Ürünler", self.tumUrunlerSayfasiniAc),
-                ("- Menü Stok", self.stokSayfasiniAc),
-                ("- Yeni Ürün Ekle", self.urun_ekle),
-                ("- Kategori Ekle", self.menu_kategori),
-            ],
-            "🗄️Cafe Alınan Ürünler": [
-                ("- Alınan Ürünler", self.alinanUrunDashboardSayfasiniAc),
-                ("- Alınan Ürün Ekle",self.alinan_urun_ekle),
-                ("- Tedarikçi Ekle",self.tedarikciler_desigin),
 
-            ],
-            "🛒 Sipariş Yönetimi": [
-                ("-Masaya Ürün Ekle", self.siparisSayfasiniAc),
-                ("-Geçmiş Siparişler", self.oncekiSiparislerSayfasiniAc)
-            ],
-            "💰Faturalar": [
-                ("- Fatura Giriş", self.fatura_giris),
-                ("- Tüm Faturalar", self.tum_faturalar)
-            ],
-            "🪑 Masa Yönetimi": [
-                ("- Masa Oluştur", self.masa_olustur)
-            ],
-            "Raporlama": [
-                ("- Raporlar", self.raporlarSayfasiniAc)
-            ]
-        }
+            menu_data = {
+                f"{oku['menu']['product_inventory']}": [
+                    (oku['submenu']['all_products'], self.tumUrunlerSayfasiniAc),
+                    (oku['submenu']['menu_stock'], self.stokSayfasiniAc),
+                    (oku['submenu']['add_new_product'], self.urun_ekle),
+                    (oku['submenu']['add_category'], self.menu_kategori),
+                ],
+                f"{oku['menu']['purchased_products']}": [
+                    (oku['submenu']['purchased_products'], self.alinanUrunDashboardSayfasiniAc),
+                    (oku['submenu']['add_purchased_product'],self.alinan_urun_ekle),
+                    (oku['submenu']['add_supplier'],self.tedarikciler_desigin),
+
+                ],
+                f"{oku['menu']['order_management']}": [
+                    (oku['submenu']['add_product_to_table'], self.siparisSayfasiniAc),
+                    (oku['submenu']['previous_orders'], self.oncekiSiparislerSayfasiniAc)
+                ],
+                f"{oku['menu']['invoices']}": [
+                    (oku['submenu']['invoice_entry'], self.fatura_giris),
+                    (oku['submenu']['all_invoices'], self.tum_faturalar)
+                ],
+                f"{oku['menu']['table_management']}": [
+                    (oku['submenu']['create_table'], self.masa_olustur)
+                ],
+                f"{oku['menu']['reporting']}": [
+                    (oku['submenu']['reports'], self.raporlarSayfasiniAc)
+                ]
+            }
 
         # Menü butonlarını oluştur
         for menu_name, submenus in menu_data.items():
