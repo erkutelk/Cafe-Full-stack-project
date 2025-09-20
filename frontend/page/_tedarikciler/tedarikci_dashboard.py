@@ -28,15 +28,23 @@ class TedarikciDesigin(QtWidgets.QMainWindow):
             tedarikciler = self.servis.tedarikciler()
 
             table.setRowCount(len(tedarikciler))
-            table.setColumnCount(2)
-            table.setHorizontalHeaderLabels(["ID", "Satıcı İsmi"])
+            table.setColumnCount(7)
+            table.setHorizontalHeaderLabels(["ID",'Firma','yetkili_kisi','telefon_no','mail_adresi','adres','ozel_notlar'])
 
             for row, item in enumerate(tedarikciler):
                 table.setItem(row, 0, QtWidgets.QTableWidgetItem(str(item['id'])))
                 table.setItem(row, 1, QtWidgets.QTableWidgetItem(item['Satici_ismi']))
+                table.setItem(row, 2, QtWidgets.QTableWidgetItem(item['yetkili_kisi']))
+                table.setItem(row, 3, QtWidgets.QTableWidgetItem(item['telefon_no']))
+                table.setItem(row, 4, QtWidgets.QTableWidgetItem(item['mail_adresi']))
+                table.setItem(row, 5, QtWidgets.QTableWidgetItem(item['adres']))
+                table.setItem(row, 6, QtWidgets.QTableWidgetItem(item['ozel_notlar']))
 
             table.horizontalHeader().setStretchLastSection(True)
             table.horizontalHeader().setSectionResizeMode(QtWidgets.QHeaderView.Stretch)
+
+
+
 
     def tedarikci_id(self, row, column):
         try:
