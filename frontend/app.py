@@ -218,7 +218,7 @@ class MyApp(QtWidgets.QMainWindow):
 
     def tefarikci_ekle(self):
         self.value=AlinanYerEkle()
-        self.value.show()
+        self.value.show() 
 
     def tedarikciler_desigin(self):
         self.value=TedarikciDesigin()
