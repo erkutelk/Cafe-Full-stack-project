@@ -5,7 +5,7 @@ import re
 class NeredenAlindiSerializer(serializers.ModelSerializer):
     class Meta:
         model = NeredenAlindi
-        fields = ['id', 'Satici_ismi']
+        fields = ['id', 'Satici_ismi','yetkili_kisi','telefon_no','mail_adresi','adres','ozel_notlar']
 
 class AlinanUrunSerializer(serializers.ModelSerializer):
     alinan_yer = NeredenAlindiSerializer(read_only=True)

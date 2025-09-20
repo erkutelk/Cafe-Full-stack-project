@@ -4,7 +4,13 @@ from django.dispatch import receiver
 from django.db.models import Sum
 
 class NeredenAlindi(models.Model):
-    Satici_ismi=models.CharField(max_length=100)
+    Satici_ismi=models.CharField(max_length=100,unique=True)
+    yetkili_kisi = models.CharField(max_length=50)
+    telefon_no = models.CharField(max_length=11)
+    mail_adresi = models.EmailField(blank=True, null=True)
+    adres = models.TextField(blank=True, null=True)
+    ozel_notlar = models.TextField(blank=True, null=True)
+
     def __str__(self):
         return self.Satici_ismi
     
