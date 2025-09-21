@@ -9,12 +9,6 @@ from page._menu.urun_guncelleme import urunGuncelleme
 class SecondWindow(QtWidgets.QWidget):
     def __init__(self):
         super().__init__()
-        try:
-            menu = requests.get('http://127.0.0.1:8000/api/menu-dashboard/').json()
-        except requests.exceptions.RequestException as e:
-            QtWidgets.QMessageBox.warning(self, "Hata", f"Menü verileri alınamadı: {e}")
-            menu = {'pasif-urun': 0, 'aktif-urun': 0, 'toplam-kategori': 0, 'toplam-urun': 0}
-
         self.setWindowTitle("Café Ops - Menü Yönetimi")
         self.setGeometry(200, 100, 1600, 950)
         self.setStyleSheet("""
@@ -69,6 +63,9 @@ class SecondWindow(QtWidgets.QWidget):
         spacer_line.setFrameShadow(QtWidgets.QFrame.Sunken)
         spacer_line.setStyleSheet("color: #e9ecef;")
         self.layout.addWidget(spacer_line)
+
+        menu=MenuServis()
+        menu=menu.dashboard_cardlar()
 
         # --- Statistics Cards ---
         card_container = QtWidgets.QHBoxLayout()
@@ -258,6 +255,11 @@ class MenuServis:
         except requests.exceptions.RequestException as e:
             QtWidgets.QMessageBox.warning(self, "Hata", f"Veri alınamadı: {e}")
             return
+    
+    def dashboard_cardlar(self):
+        url='http://127.0.0.1:8000/api/menu-dashboard/'
+        return requests.get(url=url).json()
+
 
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
