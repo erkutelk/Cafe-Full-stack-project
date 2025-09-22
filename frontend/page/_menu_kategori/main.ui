@@ -132,41 +132,31 @@ border-radius:12px;</string>
      </rect>
     </property>
     <property name="currentIndex">
-     <number>1</number>
+     <number>2</number>
     </property>
     <widget class="QWidget" name="tab">
      <attribute name="title">
       <string>All</string>
      </attribute>
-     <widget class="QWidget" name="widget_2" native="true">
+     <widget class="QTableWidget" name="tableWidget">
       <property name="geometry">
        <rect>
-        <x>0</x>
+        <x>20</x>
         <y>90</y>
-        <width>1861</width>
-        <height>551</height>
+        <width>1791</width>
+        <height>529</height>
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">background-color: rgb(172, 172, 172);
-</string>
-      </property>
-      <layout class="QVBoxLayout" name="verticalLayout">
-       <item>
-        <widget class="QTableWidget" name="tableWidget">
-         <property name="styleSheet">
-          <string notr="true">background-color: rgb(255, 255, 255);
+       <string notr="true">background-color: rgb(255, 255, 255);
 border:0px;</string>
-         </property>
-        </widget>
-       </item>
-      </layout>
+      </property>
      </widget>
      <widget class="QWidget" name="">
       <property name="geometry">
        <rect>
         <x>10</x>
-        <y>20</y>
+        <y>16</y>
         <width>331</width>
         <height>64</height>
        </rect>
@@ -209,80 +199,18 @@ border:0px;</string>
      <attribute name="title">
       <string>Live</string>
      </attribute>
-     <widget class="QWidget" name="gridLayoutWidget">
+     <widget class="QTableWidget" name="tableWidget_2">
       <property name="geometry">
        <rect>
-        <x>0</x>
-        <y>140</y>
-        <width>1381</width>
-        <height>661</height>
+        <x>10</x>
+        <y>90</y>
+        <width>1681</width>
+        <height>771</height>
        </rect>
       </property>
-      <layout class="QGridLayout" name="gridLayout"/>
-     </widget>
-     <widget class="QCheckBox" name="checkBox">
-      <property name="geometry">
-       <rect>
-        <x>11</x>
-        <y>119</y>
-        <width>81</width>
-        <height>20</height>
-       </rect>
-      </property>
-      <property name="text">
-       <string>Seç</string>
-      </property>
-     </widget>
-     <widget class="QLabel" name="label">
-      <property name="geometry">
-       <rect>
-        <x>285</x>
-        <y>120</y>
-        <width>47</width>
-        <height>16</height>
-       </rect>
-      </property>
-      <property name="text">
-       <string>Kategori</string>
-      </property>
-     </widget>
-     <widget class="QLabel" name="label_4">
-      <property name="geometry">
-       <rect>
-        <x>553</x>
-        <y>120</y>
-        <width>38</width>
-        <height>16</height>
-       </rect>
-      </property>
-      <property name="text">
-       <string>Durum</string>
-      </property>
-     </widget>
-     <widget class="QLabel" name="label_5">
-      <property name="geometry">
-       <rect>
-        <x>1060</x>
-        <y>120</y>
-        <width>43</width>
-        <height>16</height>
-       </rect>
-      </property>
-      <property name="text">
-       <string>Aksiyon</string>
-      </property>
-     </widget>
-     <widget class="Line" name="line">
-      <property name="geometry">
-       <rect>
-        <x>0</x>
-        <y>132</y>
-        <width>1381</width>
-        <height>16</height>
-       </rect>
-      </property>
-      <property name="orientation">
-       <enum>Qt::Horizontal</enum>
+      <property name="styleSheet">
+       <string notr="true">background-color: rgb(255, 255, 255);
+border:0px;</string>
       </property>
      </widget>
      <widget class="QWidget" name="">
@@ -321,25 +249,73 @@ border:0px;</string>
           </font>
          </property>
          <property name="text">
-          <string>Menüde bulunan tüm ürünleriniz burada yer almaktadır</string>
+          <string>Menüde bulunan aktif ürünleriniz burada yer almaktadır</string>
          </property>
         </widget>
        </item>
       </layout>
      </widget>
-     <zorder>line</zorder>
-     <zorder>gridLayoutWidget</zorder>
-     <zorder>checkBox</zorder>
-     <zorder>label</zorder>
-     <zorder>label_4</zorder>
-     <zorder>label_5</zorder>
-     <zorder>label_8</zorder>
-     <zorder>label_9</zorder>
     </widget>
     <widget class="QWidget" name="tab_3">
      <attribute name="title">
       <string>Pasif</string>
      </attribute>
+     <widget class="QTableWidget" name="tableWidget_3">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>90</y>
+        <width>1681</width>
+        <height>771</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: rgb(255, 255, 255);
+border:0px;</string>
+      </property>
+     </widget>
+     <widget class="QWidget" name="layoutWidget">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>16</y>
+        <width>331</width>
+        <height>64</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_4">
+       <item>
+        <widget class="QLabel" name="label_10">
+         <property name="font">
+          <font>
+           <family>Nirmala UI</family>
+           <pointsize>16</pointsize>
+           <weight>75</weight>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Adet Ürün Bulunmaktadır</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="label_11">
+         <property name="font">
+          <font>
+           <family>Nunito Sans Normal ExtraLight</family>
+           <pointsize>8</pointsize>
+           <weight>50</weight>
+           <bold>false</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Menüde bulunan pasif ürünleriniz burada yer almaktadır</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
     </widget>
    </widget>
   </widget>
