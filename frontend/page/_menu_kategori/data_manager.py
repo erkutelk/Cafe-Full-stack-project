@@ -27,7 +27,6 @@ class MenuKategoriEkle(QtWidgets.QWidget):
         # Mevcut layout'u kaldırıyoruz veya kullanmayacağız, yeni bir scroll area oluşturuyoruz
         scroll = QtWidgets.QScrollArea(self.ui.gridLayoutWidget)
         scroll.setWidgetResizable(True)  # İçerik büyüdükçe scroll'u otomatik ayarla
-        scroll.setFixedSize(1920, 700) 
         scroll.setStyleSheet('border:0px; background-color:white;')
 
         container = QtWidgets.QWidget()  # Scroll alanının içindeki widget

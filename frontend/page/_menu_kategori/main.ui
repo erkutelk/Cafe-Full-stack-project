@@ -132,7 +132,7 @@ border-radius:12px;</string>
      </rect>
     </property>
     <property name="currentIndex">
-     <number>0</number>
+     <number>1</number>
     </property>
     <widget class="QWidget" name="tab">
      <attribute name="title">
@@ -170,45 +170,64 @@ border-radius:12px;</string>
       <property name="geometry">
        <rect>
         <x>0</x>
-        <y>-30</y>
-        <width>1881</width>
-        <height>831</height>
+        <y>30</y>
+        <width>1381</width>
+        <height>771</height>
        </rect>
       </property>
       <layout class="QGridLayout" name="gridLayout"/>
      </widget>
-     <widget class="QSplitter" name="splitter">
+     <widget class="QLabel" name="label">
       <property name="geometry">
        <rect>
-        <x>2</x>
-        <y>10</y>
-        <width>1861</width>
+        <x>275</x>
+        <y>11</y>
+        <width>47</width>
         <height>16</height>
        </rect>
       </property>
-      <property name="orientation">
-       <enum>Qt::Horizontal</enum>
+      <property name="text">
+       <string>Kategori</string>
       </property>
-      <widget class="QLabel" name="label_6">
-       <property name="text">
-        <string>Seç</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label">
-       <property name="text">
-        <string>Kategori</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label_4">
-       <property name="text">
-        <string>Durum</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="label_5">
-       <property name="text">
-        <string>Aksiyon</string>
-       </property>
-      </widget>
+     </widget>
+     <widget class="QLabel" name="label_6">
+      <property name="geometry">
+       <rect>
+        <x>11</x>
+        <y>11</y>
+        <width>21</width>
+        <height>16</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Seç</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_4">
+      <property name="geometry">
+       <rect>
+        <x>543</x>
+        <y>11</y>
+        <width>38</width>
+        <height>16</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Durum</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_5">
+      <property name="geometry">
+       <rect>
+        <x>1050</x>
+        <y>11</y>
+        <width>43</width>
+        <height>16</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Aksiyon</string>
+      </property>
      </widget>
     </widget>
     <widget class="QWidget" name="tab_3">
