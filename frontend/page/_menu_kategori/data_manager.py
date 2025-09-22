@@ -11,7 +11,7 @@ class MenuKategoriEkle(QtWidgets.QWidget):
         veriler=self.servis.get()
         self.tabloDoldur(veriler)
         self.create_label(veriler)
-        self.ui.pushButton.setText('Naber')
+        self.ui.pushButton.setText('Ara')
 
     def tabloDoldur(self, veriler):
         self.ui.tableWidget.setRowCount(len(veriler))
