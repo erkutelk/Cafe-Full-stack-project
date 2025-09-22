@@ -30,7 +30,7 @@
     <rect>
      <x>20</x>
      <y>10</y>
-     <width>1871</width>
+     <width>1621</width>
      <height>92</height>
     </rect>
    </property>
@@ -83,7 +83,7 @@ border-radius:12px;</string>
    <widget class="QLineEdit" name="lineEdit">
     <property name="geometry">
      <rect>
-      <x>1527</x>
+      <x>1272</x>
       <y>30</y>
       <width>211</width>
       <height>31</height>
@@ -96,7 +96,7 @@ border-radius:12px;</string>
    <widget class="QPushButton" name="pushButton">
     <property name="geometry">
      <rect>
-      <x>1745</x>
+      <x>1490</x>
       <y>30</y>
       <width>111</width>
       <height>31</height>
@@ -115,7 +115,7 @@ border-radius:12px;</string>
     <rect>
      <x>20</x>
      <y>120</y>
-     <width>1881</width>
+     <width>1631</width>
      <height>921</height>
     </rect>
    </property>
@@ -127,8 +127,8 @@ border-radius:12px;</string>
      <rect>
       <x>0</x>
       <y>5</y>
-      <width>1871</width>
-      <height>921</height>
+      <width>1621</width>
+      <height>951</height>
      </rect>
     </property>
     <property name="currentIndex">
@@ -141,10 +141,10 @@ border-radius:12px;</string>
      <widget class="QTableWidget" name="tableWidget">
       <property name="geometry">
        <rect>
-        <x>20</x>
+        <x>10</x>
         <y>90</y>
-        <width>1791</width>
-        <height>529</height>
+        <width>1581</width>
+        <height>791</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -152,7 +152,7 @@ border-radius:12px;</string>
 border:0px;</string>
       </property>
      </widget>
-     <widget class="QWidget" name="">
+     <widget class="QWidget" name="layoutWidget">
       <property name="geometry">
        <rect>
         <x>10</x>
@@ -205,7 +205,7 @@ border:0px;</string>
         <x>10</x>
         <y>90</y>
         <width>1681</width>
-        <height>771</height>
+        <height>781</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -213,7 +213,7 @@ border:0px;</string>
 border:0px;</string>
       </property>
      </widget>
-     <widget class="QWidget" name="">
+     <widget class="QWidget" name="layoutWidget">
       <property name="geometry">
        <rect>
         <x>10</x>
@@ -265,8 +265,8 @@ border:0px;</string>
        <rect>
         <x>10</x>
         <y>90</y>
-        <width>1681</width>
-        <height>771</height>
+        <width>1671</width>
+        <height>781</height>
        </rect>
       </property>
       <property name="styleSheet">

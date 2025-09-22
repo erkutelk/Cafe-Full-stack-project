@@ -17,6 +17,7 @@ from page.raporlar_page import SecondWindow as RaporlarPage
 from page._alinan_urunler.alinan_yer_ekleme import AlinanYerEkle
 from page._alinan_urunler.alinan_urun_ekleme_page import AlinanUrunler as alinanurunEkle
 from page._tedarikciler.tedarikci_dashboard import TedarikciDesigin
+from page._menu_kategori.data_manager import MenuKategoriEkle
 
 class AccordionButton(QtWidgets.QPushButton):
     """Akordiyon üst menü butonu"""
@@ -239,7 +240,7 @@ class MyApp(QtWidgets.QMainWindow):
         self.value.show()
 
     def menu_kategori(self):
-        pass
+        self.setCentralWidget(MenuKategoriEkle())
 
     def alinan_urun_ekle(self):
         self.value=alinanurunEkle()
