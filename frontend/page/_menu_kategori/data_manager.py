@@ -2,6 +2,11 @@ try:
     from .main import Ui_Form
 except:
     from main import Ui_Form
+
+try:
+    from ._detay.detay_contact import detay_page as detayUi
+except:
+    from _detay.detay_contact import detay_page as detayUi
 from PyQt5 import QtWidgets
 import sys
 
@@ -70,10 +75,17 @@ class MenuKategoriEkle(QtWidgets.QWidget):
         else:
             print(f"Masa {masa_id} işareti kaldırıldı")
 
+
     def duzenle_clicked(self):
         btn = self.sender()
         masa_id = btn.property("id")
+        print(masa_id,'......')
         print(f"Düzenle butonuna tıklandı: {masa_id}")
+
+        # Burada detay sınıfına id parametresini gönderiyoruz
+        self.deger_widget = detayUi(masa_id)
+        self.deger_widget.show()
+        
 
     def sil_clicked(self):
         btn = self.sender()
