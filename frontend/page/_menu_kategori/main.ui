@@ -6,67 +6,32 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>732</width>
-    <height>561</height>
+    <width>1920</width>
+    <height>1080</height>
    </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1920</width>
+    <height>1080</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>1920</width>
+    <height>1080</height>
+   </size>
   </property>
   <property name="windowTitle">
    <string>Form</string>
   </property>
-  <widget class="QWidget" name="widget" native="true">
-   <property name="geometry">
-    <rect>
-     <x>10</x>
-     <y>50</y>
-     <width>711</width>
-     <height>51</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">QWidget{
-background-color: rgb(172, 172, 172);
-}
-
-QPushButton{
-background-color:white;
-border-radius:0px;
-
-}</string>
-   </property>
-   <widget class="QPushButton" name="pushButton">
-    <property name="geometry">
-     <rect>
-      <x>500</x>
-      <y>10</y>
-      <width>93</width>
-      <height>28</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Ekle</string>
-    </property>
-   </widget>
-   <widget class="QPushButton" name="pushButton_2">
-    <property name="geometry">
-     <rect>
-      <x>610</x>
-      <y>10</y>
-      <width>93</width>
-      <height>28</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Seç</string>
-    </property>
-   </widget>
-  </widget>
   <widget class="QTabWidget" name="tabWidget">
    <property name="geometry">
     <rect>
      <x>20</x>
-     <y>130</y>
-     <width>691</width>
-     <height>401</height>
+     <y>140</y>
+     <width>1891</width>
+     <height>701</height>
     </rect>
    </property>
    <property name="currentIndex">
@@ -81,8 +46,8 @@ border-radius:0px;
       <rect>
        <x>0</x>
        <y>0</y>
-       <width>681</width>
-       <height>371</height>
+       <width>1221</width>
+       <height>641</height>
       </rect>
      </property>
      <property name="styleSheet">
@@ -102,27 +67,130 @@ border-radius:0px;
    </widget>
    <widget class="QWidget" name="tab_2">
     <attribute name="title">
-     <string>Info</string>
+     <string>Live</string>
     </attribute>
-    <widget class="QLabel" name="label">
+    <widget class="QWidget" name="gridLayoutWidget">
      <property name="geometry">
       <rect>
-       <x>280</x>
-       <y>150</y>
-       <width>91</width>
-       <height>61</height>
+       <x>0</x>
+       <y>30</y>
+       <width>1881</width>
+       <height>641</height>
       </rect>
      </property>
-     <property name="font">
-      <font>
-       <pointsize>20</pointsize>
-      </font>
+     <layout class="QGridLayout" name="gridLayout"/>
+    </widget>
+    <widget class="QWidget" name="">
+     <property name="geometry">
+      <rect>
+       <x>1</x>
+       <y>11</y>
+       <width>1881</width>
+       <height>20</height>
+      </rect>
      </property>
-     <property name="text">
-      <string>Detay</string>
-     </property>
+     <layout class="QHBoxLayout" name="horizontalLayout">
+      <item>
+       <widget class="QLabel" name="label_6">
+        <property name="text">
+         <string>Seç</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="label">
+        <property name="text">
+         <string>Kategori</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="label_4">
+        <property name="text">
+         <string>Durum</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="label_5">
+        <property name="text">
+         <string>Aksiyon</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
     </widget>
    </widget>
+   <widget class="QWidget" name="tab_3">
+    <attribute name="title">
+     <string>Pasif</string>
+    </attribute>
+   </widget>
+  </widget>
+  <widget class="QLabel" name="label_2">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>20</y>
+     <width>221</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <family>Nunito Sans Normal ExtraBold</family>
+     <pointsize>18</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="text">
+    <string>Menu Kategori</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="pushButton">
+   <property name="geometry">
+    <rect>
+     <x>1370</x>
+     <y>41</y>
+     <width>93</width>
+     <height>28</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Ekle</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="lineEdit">
+   <property name="geometry">
+    <rect>
+     <x>1230</x>
+     <y>44</y>
+     <width>137</width>
+     <height>22</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_3">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>60</y>
+     <width>471</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <family>Nunito Sans Normal ExtraLight</family>
+     <pointsize>8</pointsize>
+     <weight>50</weight>
+     <bold>false</bold>
+    </font>
+   </property>
+   <property name="text">
+    <string>Menü ekleme ve çıkarma işlemlerini gerçekleştirebilirsiniz</string>
+   </property>
   </widget>
  </widget>
  <resources/>

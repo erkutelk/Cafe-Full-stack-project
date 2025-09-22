@@ -10,6 +10,7 @@ class MenuKategoriEkle(QtWidgets.QWidget):
         self.servis=MenuKategoriServis()
         veriler=self.servis.get()
         self.tabloDoldur(veriler)
+        self.create_label(veriler)
         self.ui.pushButton.setText('Naber')
 
     def tabloDoldur(self, veriler):
@@ -21,6 +22,42 @@ class MenuKategoriEkle(QtWidgets.QWidget):
             self.ui.tableWidget.setItem(i, 0, QtWidgets.QTableWidgetItem(str(veri['id'])))
             self.ui.tableWidget.setItem(i, 1, QtWidgets.QTableWidgetItem(veri['kategoriName']))
             self.ui.tableWidget.setItem(i, 2, QtWidgets.QTableWidgetItem(str(veri['durum'])))
+
+    def create_label(self, value):
+        # Mevcut layout'u kaldırıyoruz veya kullanmayacağız, yeni bir scroll area oluşturuyoruz
+        scroll = QtWidgets.QScrollArea(self.ui.gridLayoutWidget)
+        scroll.setWidgetResizable(True)  # İçerik büyüdükçe scroll'u otomatik ayarla
+        scroll.setFixedSize(1920, 700) 
+        scroll.setStyleSheet('border:0px; background-color:white;')
+
+        container = QtWidgets.QWidget()  # Scroll alanının içindeki widget
+        vbox = QtWidgets.QVBoxLayout(container)  # Dikey layout kullanıyoruz
+
+        for a in value:
+            hbox = QtWidgets.QHBoxLayout()  # Her satır için yatay layout
+            kutu = QtWidgets.QCheckBox()
+            kategori_label = QtWidgets.QLabel(a['kategoriName'])
+            durum_label = QtWidgets.QLabel(str(a['durum']))
+            push = QtWidgets.QPushButton('🖋️')
+            push2 = QtWidgets.QPushButton('🗑️')
+
+            hbox.addWidget(kutu)
+            hbox.addWidget(kategori_label)
+            hbox.addWidget(durum_label)
+            hbox.addWidget(push)
+            hbox.addWidget(push2)
+
+            vbox.addLayout(hbox)  # Her satırı dikey layout'a ekle
+
+        scroll.setWidget(container)  # Container'ı scroll alanına ekle
+        self.ui.gridLayout.addWidget(scroll)  # Grid layout içine scroll alanını ekle
+
+            
+
+
+
+
+            
 
 import requests
 class MenuKategoriServis:
