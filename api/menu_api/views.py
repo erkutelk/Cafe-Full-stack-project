@@ -111,7 +111,15 @@ def kontrol(text):
 
 @api_view(['GET'])
 def urunKategori(request):
-    menu = UrunKategori.objects.all()
+    durum = request.query_params.get('durum')#Url den parametreyi almak için kullanılır 
+    if durum=='aktif':
+        #Aktifler
+        menu = UrunKategori.objects.filter(durum=1)
+    elif durum=='pasif':
+        menu=UrunKategori.objects.filter(durum=0)
+    
+    else:
+        menu=UrunKategori.objects.all()
     serializer = KategoriSerializer(menu, many=True)
     return Response(serializer.data)
 
