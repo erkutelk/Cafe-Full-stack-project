@@ -1,4 +1,7 @@
-from main import Ui_Form
+try:
+    from .main import Ui_Form
+except:
+    from main import Ui_Form
 from PyQt5 import QtWidgets
 import sys
 
