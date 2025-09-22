@@ -34,13 +34,16 @@ class MenuKategoriEkle(QtWidgets.QWidget):
 
         for a in value:
             hbox = QtWidgets.QHBoxLayout()  # Her satır için yatay layout
-            kutu = QtWidgets.QCheckBox()
+            self.kutu = QtWidgets.QCheckBox()
             kategori_label = QtWidgets.QLabel(a['kategoriName'])
             durum_label = QtWidgets.QLabel(str(a['durum']))
             push = QtWidgets.QPushButton('🖋️')
             push2 = QtWidgets.QPushButton('🗑️')
+            self.kutu = QtWidgets.QCheckBox(self)
+            self.kutu.setProperty("id", a['id'])
+            self.kutu.stateChanged.connect(self.checkbox_degisti)
 
-            hbox.addWidget(kutu)
+            hbox.addWidget(self.kutu)
             hbox.addWidget(kategori_label)
             hbox.addWidget(durum_label)
             hbox.addWidget(push)
@@ -53,7 +56,13 @@ class MenuKategoriEkle(QtWidgets.QWidget):
 
             
 
-
+    def checkbox_degisti(self, state):
+        checkbox = self.sender()
+        masa_id = checkbox.property("id")
+        if state == 2:
+            print(f"Masa {masa_id} işaretlendi")
+        else:
+            print(f"Masa {masa_id} işareti kaldırıldı")
 
 
             
