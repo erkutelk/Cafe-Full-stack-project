@@ -17,10 +17,14 @@ class MenuKategoriEkle(QtWidgets.QWidget):
         self.ui.tableWidget.setRowCount(len(veriler))
         self.ui.tableWidget.setColumnCount(3)         
         self.ui.tableWidget.setHorizontalHeaderLabels(['ID', 'Kategori Adı', 'Durum'])
+        self.ui.tableWidget.setShowGrid(False)#Çizgileri kaldırır
 
         for i, veri in enumerate(veriler):
             self.ui.tableWidget.setItem(i, 0, QtWidgets.QTableWidgetItem(str(veri['id'])))
             self.ui.tableWidget.setItem(i, 1, QtWidgets.QTableWidgetItem(veri['kategoriName']))
+
+            
+
             self.ui.tableWidget.setItem(i, 2, QtWidgets.QTableWidgetItem(str(veri['durum'])))
 
     def create_label(self, value):

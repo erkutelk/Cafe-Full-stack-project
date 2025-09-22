@@ -132,7 +132,7 @@ border-radius:12px;</string>
      </rect>
     </property>
     <property name="currentIndex">
-     <number>1</number>
+     <number>0</number>
     </property>
     <widget class="QWidget" name="tab">
      <attribute name="title">
@@ -142,9 +142,9 @@ border-radius:12px;</string>
       <property name="geometry">
        <rect>
         <x>0</x>
-        <y>0</y>
+        <y>90</y>
         <width>1861</width>
-        <height>641</height>
+        <height>551</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -155,7 +155,50 @@ border-radius:12px;</string>
        <item>
         <widget class="QTableWidget" name="tableWidget">
          <property name="styleSheet">
-          <string notr="true">background-color: rgb(255, 255, 255);</string>
+          <string notr="true">background-color: rgb(255, 255, 255);
+border:0px;</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>20</y>
+        <width>331</width>
+        <height>64</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <widget class="QLabel" name="label_6">
+         <property name="font">
+          <font>
+           <family>Nirmala UI</family>
+           <pointsize>16</pointsize>
+           <weight>75</weight>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Adet Ürün Bulunmaktadır</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="label_7">
+         <property name="font">
+          <font>
+           <family>Nunito Sans Normal ExtraLight</family>
+           <pointsize>8</pointsize>
+           <weight>50</weight>
+           <bold>false</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Menüde bulunan tüm ürünleriniz burada yer almaktadır</string>
          </property>
         </widget>
        </item>
@@ -170,9 +213,9 @@ border-radius:12px;</string>
       <property name="geometry">
        <rect>
         <x>0</x>
-        <y>30</y>
+        <y>140</y>
         <width>1381</width>
-        <height>771</height>
+        <height>661</height>
        </rect>
       </property>
       <layout class="QGridLayout" name="gridLayout"/>
@@ -180,8 +223,8 @@ border-radius:12px;</string>
      <widget class="QCheckBox" name="checkBox">
       <property name="geometry">
        <rect>
-        <x>3</x>
-        <y>10</y>
+        <x>11</x>
+        <y>119</y>
         <width>81</width>
         <height>20</height>
        </rect>
@@ -193,8 +236,8 @@ border-radius:12px;</string>
      <widget class="QLabel" name="label">
       <property name="geometry">
        <rect>
-        <x>275</x>
-        <y>11</y>
+        <x>285</x>
+        <y>120</y>
         <width>47</width>
         <height>16</height>
        </rect>
@@ -206,8 +249,8 @@ border-radius:12px;</string>
      <widget class="QLabel" name="label_4">
       <property name="geometry">
        <rect>
-        <x>543</x>
-        <y>11</y>
+        <x>553</x>
+        <y>120</y>
         <width>38</width>
         <height>16</height>
        </rect>
@@ -219,8 +262,8 @@ border-radius:12px;</string>
      <widget class="QLabel" name="label_5">
       <property name="geometry">
        <rect>
-        <x>1050</x>
-        <y>11</y>
+        <x>1060</x>
+        <y>120</y>
         <width>43</width>
         <height>16</height>
        </rect>
@@ -229,6 +272,69 @@ border-radius:12px;</string>
        <string>Aksiyon</string>
       </property>
      </widget>
+     <widget class="Line" name="line">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>132</y>
+        <width>1381</width>
+        <height>16</height>
+       </rect>
+      </property>
+      <property name="orientation">
+       <enum>Qt::Horizontal</enum>
+      </property>
+     </widget>
+     <widget class="QWidget" name="">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>16</y>
+        <width>331</width>
+        <height>64</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_3">
+       <item>
+        <widget class="QLabel" name="label_9">
+         <property name="font">
+          <font>
+           <family>Nirmala UI</family>
+           <pointsize>16</pointsize>
+           <weight>75</weight>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Adet Ürün Bulunmaktadır</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="label_8">
+         <property name="font">
+          <font>
+           <family>Nunito Sans Normal ExtraLight</family>
+           <pointsize>8</pointsize>
+           <weight>50</weight>
+           <bold>false</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Menüde bulunan tüm ürünleriniz burada yer almaktadır</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <zorder>line</zorder>
+     <zorder>gridLayoutWidget</zorder>
+     <zorder>checkBox</zorder>
+     <zorder>label</zorder>
+     <zorder>label_4</zorder>
+     <zorder>label_5</zorder>
+     <zorder>label_8</zorder>
+     <zorder>label_9</zorder>
     </widget>
     <widget class="QWidget" name="tab_3">
      <attribute name="title">
