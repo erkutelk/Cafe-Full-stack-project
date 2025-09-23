@@ -123,6 +123,11 @@ def urunKategori(request):
     serializer = KategoriSerializer(menu, many=True)
     return Response(serializer.data)
 
+@api_view(['GET'])
+def kategori_getir(request, id):
+    kategori = UrunKategori.objects.get(pk=id)
+    serializer = KategoriSerializer(kategori)
+    return Response(serializer.data)
 
 @api_view(['GET'])
 def toplamKategoriSayisi(request):
