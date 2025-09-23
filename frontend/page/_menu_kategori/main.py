@@ -14,9 +14,7 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 class Ui_Form(object):
     def setupUi(self, Form):
         Form.setObjectName("Form")
-        Form.resize(1920, 1080)
-        Form.setMinimumSize(QtCore.QSize(1920, 1080))
-        Form.setMaximumSize(QtCore.QSize(1920, 1080))
+        Form.resize(1663, 1080)
         self.widget = QtWidgets.QWidget(Form)
         self.widget.setGeometry(QtCore.QRect(20, 10, 1621, 92))
         self.widget.setStyleSheet("background-color: rgb(223, 223, 223);\n"
@@ -159,7 +157,7 @@ class Ui_Form(object):
         self.tabWidget.addTab(self.tab_3, "")
 
         self.retranslateUi(Form)
-        self.tabWidget.setCurrentIndex(2)
+        self.tabWidget.setCurrentIndex(0)
         QtCore.QMetaObject.connectSlotsByName(Form)
 
     def retranslateUi(self, Form):
@@ -170,10 +168,10 @@ class Ui_Form(object):
         self.pushButton.setText(_translate("Form", "Ekle"))
         self.label_6.setText(_translate("Form", "Adet Ürün Bulunmaktadır"))
         self.label_7.setText(_translate("Form", "Menüde bulunan tüm ürünleriniz burada yer almaktadır"))
-        self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab), _translate("Form", "All"))
+        self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab), _translate("Form", "Kategoriler"))
         self.label_9.setText(_translate("Form", "Adet Ürün Bulunmaktadır"))
         self.label_8.setText(_translate("Form", "Menüde bulunan aktif ürünleriniz burada yer almaktadır"))
-        self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_2), _translate("Form", "Live"))
+        self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_2), _translate("Form", "Aktif"))
         self.label_10.setText(_translate("Form", "Adet Ürün Bulunmaktadır"))
         self.label_11.setText(_translate("Form", "Menüde bulunan pasif ürünleriniz burada yer almaktadır"))
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_3), _translate("Form", "Pasif"))

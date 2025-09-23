@@ -38,12 +38,12 @@ class MenuKategoriHome(QtWidgets.QWidget):
         
     def _tablo_widget_value(self):
         """Burası UI dosyasında bulunan tablo widget değerlerini almamız için kullanılıyor"""
-        aktif=self.ui.tableWidget
-        pasif=self.ui.tableWidget_2
-        tumu=self.ui.tableWidget_3
+        tumu=self.ui.tableWidget
+        aktif=self.ui.tableWidget_2
+        pasif=self.ui.tableWidget_3
+        self.tabloDoldur(self.tamami,tumu)
         self.tabloDoldur(self.aktif_data,aktif)
-        self.tabloDoldur(self.tamami,pasif)
-        self.tabloDoldur(self.pasif_data,tumu)
+        self.tabloDoldur(self.pasif_data,pasif)
 
     def tabloDoldur(self, veriler,table):
         table.setRowCount(len(veriler))
