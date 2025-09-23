@@ -16,23 +16,26 @@ class MenuKategoriEkle(QtWidgets.QWidget):
         self.ui = Ui_Form()
         self.ui.setupUi(self)
         self.servis=MenuKategoriServis()
-        aktif_data=self.servis.get('?durum=aktif')
-        veriler2=self.servis.get('')
-        pasif_data=self.servis.get('?durum=pasif')
+
+
+        self.table_load_data()
+        self._tablo_widget_value()
+
+
+    def table_load_data(self):
+        """Tüm apiden gelen veriler"""
+        self.tamami=self.servis.get('')
+        self.aktif_data=self.servis.get('?durum=aktif')
+        self.pasif_data=self.servis.get('?durum=pasif')
+        
+    def _tablo_widget_value(self):
+        """Burası UI dosyasında bulunan tablo widget değerlerini almamız için kullanılıyor"""
         aktif=self.ui.tableWidget
         pasif=self.ui.tableWidget_2
         tumu=self.ui.tableWidget_3
-
-
-
-
-        self.tabloDoldur(aktif_data,aktif)
-        self.tabloDoldur(veriler2,pasif)
-        self.tabloDoldur(pasif_data,tumu)
-        # self.create_label(veriler)
-        self.ui.pushButton.setText('Ara')
-        
-
+        self.tabloDoldur(self.aktif_data,aktif)
+        self.tabloDoldur(self.tamami,pasif)
+        self.tabloDoldur(self.pasif_data,tumu)
 
     def tabloDoldur(self, veriler,table):
         table.setRowCount(len(veriler))
@@ -57,13 +60,13 @@ class MenuKategoriEkle(QtWidgets.QWidget):
             # Düzenle butonu
             btn_duzenle = QtWidgets.QPushButton('🖋️')
             btn_duzenle.setProperty("id", veri['id'])
-            btn_duzenle.clicked.connect(self.duzenle_clicked)
+            btn_duzenle.clicked.connect(self._duzenle_clicked)
             table.setCellWidget(i, 4, btn_duzenle)
 
             # Sil butonu
             btn_sil = QtWidgets.QPushButton('🗑️')
             btn_sil.setProperty("id", veri['id'])
-            btn_sil.clicked.connect(self.sil_clicked)
+            btn_sil.clicked.connect(self._sil_clicked)
             table.setCellWidget(i, 5, btn_sil)
         
 
@@ -76,65 +79,26 @@ class MenuKategoriEkle(QtWidgets.QWidget):
             print(f"Masa {masa_id} işareti kaldırıldı")
 
 
-    def duzenle_clicked(self):
+    def _duzenle_clicked(self):
         btn = self.sender()
         masa_id = btn.property("id")
-        print(masa_id,'......')
-        print(f"Düzenle butonuna tıklandı: {masa_id}")
-
-        # Burada detay sınıfına id parametresini gönderiyoruz
         self.deger_widget = detayUi(masa_id)
         self.deger_widget.show()
         
 
-    def sil_clicked(self):
+    def _sil_clicked(self):
         btn = self.sender()
         masa_id = btn.property("id")
-        print(f"Sil butonuna tıklandı: {masa_id}")
-
-    # def create_label(self, value):
-    #     # Mevcut layout'u kaldırıyoruz veya kullanmayacağız, yeni bir scroll area oluşturuyoruz
-    #     scroll = QtWidgets.QScrollArea(self.ui.gridLayoutWidget)
-    #     scroll.setWidgetResizable(True)  # İçerik büyüdükçe scroll'u otomatik ayarla
-    #     scroll.setStyleSheet('border:0px; background-color:white;')
-
-    #     container = QtWidgets.QWidget()  # Scroll alanının içindeki widget
-    #     vbox = QtWidgets.QVBoxLayout(container)  # Dikey layout kullanıyoruz
-
-    #     for a in value:
-    #         hbox = QtWidgets.QHBoxLayout()  # Her satır için yatay layout
-    #         self.kutu = QtWidgets.QCheckBox()
-    #         kategori_label = QtWidgets.QLabel(a['kategoriName'])
-    #         durum_label = QtWidgets.QLabel(str(a['durum']))
-    #         push = QtWidgets.QPushButton('🖋️')
-    #         push2 = QtWidgets.QPushButton('🗑️')
-    #         self.kutu = QtWidgets.QCheckBox(self)
-    #         self.kutu.setProperty("id", a['id'])
-    #         self.kutu.stateChanged.connect(self.checkbox_degisti)
-
-    #         hbox.addWidget(self.kutu)
-    #         hbox.addWidget(kategori_label)
-    #         hbox.addWidget(durum_label)
-    #         hbox.addWidget(push)
-    #         hbox.addWidget(push2)
-
-    #         vbox.addLayout(hbox)  # Her satırı dikey layout'a ekle
-
-    #     scroll.setWidget(container)  # Container'ı scroll alanına ekle
-    #     self.ui.gridLayout.addWidget(scroll)  # Grid layout içine scroll alanını ekle
-
-            
-
-    def checkbox_degisti(self, state):
-        checkbox = self.sender()
-        masa_id = checkbox.property("id")
-        if state == 2:
-            print(f"Masa {masa_id} işaretlendi")
+        url = f'http://127.0.0.1:8000/api/kategori/delete/{masa_id}'
+        response = requests.delete(url=url)
+        
+        if response.status_code == 204 or response.status_code == 200:
+            self.table_load_data()       
+            self._tablo_widget_value()      
         else:
-            print(f"Masa {masa_id} işareti kaldırıldı")
+            print(f"Silme başarısız: {response.status_code}")
 
 
-            
 
 import requests
 class MenuKategoriServis:
