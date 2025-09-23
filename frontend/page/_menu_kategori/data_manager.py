@@ -7,6 +7,14 @@ try:
     from ._detay.detay_contact import detay_page as detayUi
 except:
     from _detay.detay_contact import detay_page as detayUi
+
+try:
+    from ._kategori_ekle.kategori_ekle_contact import MenuKategoriIletisim
+
+except:
+    from _kategori_ekle.kategori_ekle_contact import MenuKategoriIletisim
+
+
 from PyQt5 import QtWidgets
 import sys
 
@@ -21,7 +29,7 @@ class MenuKategoriHome(QtWidgets.QWidget):
         self.table_load_data()
         self._tablo_widget_value()
 
-
+        self.ui.pushButton.clicked.connect(self.EkleKategoriCard)
     def table_load_data(self):
         """Tüm apiden gelen veriler"""
         self.tamami=self.servis.get('')
@@ -97,6 +105,10 @@ class MenuKategoriHome(QtWidgets.QWidget):
             self._tablo_widget_value()      
         else:
             print(f"Silme başarısız: {response.status_code}")
+
+    def EkleKategoriCard(self):
+        self.deger_widget = MenuKategoriIletisim()
+        self.deger_widget.show()       
 
 
 
