@@ -10,7 +10,7 @@ except:
 from PyQt5 import QtWidgets
 import sys
 
-class MenuKategoriEkle(QtWidgets.QWidget):
+class MenuKategoriHome(QtWidgets.QWidget):
     def __init__(self):
         super().__init__()
         self.ui = Ui_Form()
@@ -113,6 +113,6 @@ class MenuKategoriServis:
 # Dizinine girilmesi gerekiyor
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
-    window = MenuKategoriEkle()
+    window = MenuKategoriHome()
     window.show()
     sys.exit(app.exec_())
