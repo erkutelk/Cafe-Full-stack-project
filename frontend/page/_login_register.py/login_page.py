@@ -42,10 +42,12 @@ class LoginWindow(QWidget):
 
         
         logo_label.setText("CAFEE YONETIM")
+        slogan=QLabel('  ☕Dijitalleşen Cafe Yönetimi')
         logo_label.setFont(QFont("Arial", 12, QFont.Bold))
         logo_label.setAlignment(Qt.AlignCenter)
         
         left_layout.addWidget(logo_label)
+        left_layout.addWidget(slogan)
 
         # Sağ Panel: Giriş Formu
         right_panel = QFrame(self)

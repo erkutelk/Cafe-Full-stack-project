@@ -13,6 +13,7 @@ urlpatterns = [
     path('search/<str:text>',views.search),
 
     path('kategori/',views.urunKategori),
+    path('kategori/<int:id>', views.kategori_getir),
     path('kategori/create',views.urunKategoriCreate),
     path('kategori/update/<int:id>',views.kategoriGuncelleme),
     path('kategori/delete/<int:id>',views.kategoriSil),

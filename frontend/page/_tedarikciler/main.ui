@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1394</width>
+    <width>1669</width>
     <height>888</height>
    </rect>
   </property>
@@ -18,124 +18,120 @@
     <property name="geometry">
      <rect>
       <x>20</x>
-      <y>0</y>
-      <width>1161</width>
-      <height>71</height>
+      <y>20</y>
+      <width>1631</width>
+      <height>80</height>
      </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: rgb(198, 198, 198);
+border-radius:15px;</string>
     </property>
     <widget class="QLabel" name="label">
      <property name="geometry">
       <rect>
-       <x>11</x>
-       <y>11</y>
-       <width>221</width>
-       <height>30</height>
+       <x>10</x>
+       <y>20</y>
+       <width>136</width>
+       <height>33</height>
       </rect>
      </property>
      <property name="font">
       <font>
-       <family>Quiet Sans ExtraBold</family>
-       <pointsize>20</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
+       <family>Nunito Sans Normal ExtraLight</family>
+       <pointsize>16</pointsize>
       </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true"/>
      </property>
      <property name="text">
       <string>Tedarikçiler</string>
      </property>
     </widget>
-    <widget class="QLabel" name="label_2">
+   </widget>
+   <widget class="QWidget" name="widget_2" native="true">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>120</y>
+      <width>1631</width>
+      <height>681</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: rgb(198, 198, 198);
+border-radius:15px;</string>
+    </property>
+    <widget class="QTableWidget" name="tableWidget">
      <property name="geometry">
       <rect>
        <x>10</x>
-       <y>40</y>
-       <width>741</width>
-       <height>30</height>
+       <y>70</y>
+       <width>1601</width>
+       <height>501</height>
       </rect>
      </property>
      <property name="styleSheet">
-      <string notr="true">font-size:12px;</string>
-     </property>
-     <property name="text">
-      <string>Bu kısımda cafe için aldığınız ürünlerin tedarikçilerini görebilirisiniz.</string>
+      <string notr="true">background-color: rgb(255, 255, 255);</string>
      </property>
     </widget>
-   </widget>
-   <widget class="QLineEdit" name="lineEdit">
-    <property name="geometry">
-     <rect>
-      <x>20</x>
-      <y>80</y>
-      <width>981</width>
-      <height>31</height>
-     </rect>
-    </property>
-   </widget>
-   <widget class="QComboBox" name="comboBox">
-    <property name="geometry">
-     <rect>
-      <x>1010</x>
-      <y>80</y>
-      <width>361</width>
-      <height>31</height>
-     </rect>
-    </property>
-   </widget>
-   <widget class="QTableWidget" name="tableWidget">
-    <property name="geometry">
-     <rect>
-      <x>20</x>
-      <y>140</y>
-      <width>1361</width>
-      <height>641</height>
-     </rect>
-    </property>
-    <property name="styleSheet">
-     <string notr="true"/>
-    </property>
-   </widget>
-   <widget class="QLabel" name="label_3">
-    <property name="geometry">
-     <rect>
-      <x>30</x>
-      <y>790</y>
-      <width>128</width>
-      <height>30</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font/>
-    </property>
-    <property name="styleSheet">
-     <string notr="true">color: rgb(139, 139, 139);</string>
-    </property>
-    <property name="text">
-     <string>Tedarikçi Sayısı</string>
-    </property>
+    <widget class="QWidget" name="widget_3" native="true">
+     <property name="geometry">
+      <rect>
+       <x>1250</x>
+       <y>10</y>
+       <width>361</width>
+       <height>51</height>
+      </rect>
+     </property>
+     <widget class="QPushButton" name="pushButton">
+      <property name="geometry">
+       <rect>
+        <x>160</x>
+        <y>10</y>
+        <width>93</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: rgb(255, 255, 255);</string>
+      </property>
+      <property name="text">
+       <string>Search</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="lineEdit">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>10</y>
+        <width>151</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: rgb(255, 255, 255);
+</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_2">
+      <property name="geometry">
+       <rect>
+        <x>260</x>
+        <y>11</y>
+        <width>93</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: rgb(255, 255, 255);
+border-radius:15px;</string>
+      </property>
+      <property name="text">
+       <string>+ Add</string>
+      </property>
+     </widget>
+    </widget>
    </widget>
   </widget>
-  <widget class="QMenuBar" name="menubar">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>1394</width>
-     <height>26</height>
-    </rect>
-   </property>
-   <widget class="QMenu" name="menuTedarik_iler">
-    <property name="title">
-     <string>Tedarikçiler</string>
-    </property>
-    <addaction name="actionTedarik_i_Ekle"/>
-    <addaction name="actionT_m_Tedarik_iler"/>
-   </widget>
-   <addaction name="menuTedarik_iler"/>
-  </widget>
-  <widget class="QStatusBar" name="statusbar"/>
   <action name="actionTedarik_i_Ekle">
    <property name="text">
     <string>Tedarikçi Ekle</string>

@@ -71,6 +71,17 @@ def AlinanYerGet(request):
 
 @api_view(['POST'])
 def AlinanYerPost(request):
+    """
+    POST JSON Örneği:
+    {
+        "Satici_ismi": "Deneme",
+        "yetkili_kisi": "Deneme",
+        "telefon_no": "11111111111",
+        "mail_adresi": "erkutelik@gmail.com",
+        "adres": "deneme",
+        "ozel_notlar": "deneme"
+    }
+    """
     serializer=NeredenAlindiSerializer(data=request.data)
     
     if serializer.is_valid():

@@ -111,10 +111,23 @@ def kontrol(text):
 
 @api_view(['GET'])
 def urunKategori(request):
-    menu = UrunKategori.objects.all()
+    durum = request.query_params.get('durum')#Url den parametreyi almak için kullanılır 
+    if durum=='aktif':
+        #Aktifler
+        menu = UrunKategori.objects.filter(durum=1)
+    elif durum=='pasif':
+        menu=UrunKategori.objects.filter(durum=0)
+    
+    else:
+        menu=UrunKategori.objects.all()
     serializer = KategoriSerializer(menu, many=True)
     return Response(serializer.data)
 
+@api_view(['GET'])
+def kategori_getir(request, id):
+    kategori = UrunKategori.objects.get(pk=id)
+    serializer = KategoriSerializer(kategori)
+    return Response(serializer.data)
 
 @api_view(['GET'])
 def toplamKategoriSayisi(request):
@@ -126,6 +139,11 @@ def toplamKategoriSayisi(request):
 
 @api_view(['POST'])
 def urunKategoriCreate(request):
+    """
+    {
+    "kategoriName":"str"
+    }
+    """
     serializer = KategoriSerializer(data=request.data)
     deger=serializer.initial_data['kategoriName']
     if UrunKategori.objects.filter(kategoriName=deger):

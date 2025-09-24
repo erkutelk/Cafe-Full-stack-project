@@ -10,13 +10,14 @@ from page._alinan_urunler.alinan_urun_dashboard import AlinanUrunlerDashboard
 from page._siparis.masaya_urun_ekleme_page import MasaSiparis
 from page._onceki_siparisler.onceki_siparisler_page import OncekiSiparisler
 from page._menu_stok.menu_stok_page import MenuStokMain
-from page._faturalar.fatura_giris_page import FaturaGiris
+from page._faturalar.fatura_giris_page import FaturaGirisWindow
 from page._faturalar.tum_faturalar_sayfasi import Faturalar
 from page._masalar.masa_home import MasaHome
 from page.raporlar_page import SecondWindow as RaporlarPage
 from page._alinan_urunler.alinan_yer_ekleme import AlinanYerEkle
 from page._alinan_urunler.alinan_urun_ekleme_page import AlinanUrunler as alinanurunEkle
 from page._tedarikciler.tedarikci_dashboard import TedarikciDesigin
+from page._menu_kategori.data_manager import MenuKategoriHome
 
 class AccordionButton(QtWidgets.QPushButton):
     """Akordiyon üst menü butonu"""
@@ -214,7 +215,7 @@ class MyApp(QtWidgets.QMainWindow):
         self.setCentralWidget(MenuStokMain())
 
     def fatura_giris(self):
-        self.setCentralWidget(FaturaGiris())
+        self.setCentralWidget(FaturaGirisWindow())
 
     def tum_faturalar(self):
         self.setCentralWidget(Faturalar())
@@ -235,11 +236,13 @@ class MyApp(QtWidgets.QMainWindow):
         self.value.show() 
 
     def tedarikciler_desigin(self):
-        self.value=TedarikciDesigin()
-        self.value.show()
+        self.setCentralWidget(TedarikciDesigin())
+
+        # self.value=TedarikciDesigin()
+        # self.value.show()
 
     def menu_kategori(self):
-        pass
+        self.setCentralWidget(MenuKategoriHome())
 
     def alinan_urun_ekle(self):
         self.value=alinanurunEkle()

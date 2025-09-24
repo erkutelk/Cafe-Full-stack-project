@@ -153,11 +153,20 @@ class urunEkleme(QtWidgets.QWidget):
             fiyat = self.fiyat_edit.text() or '100'
             durum = self.durum_radio.isChecked()
             kategori_id = self.kategori_combo.currentData()
-            servis=MenuUrunEklemeServis()
-            servis.create(isim=isim,fiyat=fiyat,durum=durum,kategori_id=kategori_id)
+
+            servis = MenuUrunEklemeServis()
+            servis.create(
+                isim=isim,
+                fiyat=fiyat,
+                durum=durum,
+                kategori_id=kategori_id,
+                resim_path=getattr(self, "resim_path", None)  # Burada path'i gönderiyoruz
+            )
+
             self.clear_form()
         except Exception as e:
             QtWidgets.QMessageBox.warning(self, "Hata", f"Veri gönderilemedi: {e}")
+
 
 
     def clear_form(self):
@@ -182,7 +191,7 @@ class MenuUrunEklemeServis:
         except Exception as e:
             print("Kategori yüklenemedi:", e)
 
-    def create(self,isim:str,fiyat:float,kategori_id:int,durum:bool):
+    def create(self, isim, fiyat, kategori_id, durum, resim_path: str = None):#Resim için path alıyoruz
         data = {
             'isim': isim,
             'fiyat': fiyat,
@@ -192,19 +201,21 @@ class MenuUrunEklemeServis:
 
         files = {}
         try:
-            if hasattr(self, "resim_path") and self.resim_path:
-                files["resim"] = open(self.resim_path, "rb")
+            if resim_path:
+                files["resim"] = open(resim_path, "rb")
 
             if files:
                 response = requests.post(self.CREATE_API, data=data, files=files)
             else:
                 response = requests.post(self.CREATE_API, data=data)
-        except Exception as e:
-            print('Hata meydana geldi')
 
+            print("API Yanıtı:", response.status_code, response.text)
+        except Exception as e:
+            print("Hata meydana geldi:", e)
         finally:
             if files:
                 files["resim"].close()
+
 
 
 
