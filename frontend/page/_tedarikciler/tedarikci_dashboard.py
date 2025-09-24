@@ -20,6 +20,14 @@ class TedarikciDesigin(QtWidgets.QMainWindow):
         self.setWindowTitle(self.PENCERE_ISMI)
         self.tedarikciler_desigin()
         self.ui.tableWidget.cellDoubleClicked.connect(self.tedarikci_id)
+        self.ui.pushButton_2.clicked.connect(self.tedarikci_ekle)
+
+
+
+    def tedarikci_ekle(self):
+        from ._tedarikci_ekle._tedarikci_ekle_contact import TedarikciEklePage
+        self.ekle_pencere = TedarikciEklePage()
+        self.ekle_pencere.show()
 
     def tedarikciler_desigin(self):
             table = self.ui.tableWidget
