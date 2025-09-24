@@ -236,8 +236,10 @@ class MyApp(QtWidgets.QMainWindow):
         self.value.show() 
 
     def tedarikciler_desigin(self):
-        self.value=TedarikciDesigin()
-        self.value.show()
+        self.setCentralWidget(TedarikciDesigin())
+
+        # self.value=TedarikciDesigin()
+        # self.value.show()
 
     def menu_kategori(self):
         self.setCentralWidget(MenuKategoriHome())
