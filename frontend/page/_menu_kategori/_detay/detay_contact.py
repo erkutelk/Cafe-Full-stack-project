@@ -4,8 +4,12 @@ except:
     from detay import Ui_Form
 from PyQt5 import QtWidgets
 import sys
+from PyQt5 import QtWidgets, QtCore
+
 
 class detay_page(QtWidgets.QWidget):
+    data_changed = QtCore.pyqtSignal()#Bir bağlantı oluşturduk bu bağlantı çalıştığında dinleyen tüm kodlar çalışsın
+
     def __init__(self,id_value,parent=None):
         super().__init__(parent)
         self.servis=KategoriServis()
@@ -18,18 +22,22 @@ class detay_page(QtWidgets.QWidget):
         self.ui.lineEdit_2.setText(response['kategoriName'])
         self.ui.lineEdit_3.setText(str(response['durum']))
 
-
         self.ui.pushButton_2.clicked.connect(lambda: self.sil_button(self.id_value))
         self.ui.pushButton.clicked.connect(lambda: self.guncelle_button(self.id_value))
 
     def sil_button(self,id_):
         response=self.servis.delete(id_)
+        if response.status_code in (200, 204):
+            self.data_changed.emit()
+            self.close()
 
     def guncelle_button(self,id_):
         kategori_name=self.ui.lineEdit_2.text()
         durum=self.ui.lineEdit_3.text()
         response=self.servis.guncelle(id_,kategori_name,durum)
-        print(response)
+        if response.status_code in (200, 204):
+            self.data_changed.emit()
+            self.close()
 
 import requests
 class KategoriServis:

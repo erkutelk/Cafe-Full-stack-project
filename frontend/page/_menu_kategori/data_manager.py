@@ -86,12 +86,13 @@ class MenuKategoriHome(QtWidgets.QWidget):
         else:
             print(f"Masa {masa_id} işareti kaldırıldı")
 
-
     def _duzenle_clicked(self):
         btn = self.sender()
         masa_id = btn.property("id")
         self.deger_widget = detayUi(masa_id)
+        self.deger_widget.data_changed.connect(self.tablo_yukle)# Pyqt5 sinayli ile güncelleme işlemi yapılıyor
         self.deger_widget.show()
+
         
 
     def _sil_clicked(self):
