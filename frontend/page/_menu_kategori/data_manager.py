@@ -101,8 +101,7 @@ class MenuKategoriHome(QtWidgets.QWidget):
         response = requests.delete(url=url)
         
         if response.status_code == 204 or response.status_code == 200:
-            self.table_load_data()       
-            self._tablo_widget_value()      
+            self.tablo_yukle()
         else:
             print(f"Silme başarısız: {response.status_code}")
 
@@ -110,6 +109,9 @@ class MenuKategoriHome(QtWidgets.QWidget):
         self.deger_widget = MenuKategoriIletisim()
         self.deger_widget.show()       
 
+    def tablo_yukle(self):
+        self.table_load_data()       
+        self._tablo_widget_value()     
 
 
 import requests

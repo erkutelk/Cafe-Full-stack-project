@@ -13,27 +13,39 @@ class detay_page(QtWidgets.QWidget):
         self.ui = Ui_Form()
         self.ui.setupUi(self)
 
-        response=self.servis.get_kategori(self.id_value)
+        response=self.servis.get(self.id_value)
         self.ui.lineEdit.setText(str(response['id']))
         self.ui.lineEdit_2.setText(response['kategoriName'])
         self.ui.lineEdit_3.setText(str(response['durum']))
 
 
         self.ui.pushButton_2.clicked.connect(lambda: self.sil_button(self.id_value))
+        self.ui.pushButton.clicked.connect(lambda: self.guncelle_button(self.id_value))
 
     def sil_button(self,id_):
-        response=self.servis.delete_kategori(id_)
+        response=self.servis.delete(id_)
+
+    def guncelle_button(self,id_):
+        kategori_name=self.ui.lineEdit_2.text()
+        durum=self.ui.lineEdit_3.text()
+        response=self.servis.guncelle(id_,kategori_name,durum)
         print(response)
 
 import requests
 class KategoriServis:
-    def get_kategori(self,id):
+    def get(self,id):
         url=f'http://127.0.0.1:8000/api/kategori/{id}'
         return requests.get(url=url).json()
     
-    def delete_kategori(self,id):
+    def delete(self,id):
         url=f'http://127.0.0.1:8000/api/kategori/delete/{id}'
         return requests.delete(url=url)
+    
+    def guncelle(self,id,kategori_name,durum):
+        data = {'kategoriName': kategori_name, 'durum': durum}
+        url = f'http://127.0.0.1:8000/api/kategori/update/{id}'
+        return requests.put(url=url, json=data)
+
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
     window = detay_page(1)
