@@ -15,9 +15,10 @@ from page._faturalar.tum_faturalar_sayfasi import Faturalar
 from page._masalar.masa_home import MasaHome
 from page.raporlar_page import SecondWindow as RaporlarPage
 from page._alinan_urunler.alinan_yer_ekleme import AlinanYerEkle
-from page._alinan_urunler.alinan_urun_ekleme_page import AlinanUrunler as alinanurunEkle
+# from page._alinan_urunler.alinan_urun_ekleme_page import AlinanUrunler as alinanurunEkle
 from page._tedarikciler.tedarikci_dashboard import TedarikciDesigin
 from page._menu_kategori.data_manager import MenuKategoriHome
+from page._alinan_urunler.alinan_urun_ekle_contact import AlinanUrunEkle
 
 class AccordionButton(QtWidgets.QPushButton):
     """Akordiyon üst menü butonu"""
@@ -245,7 +246,7 @@ class MyApp(QtWidgets.QMainWindow):
         self.setCentralWidget(MenuKategoriHome())
 
     def alinan_urun_ekle(self):
-        self.value=alinanurunEkle()
+        self.value=AlinanUrunEkle()
         self.value.show()
 
 

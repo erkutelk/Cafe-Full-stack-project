@@ -170,9 +170,9 @@ class AlinanUrunlerDashboard(QtWidgets.QWidget):
     def add_new_product(self):
         import sys, os
         sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-        from alinan_urun_ekleme_page import AlinanUrunler
+        from alinan_urun_ekle_contact import AlinanUrunEkle
         try:
-            self.yeni_urun_penceresi = AlinanUrunler()
+            self.yeni_urun_penceresi = AlinanUrunEkle()
             self.yeni_urun_penceresi.show()
         except Exception as e:
             print(e)
