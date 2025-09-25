@@ -38,8 +38,20 @@ class DetayPenceresi(QtWidgets.QWidget):
         self.ui.pushButton.clicked.connect(self.kaydet)
         self.ui.pushButton_2.clicked.connect(self.sil)
 
+
     def kaydet(self):
         print(f"{self.id} kaydedildi")
+        data={
+            'Satici_ismi':self.ui.lineEdit_2.text(),
+            'yetkili_kisi':self.ui.lineEdit_3.text(),
+            'telefon_no':self.ui.lineEdit_4.text(),
+            'mail_adresi':self.ui.lineEdit_5.text(),
+            'adres':self.ui.lineEdit_6.text(),
+            'ozel_notlar':self.ui.lineEdit_7.text(),
+        }
+        self.servis.tedarikci_guncelle(data)
+        self.silindi.emit()
+
 
     def sil(self):
         print(f"{self.id} silindi")
@@ -61,7 +73,13 @@ class TedarikciDetayServis():
     def tedarikci_sil(self):
         url = f'http://127.0.0.1:8000/api/alinan-urun/delete/{self.id}'
         response = requests.delete(url=url)
-        return response.json()        
+        return response.json()
+    
+    def tedarikci_guncelle(self,data):
+        url = f'http://127.0.0.1:8000/api/alinan-urun/guncelle/{self.id}'
+        response = requests.put(url=url,data=data)
+        return response.json()
+
     
 
 
