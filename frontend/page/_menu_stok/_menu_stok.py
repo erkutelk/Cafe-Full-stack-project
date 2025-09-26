@@ -38,7 +38,13 @@ class MenuStokHomePage(QtWidgets.QMainWindow):#Eğer sayfa açılıyorsa bunu ku
 
 class MenuStokServis:
     def get(self):
+        """Tüm ürünlerin stok bilgilerini getir"""
         url='http://127.0.0.1:8000/stok/'
+        return requests.get(url=url).json()
+    
+    def stok_besten_dusuk(self):
+        """Stok bilgileri beşten düşük ise onları getir"""
+        url='http://127.0.0.1:8000/stok-besten-dusuk/'
         return requests.get(url=url).json()
 
 if __name__ == '__main__':
