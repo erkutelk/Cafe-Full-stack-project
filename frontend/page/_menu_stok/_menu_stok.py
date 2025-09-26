@@ -1,82 +1,106 @@
 import sys
-
 import requests
+from PyQt5 import QtWidgets, QtCore
+
 try:
     from menu_stok_ds import Ui_MainWindow
-except:
+except ImportError:
     from .menu_stok_ds import Ui_MainWindow
-from PyQt5 import QtWidgets
 
-class MenuStokHomePage(QtWidgets.QMainWindow):#Eğer sayfa açılıyorsa bunu kullanıoyruz eğer widget ise farklı bir modülü çağırıyoruz
+
+class MenuStokHomePage(QtWidgets.QMainWindow):
+    """Ana stok yönetim sayfası"""
     def __init__(self):
         super().__init__()
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
         self.servis = MenuStokServis()
-        self.tablo = self.ui.tableWidget
 
         # Bileşenler
-        self.tablo=self.ui.tableWidget
-        self.tablo_besten_dusuk=self.ui.tableWidget_2
-        self.stok_biten_urunler_tablo=self.ui.tableWidget_3
+        self.tablo = self.ui.tableWidget
+        self.tablo_besten_dusuk = self.ui.tableWidget_2
+        self.stok_biten_urunler_tablo = self.ui.tableWidget_3
 
-        #Tablolar
-        tum_stok_bilgileri_tablo=self._table_load(self.tablo, self.servis.get)
-        stok_besten_dusuk_tablo=self._table_load(self.tablo_besten_dusuk, self.servis.stok_besten_dusuk)
-        stok_biten_urunler_tablo=self._table_load(self.stok_biten_urunler_tablo, self.servis.stok_biten_urunler)
+        # Tablo verilerini yükle
+        self._table_load(self.tablo, self.servis.get)
+        self._table_load(self.tablo_besten_dusuk, self.servis.stok_besten_dusuk)
+        self._table_load(self.stok_biten_urunler_tablo, self.servis.stok_biten_urunler)
 
+        # Çift tıklama olayı
+        self.tablo.itemDoubleClicked.connect(self.on_item_double_clicked)
+        self.tablo_besten_dusuk.itemDoubleClicked.connect(self.on_item_double_clicked)
+        self.stok_biten_urunler_tablo.itemDoubleClicked.connect(self.on_item_double_clicked)
 
     def _table_load(self, tablo, servis_func):
         veri_listesi = servis_func()
         tablo.setColumnCount(5)
-        tablo.setHorizontalHeaderLabels(['ID', 'Product Name', 'Price', 'Stock', 'Warning: Stock'])
+        tablo.setHorizontalHeaderLabels(['ID', 'Product Name', 'Price', 'Stock', 'Warning Stock'])
         tablo.horizontalHeader().setStretchLastSection(True)
         tablo.horizontalHeader().setSectionResizeMode(QtWidgets.QHeaderView.Stretch)
 
         tablo.setRowCount(len(veri_listesi))
         for satir_index, veri in enumerate(veri_listesi):
-            tablo.setItem(satir_index, 0, QtWidgets.QTableWidgetItem(str(veri['id'])))
-            tablo.setItem(satir_index, 1, QtWidgets.QTableWidgetItem(veri['Menu_Urun_ID']['isim']))
-            tablo.setItem(satir_index, 2, QtWidgets.QTableWidgetItem(str(veri['Menu_Urun_ID']['fiyat'])))
-            tablo.setItem(satir_index, 3, QtWidgets.QTableWidgetItem(str(veri['Stok'])))
-            tablo.setItem(satir_index, 4, QtWidgets.QTableWidgetItem(str(veri['Uyari_Stok'])))
+            tablo.setItem(satir_index, 0, QtWidgets.QTableWidgetItem(str(veri.get('id', ''))))
+            tablo.setItem(satir_index, 1, QtWidgets.QTableWidgetItem(veri.get('Menu_Urun_ID', {}).get('isim', '')))
+            tablo.setItem(satir_index, 2, QtWidgets.QTableWidgetItem(str(veri.get('Menu_Urun_ID', {}).get('fiyat', ''))))
+            tablo.setItem(satir_index, 3, QtWidgets.QTableWidgetItem(str(veri.get('Stok', ''))))
+            tablo.setItem(satir_index, 4, QtWidgets.QTableWidgetItem(str(veri.get('Uyari_Stok', ''))))
+
+            # ID'yi UserRole olarak gizli tut
+            tablo.item(satir_index, 0).setData(QtCore.Qt.UserRole, veri.get('id', None))
 
         tablo.setStyleSheet("""
             QHeaderView::section { font-size: 7pt; }
             QTableWidget { font-size: 7pt; }
         """)
 
-    
+    def on_item_double_clicked(self, item):
+        """Çift tıklanan ürünün detay sayfasını açar"""
+        row = item.row()
+        urun_item = self.tablo.item(row, 0)
+        urun_id = urun_item.data(QtCore.Qt.UserRole)
+
+        try:
+            from page._menu_stok.stok_guncelle_page import Stok_Guncelle
+            self.deger = Stok_Guncelle(urun_id)
+            self.deger.show()
+            print("Seçilen ürün ID:", urun_id)
+        except ModuleNotFoundError:
+            print("Stok_Guncelle modülü bulunamadı. Ürün ID:", urun_id)
+        except Exception as e:
+            print(f"Ürün detay sayfası açılırken hata: {e}")
+
 
 class MenuStokServis:
-    BASE_URL='http://127.0.0.1:8000'
+    """API’den stok verilerini çeker"""
+    BASE_URL = 'http://127.0.0.1:8000'
+
+    def json_get(self, url):
+        """API’den güvenli şekilde JSON alır, hata varsa boş liste döner"""
+        try:
+            response = requests.get(url, timeout=5)
+            response.raise_for_status()
+            try:
+                return response.json()
+            except requests.exceptions.JSONDecodeError:
+                print(f"JSON decode hatası. Response text: {response.text}")
+                return []
+        except requests.exceptions.RequestException as e:
+            print(f"API hatası: {e}")
+            return []
+
     def get(self):
-        '''Tüm stok bilgisi'''
-        try:
-            url=f'{self.BASE_URL}/stok/'
-            return requests.get(url=url).json()
-        except:
-            print('Hata Meydana geldi')
-            return[]
-    
+        """Tüm stok bilgisi"""
+        return self.json_get(f'{self.BASE_URL}/stok/')
+
     def stok_besten_dusuk(self):
-        """Stok bilgileri beşten düşük ise onları getir"""
-        try:
-            url=f'{self.BASE_URL}/stok-besten-dusuk/'
-            return requests.get(url=url).json()
-        except:
-            print('Hata Meydana geldi')
-            return[]
-    
+        """Stok bilgileri 5’ten düşük olan ürünler"""
+        return self.json_get(f'{self.BASE_URL}/stok-besten-dusuk/')
+
     def stok_biten_urunler(self):
-        '''Stokları biten ürünler'''
-        try:
-            url=f'{self.BASE_URL}/stok-biten-urunler/'
-            return requests.get(url=url).json()
-        except:
-            print('Hata Meydana geldi')
-            return[]
-        
+        """Stokları biten ürünler"""
+        return self.json_get(f'{self.BASE_URL}/stok-biten-urunler/')
+
 
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
