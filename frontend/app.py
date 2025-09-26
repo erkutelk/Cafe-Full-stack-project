@@ -146,6 +146,7 @@ class MyApp(QtWidgets.QMainWindow):
                 f"{oku['menu']['product_inventory']}": [
                     (oku['submenu']['all_products'], self.tumUrunlerSayfasiniAc),
                     (oku['submenu']['menu_stock'], self.stokSayfasiniAc),
+                    ("Menu Stok Yeni",self.stokSayisiYeniTasarim),
                     (oku['submenu']['add_new_product'], self.urun_ekle),
                     (oku['submenu']['add_category'], self.menu_kategori),
                 ],
@@ -248,6 +249,10 @@ class MyApp(QtWidgets.QMainWindow):
     def alinan_urun_ekle(self):
         self.value=AlinanUrunEkle()
         self.value.show()
+
+    def stokSayisiYeniTasarim(self):
+        from page._menu_stok._menu_stok import MenuStokHomePage
+        self.setCentralWidget(MenuStokHomePage())
 
 
 
