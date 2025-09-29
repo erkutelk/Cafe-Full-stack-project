@@ -119,7 +119,7 @@ class MyApp(QtWidgets.QMainWindow):
         import os, json
         BASE_DIR = os.path.dirname(os.path.abspath(__file__))# Dosyanın bulunduğu kısım önemli
         print(BASE_DIR)
-        if en==1:
+        if en==0:
             json_path = os.path.join(BASE_DIR, 'langue', 'en.json')
         else:
             json_path = os.path.join(BASE_DIR, 'langue', 'tr.json')
@@ -148,7 +148,7 @@ class MyApp(QtWidgets.QMainWindow):
                 f"{oku['menu']['product_inventory']}": [
                     (oku['submenu']['all_products'], self.tumUrunlerSayfasiniAc),
                     (oku['submenu']['menu_stock'], self.stokSayfasiniAc),
-                    ("Menu Stok Yeni",self.stokSayisiYeniTasarim),
+                    ("Menu Stock New",self.stokSayisiYeniTasarim),
                     (oku['submenu']['add_new_product'], self.urun_ekle),
                     (oku['submenu']['add_category'], self.menu_kategori),
                 ],
@@ -176,8 +176,8 @@ class MyApp(QtWidgets.QMainWindow):
 
         if self.user.get("role") in ['Yönetici',"admin"]:
             # yukardaki listeden bunu silmemzin ayrı bir şekilde yapmamız gerekiyor, bu şekilde kullanıcı girdi vs yapılabiliyor
-            menu_data["Kullanıcı Yönetimi"] = [
-                ('Yeni Kullanıcı Oluştur', self.yeni_kullanici_olustur_def)
+            menu_data["👤User Management"] = [
+                ('Create a New User', self.yeni_kullanici_olustur_def)
             ]
 
         # Menü butonlarını oluştur
