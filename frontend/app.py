@@ -20,6 +20,8 @@ from page._tedarikciler.tedarikci_dashboard import TedarikciDesigin
 from page._menu_kategori.data_manager import MenuKategoriHome
 from page._alinan_urunler.alinan_urun_ekle_contact import AlinanUrunEkle
 
+from page._kullanici_olustur.kullanici_olustur_con import Ui_Form as yeni_kullanici_olustur
+
 class AccordionButton(QtWidgets.QPushButton):
     """Akordiyon üst menü butonu"""
     def __init__(self, text, icon_path=None, parent=None):
@@ -169,6 +171,9 @@ class MyApp(QtWidgets.QMainWindow):
                 ],
                 f"{oku['menu']['reporting']}": [
                     (oku['submenu']['reports'], self.raporlarSayfasiniAc)
+                ],
+                f"Yeni Kullanıcı Oluştur": [
+                ('yeni kullanıcı oluştur', self.yeni_kullanici_olustur_def)
                 ]
             }
 
@@ -254,6 +259,15 @@ class MyApp(QtWidgets.QMainWindow):
         from page._menu_stok._menu_stok import MenuStokHomePage
         self.setCentralWidget(MenuStokHomePage())
 
+
+    def yeni_kullanici_olustur_def(self):
+        try:
+            self.kullanici_widget = QtWidgets.QWidget()
+            self.ui_form = yeni_kullanici_olustur()
+            self.ui_form.setupUi(self.kullanici_widget)
+            self.kullanici_widget.show()
+        except Exception as e:
+            print('Hata meydana geldi', e)
 
 
 def app():

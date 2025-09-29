@@ -11,12 +11,12 @@ class MenuKategoriHome(QtWidgets.QWidget):
         super().__init__()
         self.ui = Ui_Form()
         self.ui.setupUi(self)
-        self.ui.pushButton.clicked.connect(self.kaydet)
-
-        self.servis=kullaniciOlusturServis()
-        # Program başlatıldığında combobaxta bunlar gözüksün
+        self.ui.comboBox.clear()
         self.ui.comboBox.addItem('Staff','staff')
         self.ui.comboBox.addItem('Admin','admin')
+
+        self.ui.pushButton.clicked.connect(self.kaydet)
+        self.servis=kullaniciOlusturServis()
 
 
     def kullanici_bilgileri(self):
