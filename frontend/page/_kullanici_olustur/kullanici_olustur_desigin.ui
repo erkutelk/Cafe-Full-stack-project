@@ -177,16 +177,6 @@ color: rgb(255, 255, 255);</string>
 }
 </string>
     </property>
-    <item>
-     <property name="text">
-      <string>Staff</string>
-     </property>
-    </item>
-    <item>
-     <property name="text">
-      <string>Admin</string>
-     </property>
-    </item>
    </widget>
    <widget class="QLineEdit" name="lineEdit_2">
     <property name="geometry">

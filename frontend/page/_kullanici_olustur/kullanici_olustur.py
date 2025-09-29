@@ -72,8 +72,6 @@ class Ui_Form(object):
 "}\n"
 "")
         self.comboBox.setObjectName("comboBox")
-        self.comboBox.addItem("")
-        self.comboBox.addItem("")
         self.lineEdit_2 = QtWidgets.QLineEdit(self.widget_2)
         self.lineEdit_2.setGeometry(QtCore.QRect(1, 86, 431, 30))
         self.lineEdit_2.setStyleSheet("QLineEdit {\n"
@@ -120,8 +118,6 @@ class Ui_Form(object):
         self.label_6.setText(_translate("Form", "Role"))
         self.lineEdit.setPlaceholderText(_translate("Form", "Enter your name"))
         self.label_5.setText(_translate("Form", "Phone"))
-        self.comboBox.setItemText(0, _translate("Form", "Staff"))
-        self.comboBox.setItemText(1, _translate("Form", "Admin"))
         self.lineEdit_2.setPlaceholderText(_translate("Form", "Enter your name"))
         self.label_4.setText(_translate("Form", "Password"))
         self.lineEdit_3.setPlaceholderText(_translate("Form", "Enter your name"))
