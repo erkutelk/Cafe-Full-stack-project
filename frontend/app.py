@@ -172,10 +172,13 @@ class MyApp(QtWidgets.QMainWindow):
                 f"{oku['menu']['reporting']}": [
                     (oku['submenu']['reports'], self.raporlarSayfasiniAc)
                 ],
-                f"Yeni Kullanıcı Oluştur": [
-                ('Yeni Kullanıcı Oluştur', self.yeni_kullanici_olustur_def)
-                ]
             }
+
+        if self.user.get("role") in ['Yönetici',"admin"]:
+            # yukardaki listeden bunu silmemzin ayrı bir şekilde yapmamız gerekiyor, bu şekilde kullanıcı girdi vs yapılabiliyor
+            menu_data["Kullanıcı Yönetimi"] = [
+                ('Yeni Kullanıcı Oluştur', self.yeni_kullanici_olustur_def)
+            ]
 
         # Menü butonlarını oluştur
         for menu_name, submenus in menu_data.items():
