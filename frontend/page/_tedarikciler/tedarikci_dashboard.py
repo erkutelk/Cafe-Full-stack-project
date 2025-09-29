@@ -56,14 +56,18 @@ class TedarikciDesigin(QtWidgets.QMainWindow):
 
     def tedarikci_id(self, row, column):
         try:
-            from tedarikci_detay import DetayPenceresi
+            from tedarikci_detay_contact import DetayPenceresi
         except:
-            from .tedarikci_detay import DetayPenceresi
+            from .tedarikci_detay_contact import DetayPenceresi
         #Seçtiğim satır Row seçtiğim sütün column bir 0 ıncı sütünu alıyoruz
         id_item = self.ui.tableWidget.item(row, 0)
         if id_item:
             id_ = id_item.text()
             self.detay_penceresi = DetayPenceresi(id_)
+
+            self.detay_penceresi.silindi.connect(self.tedarikciler_desigin)#Buradaki tabloyu tetikliyoruz
+            # Program ilk çalıştığında yüklenen fonkisyonlar bu değer ile çalışmasını sağlar
+
             self.detay_penceresi.show()
 
 

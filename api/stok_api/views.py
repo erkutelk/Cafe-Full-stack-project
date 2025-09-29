@@ -37,8 +37,16 @@ def stok_guncelle(request,id):
         return Response(serializer.data)
     return Response({'mesaj':'stok güncellenirken hata meydana geldi'}, status=status.HTTP_400_BAD_REQUEST)
 
-# @api_view(['GET'])
-# def stok_tükenmeye_yakin(request):
-#     stoklar = Stok_Takip.objects.filter(Stok__lt=5)# Buradaki Stok_lt 5 den küçük olanları söylüyor
-#     serializer = StokTakipSerializer(stoklar, many=True)
-#     return Response(serializer.data)
+@api_view(['GET'])
+def stok_besten_dusuk(request):
+    stoklar = Stok_Takip.objects.filter(Stok__lt=5)# Buradaki Stok_lt 5 den küçük olanları söylüyor
+    serializer = StokTakipSerializer(stoklar, many=True)
+    return Response(serializer.data)
+
+
+@api_view(['GET'])
+def stok_biten_urunler(request):
+    '''Stoğu biten ürünler'''
+    stoklar = Stok_Takip.objects.filter(Stok=0)
+    serializer = StokTakipSerializer(stoklar, many=True)
+    return Response(serializer.data)

@@ -46,10 +46,12 @@ class MenuKategoriHome(QtWidgets.QWidget):
         self.tabloDoldur(self.pasif_data,pasif)
 
     def tabloDoldur(self, veriler,table):
+        from PyQt5.QtWidgets import QHeaderView
+
         table.setRowCount(len(veriler))
         table.setColumnCount(6)  # ID, Kategori Adı, Durum, Checkbox, Düzenle, Sil
         table.setHorizontalHeaderLabels(['ID', 'Kategori Adı', 'Durum', 'Seç', 'Düzenle', 'Sil'])
-        table.setShowGrid(False)  # Çizgileri kaldırır
+        # table.setShowGrid(False)  # Çizgileri kaldırır
         for i, veri in enumerate(veriler):
             # Normal hücreler
             # Checkbox ekle
@@ -76,6 +78,8 @@ class MenuKategoriHome(QtWidgets.QWidget):
             btn_sil.setProperty("id", veri['id'])
             btn_sil.clicked.connect(self._sil_clicked)
             table.setCellWidget(i, 5, btn_sil)
+        header = table.horizontalHeader()#Verile tabloya tam sığsın
+        header.setSectionResizeMode(QHeaderView.Stretch)#Verile tabloya tam sığsın
         
 
     def checkbox_degisti(self, state):

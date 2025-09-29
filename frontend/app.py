@@ -15,9 +15,12 @@ from page._faturalar.tum_faturalar_sayfasi import Faturalar
 from page._masalar.masa_home import MasaHome
 from page.raporlar_page import SecondWindow as RaporlarPage
 from page._alinan_urunler.alinan_yer_ekleme import AlinanYerEkle
-from page._alinan_urunler.alinan_urun_ekleme_page import AlinanUrunler as alinanurunEkle
+# from page._alinan_urunler.alinan_urun_ekleme_page import AlinanUrunler as alinanurunEkle
 from page._tedarikciler.tedarikci_dashboard import TedarikciDesigin
 from page._menu_kategori.data_manager import MenuKategoriHome
+from page._alinan_urunler.alinan_urun_ekle_contact import AlinanUrunEkle
+
+from page._kullanici_olustur.kullanici_olustur_con import KullaniciOlustur
 
 class AccordionButton(QtWidgets.QPushButton):
     """Akordiyon üst menü butonu"""
@@ -116,7 +119,7 @@ class MyApp(QtWidgets.QMainWindow):
         import os, json
         BASE_DIR = os.path.dirname(os.path.abspath(__file__))# Dosyanın bulunduğu kısım önemli
         print(BASE_DIR)
-        if en==1:
+        if en==0:
             json_path = os.path.join(BASE_DIR, 'langue', 'en.json')
         else:
             json_path = os.path.join(BASE_DIR, 'langue', 'tr.json')
@@ -145,6 +148,7 @@ class MyApp(QtWidgets.QMainWindow):
                 f"{oku['menu']['product_inventory']}": [
                     (oku['submenu']['all_products'], self.tumUrunlerSayfasiniAc),
                     (oku['submenu']['menu_stock'], self.stokSayfasiniAc),
+                    ("Menu Stock New",self.stokSayisiYeniTasarim),
                     (oku['submenu']['add_new_product'], self.urun_ekle),
                     (oku['submenu']['add_category'], self.menu_kategori),
                 ],
@@ -167,8 +171,14 @@ class MyApp(QtWidgets.QMainWindow):
                 ],
                 f"{oku['menu']['reporting']}": [
                     (oku['submenu']['reports'], self.raporlarSayfasiniAc)
-                ]
+                ],
             }
+
+        if self.user.get("role") in ['Yönetici',"admin"]:
+            # yukardaki listeden bunu silmemzin ayrı bir şekilde yapmamız gerekiyor, bu şekilde kullanıcı girdi vs yapılabiliyor
+            menu_data["👤User Management"] = [
+                ('Create a New User', self.yeni_kullanici_olustur_def)
+            ]
 
         # Menü butonlarını oluştur
         for menu_name, submenus in menu_data.items():
@@ -245,9 +255,17 @@ class MyApp(QtWidgets.QMainWindow):
         self.setCentralWidget(MenuKategoriHome())
 
     def alinan_urun_ekle(self):
-        self.value=alinanurunEkle()
+        self.value=AlinanUrunEkle()
         self.value.show()
 
+    def stokSayisiYeniTasarim(self):
+        from page._menu_stok._menu_stok import MenuStokHomePage
+        self.setCentralWidget(MenuStokHomePage())
+
+
+    def yeni_kullanici_olustur_def(self):
+        self.value=KullaniciOlustur()
+        self.value.show()
 
 
 def app():

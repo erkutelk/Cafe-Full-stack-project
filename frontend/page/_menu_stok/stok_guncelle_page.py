@@ -123,12 +123,10 @@ class Stok_Guncelle(QtWidgets.QWidget):
         stok = self.stok_input.text()# Inputların textlerini almak için yazdık
         uyari_stok = self.uyari_stok_input.text() # Inputların textlerini almak
         service = StokTakipGuncelleService()
-        if uyari_stok>stok:
-            QMessageBox.warning(self, "Hata", "Lütfen stok ve uyarı stok değerlerini giriniz.")
-        else:
-            QMessageBox.information(self, "Başarılı", "Başarılı bir şekilde güncellendi")
 
-            value = service.stok_guncelle(self.item, stok, uyari_stok)
+        
+        QMessageBox.information(self, "Başarılı", "Başarılı bir şekilde güncellendi")
+        value = service.stok_guncelle(self.item, stok, uyari_stok)
 
 
 class StokTakipGuncelleService:

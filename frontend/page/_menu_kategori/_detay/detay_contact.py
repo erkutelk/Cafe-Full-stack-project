@@ -20,7 +20,18 @@ class detay_page(QtWidgets.QWidget):
         response=self.servis.get(self.id_value)
         self.ui.lineEdit.setText(str(response['id']))
         self.ui.lineEdit_2.setText(response['kategoriName'])
-        self.ui.lineEdit_3.setText(str(response['durum']))
+        self.ui.label_4.setText(f'Category > Detail > {response['kategoriName']}')
+        self.ui.label_4.adjustSize()
+        radiubutton_isaretlenen=response['durum']
+        
+        aktif=self.ui.radioButton.isChecked()
+        pasif=self.ui.radioButton_2.isChecked()
+        durum = response['durum']
+        if durum:
+            self.ui.radioButton.setChecked(True)  
+        else:
+            self.ui.radioButton_2.setChecked(True)
+
 
         self.ui.pushButton_2.clicked.connect(lambda: self.sil_button(self.id_value))
         self.ui.pushButton.clicked.connect(lambda: self.guncelle_button(self.id_value))
@@ -31,10 +42,18 @@ class detay_page(QtWidgets.QWidget):
             self.data_changed.emit()
             self.close()
 
-    def guncelle_button(self,id_):
-        kategori_name=self.ui.lineEdit_2.text()
-        durum=self.ui.lineEdit_3.text()
-        response=self.servis.guncelle(id_,kategori_name,durum)
+    def guncelle_button(self, id_):
+        kategori_name = self.ui.lineEdit_2.text()
+
+        # Radio button durumunu al
+        if self.ui.radioButton.isChecked():
+            durum = True   # veya "Aktif"
+        elif self.ui.radioButton_2.isChecked():
+            durum = False  # veya "Pasif"
+        else:
+            durum = None   # Hiçbiri seçili değilse
+
+        response = self.servis.guncelle(id_, kategori_name, durum)
         if response.status_code in (200, 204):
             self.data_changed.emit()
             self.close()
@@ -49,7 +68,7 @@ class KategoriServis:
         url=f'http://127.0.0.1:8000/api/kategori/delete/{id}'
         return requests.delete(url=url)
     
-    def guncelle(self,id,kategori_name,durum):
+    def guncelle(self, id, kategori_name, durum):
         data = {'kategoriName': kategori_name, 'durum': durum}
         url = f'http://127.0.0.1:8000/api/kategori/update/{id}'
         return requests.put(url=url, json=data)
