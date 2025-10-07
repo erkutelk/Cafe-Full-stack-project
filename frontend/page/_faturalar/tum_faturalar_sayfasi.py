@@ -22,6 +22,9 @@ class Faturalar(QtWidgets.QWidget):
         self.table = QtWidgets.QTableWidget()
         self.table.setColumnCount(3)
         self.table.setHorizontalHeaderLabels(["ID", "Fatura Tarihi", "Toplam Tutar"])
+        self.table.horizontalHeader().setSectionResizeMode(QtWidgets.QHeaderView.Stretch)
+        # Tabloya verilerin tam sığması için kullanılır
+
         self.layout.addWidget(self.table)
 
         self.servis = FaturalarServis()
