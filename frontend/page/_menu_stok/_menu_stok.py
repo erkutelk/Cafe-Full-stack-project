@@ -15,7 +15,7 @@ class MenuStokHomePage(QtWidgets.QMainWindow):
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
         self.servis = MenuStokServis()
-
+        self.ui.tabWidget.setCurrentIndex(0) # tabwidget ilk bu sayfa açılsın
         # Bileşenler
         self.tablo = self.ui.tableWidget
         self.tablo_besten_dusuk = self.ui.tableWidget_2
