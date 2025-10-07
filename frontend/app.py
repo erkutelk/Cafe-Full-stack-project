@@ -11,7 +11,9 @@ from page._siparis.masaya_urun_ekleme_page import MasaSiparis
 from page._onceki_siparisler.onceki_siparisler_page import OncekiSiparisler
 from page._menu_stok.menu_stok_page import MenuStokMain
 from page._faturalar.fatura_giris_page import FaturaGirisWindow
-from page._faturalar.tum_faturalar_sayfasi import Faturalar
+# from page._faturalar.tum_faturalar_sayfasi import Faturalar
+from page._faturalar.tum_faturalar_contact import Faturalar
+
 from page._masalar.masa_home import MasaHome
 from page.raporlar_page import SecondWindow as RaporlarPage
 from page._alinan_urunler.alinan_yer_ekleme import AlinanYerEkle
