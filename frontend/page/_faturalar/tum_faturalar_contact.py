@@ -34,7 +34,7 @@ class Faturalar(QtWidgets.QMainWindow):
     def _tablo_load(self):
         self.table = self.ui.tableWidget
         self.table.setColumnCount(3)
-        self.table.setHorizontalHeaderLabels(["ID", "Fatura Tarihi", "Toplam Tutar"])
+        self.table.setHorizontalHeaderLabels(["ID", "Invoice Date", "Total amount"])
         self.table.horizontalHeader().setSectionResizeMode(QtWidgets.QHeaderView.Stretch)
 
         self.servis = FaturalarServis()
