@@ -149,7 +149,7 @@ class MyApp(QtWidgets.QMainWindow):
             menu_data = {
                 f"{oku['menu']['product_inventory']}": [
                     (oku['submenu']['all_products'], self.tumUrunlerSayfasiniAc),
-                    (oku['submenu']['menu_stock'], self.stokSayfasiniAc),
+                    # (oku['submenu']['menu_stock'], self.stokSayfasiniAc),
                     ("Menu Stock New",self.stokSayisiYeniTasarim),
                     (oku['submenu']['add_new_product'], self.urun_ekle),
                     (oku['submenu']['add_category'], self.menu_kategori),
