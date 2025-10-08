@@ -6,7 +6,7 @@ except:
 from PyQt5 import QtWidgets
 import sys
 
-class KullaniciOlustur(QtWidgets.QWidget):
+class KullaniciOlustur(QtWidgets.QMainWindow):
     def __init__(self):
         super().__init__()
         self.ui = Ui_Form()

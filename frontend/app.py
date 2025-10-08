@@ -266,8 +266,11 @@ class MyApp(QtWidgets.QMainWindow):
 
 
     def yeni_kullanici_olustur_def(self):
-        self.value=KullaniciOlustur()
-        self.value.show()
+        self.setCentralWidget(KullaniciOlustur())
+
+        # Sayfa widget olarak açılmak istersem bu kodu kullanmamız gerekiyor
+        # self.value=KullaniciOlustur()
+        # self.value.show()
 
 
 def app():

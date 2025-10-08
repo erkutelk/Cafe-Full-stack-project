@@ -14,9 +14,9 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 class Ui_Form(object):
     def setupUi(self, Form):
         Form.setObjectName("Form")
-        Form.resize(1053, 608)
+        Form.resize(1881, 1042)
         self.widget = QtWidgets.QWidget(Form)
-        self.widget.setGeometry(QtCore.QRect(530, 11, 512, 586))
+        self.widget.setGeometry(QtCore.QRect(530, 11, 1351, 1041))
         self.widget.setStyleSheet("background-color: rgb(26, 28, 30);")
         self.widget.setObjectName("widget")
         self.label = QtWidgets.QLabel(self.widget)
@@ -40,7 +40,7 @@ class Ui_Form(object):
         self.label_7.setStyleSheet("color: rgb(255, 255, 255);")
         self.label_7.setObjectName("label_7")
         self.widget_2 = QtWidgets.QWidget(Form)
-        self.widget_2.setGeometry(QtCore.QRect(40, 140, 471, 351))
+        self.widget_2.setGeometry(QtCore.QRect(40, 310, 471, 351))
         self.widget_2.setObjectName("widget_2")
         self.pushButton = QtWidgets.QPushButton(self.widget_2)
         self.pushButton.setGeometry(QtCore.QRect(0, 300, 431, 28))
