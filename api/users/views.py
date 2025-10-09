@@ -14,8 +14,6 @@ class RegisterView(generics.CreateAPIView):
 
 
 
-
-
 class MeView(APIView):
     permission_classes = [IsAuthenticated]
     # permission_classes = [IsAuthenticated] sadece giriş yapan kullanıcılar gözüksün
@@ -27,14 +25,19 @@ class MeView(APIView):
 
 from rest_framework.permissions import IsAdminUser
 from .serializers import UserSerializer
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import IsAuthenticated, BasePermission
+
+class IsRoleAdmin(BasePermission):
+    """
+    Sadece admin olan kullanıcılar erişebilir.
+    """
+    def has_permission(self, request, view):
+        return bool(request.user and request.user.role == 'admin')
 
 
 class UserListView(generics.ListAPIView):
     queryset = User.objects.all()
     serializer_class = UserSerializer
-    permission_classes = [IsAdminUser]
-
-
+    permission_classes = [IsRoleAdmin]
 #Tüm kullanıclar gözüksün istiyorsak ListAPIView
 # admin görsin istiyorsak IsAdminUser

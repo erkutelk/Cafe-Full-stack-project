@@ -179,8 +179,12 @@ class MyApp(QtWidgets.QMainWindow):
         if self.user.get("role") in ['Yönetici',"admin"]:
             # yukardaki listeden bunu silmemzin ayrı bir şekilde yapmamız gerekiyor, bu şekilde kullanıcı girdi vs yapılabiliyor
             menu_data["👤User Management"] = [
-                ('Create a New User', self.yeni_kullanici_olustur_def)
+                ('Create a New User', self.yeni_kullanici_olustur_def),
+                ('Tüm Kullanıcılar', self.kullanici_yonetim_paneli)
+
             ]
+
+
 
         # Menü butonlarını oluştur
         for menu_name, submenus in menu_data.items():
@@ -271,6 +275,16 @@ class MyApp(QtWidgets.QMainWindow):
         # Sayfa widget olarak açılmak istersem bu kodu kullanmamız gerekiyor
         # self.value=KullaniciOlustur()
         # self.value.show()
+
+    def kullanici_yonetim_paneli(self):
+        import keyring
+        try:
+            from .page._tum_kullanicilar.tum_kullanicilar import AdminUserList
+        except:
+            from page._tum_kullanicilar.tum_kullanicilar import AdminUserList
+        token = keyring.get_password("CafeYonetimApp", "access_token")
+        self.setCentralWidget(AdminUserList(token=token))
+        
 
 
 def app():

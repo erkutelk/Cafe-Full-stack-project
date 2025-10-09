@@ -21,5 +21,5 @@ class UserSerializer(serializers.ModelSerializer):
     '''Tüm kullanıcıların listelenmesi'''
     class Meta:
         model = User
-        fields = ['id', 'username', 'email', 'is_staff', 'date_joined']
+        fields = ['id', 'username', 'email','role','is_staff', 'date_joined']
 
