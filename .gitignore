@@ -36,3 +36,5 @@ docs/_build/
 .pytest_cache
 *.pyc
 __pycache__/
+
+*.xlsx

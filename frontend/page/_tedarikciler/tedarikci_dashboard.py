@@ -37,7 +37,7 @@ class TedarikciDesigin(QtWidgets.QMainWindow):
 
             table.setRowCount(len(tedarikciler))
             table.setColumnCount(7)
-            table.setHorizontalHeaderLabels(["ID",'Firma','Yetkili','Telefon No','Mail','Adres','Notlar'])
+            table.setHorizontalHeaderLabels(["ID",'Company','Authorized Person','Phone Number','Email','Address','Notes'])
 
             for row, item in enumerate(tedarikciler):
                 table.setItem(row, 0, QtWidgets.QTableWidgetItem(str(item['id'])))

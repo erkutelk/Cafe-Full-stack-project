@@ -15,7 +15,7 @@ class MenuStokHomePage(QtWidgets.QMainWindow):
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
         self.servis = MenuStokServis()
-
+        self.ui.tabWidget.setCurrentIndex(0) # tabwidget ilk bu sayfa açılsın
         # Bileşenler
         self.tablo = self.ui.tableWidget
         self.tablo_besten_dusuk = self.ui.tableWidget_2
@@ -30,6 +30,9 @@ class MenuStokHomePage(QtWidgets.QMainWindow):
         self.tablo.itemDoubleClicked.connect(self.on_item_double_clicked)
         self.tablo_besten_dusuk.itemDoubleClicked.connect(self.on_item_double_clicked)
         self.stok_biten_urunler_tablo.itemDoubleClicked.connect(self.on_item_double_clicked)
+        self.export = Export_islemleri()
+        self.ui.pushButton.clicked.connect(self.export.excell_disari_aktar)
+        self.ui.pushButton_2.clicked.connect(self.export.xml_disari_aktar)
 
     def _table_load(self, tablo, servis_func):
         veri_listesi = servis_func()
@@ -101,6 +104,78 @@ class MenuStokServis:
         """Stokları biten ürünler"""
         return self.json_get(f'{self.BASE_URL}/stok-biten-urunler/')
 
+
+class Export_islemleri:
+    def __init__(self):
+        self.servis = MenuStokServis()
+
+    def excell_disari_aktar(self):
+        import pandas as pd
+        import os
+
+
+        json_response = self.servis.get()
+
+        df = pd.json_normalize(#Verileri düzgün bir excel fortamtında aktarmak için kullanılır
+            json_response,
+            sep='_'
+        )
+
+        df = df[[
+            'id',
+            'Menu_Urun_ID_isim',
+            'Menu_Urun_ID_fiyat',
+            'Stok',
+            'Uyari_Stok',
+            'Son_Guncelleme',
+            'Menu_Urun_ID_kategori_kategoriName'
+        ]]
+        df.columns = ['ID', 'Ürün Adı', 'Fiyat', 'Stok', 'Uyarı Stok', 'Son Güncelleme', 'Kategori']
+
+
+        desktop_path = os.path.join(os.path.expanduser("~"), "Desktop")#Dosya direkt masaüstüne kaydetsin dedik
+        file_path = os.path.join(desktop_path, 'Stok_bilgileri_tamami.xlsx')
+        df.to_excel(file_path, index=False)
+
+        df.to_excel('Stok_bilgileri_tamami.xlsx', index=False)
+
+    def xml_disari_aktar(self):
+        import pandas as pd
+        import os
+
+        json_response = self.servis.get()
+
+        df = pd.json_normalize(
+            json_response,
+            sep='_'
+        )
+
+        df = df[[
+            'id',
+            'Menu_Urun_ID_isim',
+            'Menu_Urun_ID_fiyat',
+            'Stok',
+            'Uyari_Stok',
+            'Son_Guncelleme',
+            'Menu_Urun_ID_kategori_kategoriName'
+        ]]
+        df.columns = ['ID', 'Urun_Adi', 'Fiyat', 'Stok', 'Uyari_Stok', 'Son_Guncelleme', 'Kategori']
+
+        # Masaüstü yolu
+        desktop_path = os.path.join(os.path.expanduser("~"), "Desktop")
+        file_path = os.path.join(desktop_path, 'Stok_bilgileri_tamami.xml')
+
+        # XML olarak kaydet
+        df.to_xml(file_path, index=False, root_name='Stoklar', row_name='Urun')
+        print(f"XML dosyası masaüstüne kaydedildi: {file_path}")
+
+
+
+
+
+
+        
+        
 
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)

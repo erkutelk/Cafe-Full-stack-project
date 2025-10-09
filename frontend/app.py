@@ -11,7 +11,9 @@ from page._siparis.masaya_urun_ekleme_page import MasaSiparis
 from page._onceki_siparisler.onceki_siparisler_page import OncekiSiparisler
 from page._menu_stok.menu_stok_page import MenuStokMain
 from page._faturalar.fatura_giris_page import FaturaGirisWindow
-from page._faturalar.tum_faturalar_sayfasi import Faturalar
+# from page._faturalar.tum_faturalar_sayfasi import Faturalar
+from page._faturalar.tum_faturalar_contact import Faturalar
+
 from page._masalar.masa_home import MasaHome
 from page.raporlar_page import SecondWindow as RaporlarPage
 from page._alinan_urunler.alinan_yer_ekleme import AlinanYerEkle
@@ -147,7 +149,7 @@ class MyApp(QtWidgets.QMainWindow):
             menu_data = {
                 f"{oku['menu']['product_inventory']}": [
                     (oku['submenu']['all_products'], self.tumUrunlerSayfasiniAc),
-                    (oku['submenu']['menu_stock'], self.stokSayfasiniAc),
+                    # (oku['submenu']['menu_stock'], self.stokSayfasiniAc),
                     ("Menu Stock New",self.stokSayisiYeniTasarim),
                     (oku['submenu']['add_new_product'], self.urun_ekle),
                     (oku['submenu']['add_category'], self.menu_kategori),
@@ -177,8 +179,12 @@ class MyApp(QtWidgets.QMainWindow):
         if self.user.get("role") in ['Yönetici',"admin"]:
             # yukardaki listeden bunu silmemzin ayrı bir şekilde yapmamız gerekiyor, bu şekilde kullanıcı girdi vs yapılabiliyor
             menu_data["👤User Management"] = [
-                ('Create a New User', self.yeni_kullanici_olustur_def)
+                ('Create a New User', self.yeni_kullanici_olustur_def),
+                ('Tüm Kullanıcılar', self.kullanici_yonetim_paneli)
+
             ]
+
+
 
         # Menü butonlarını oluştur
         for menu_name, submenus in menu_data.items():
@@ -264,8 +270,21 @@ class MyApp(QtWidgets.QMainWindow):
 
 
     def yeni_kullanici_olustur_def(self):
-        self.value=KullaniciOlustur()
-        self.value.show()
+        self.setCentralWidget(KullaniciOlustur())
+
+        # Sayfa widget olarak açılmak istersem bu kodu kullanmamız gerekiyor
+        # self.value=KullaniciOlustur()
+        # self.value.show()
+
+    def kullanici_yonetim_paneli(self):
+        import keyring
+        try:
+            from .page._tum_kullanicilar.tum_kullanicilar import AdminUserList
+        except:
+            from page._tum_kullanicilar.tum_kullanicilar import AdminUserList
+        token = keyring.get_password("CafeYonetimApp", "access_token")
+        self.setCentralWidget(AdminUserList(token=token))
+        
 
 
 def app():

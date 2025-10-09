@@ -62,19 +62,19 @@ class AlinanUrunlerDashboard(QtWidgets.QWidget):
         main_layout.setContentsMargins(30, 30, 30, 30)
 
         header_layout = QtWidgets.QHBoxLayout()
-        title_label = QtWidgets.QLabel("Alınan Ürünler Yönetim Paneli ☕")
+        title_label = QtWidgets.QLabel("Purchased Products Management Panel ☕")
         title_label.setStyleSheet("font-size: 30px; font-weight: bold; color: #5A5A82;")
         header_layout.addWidget(title_label)
         header_layout.addStretch()
 
-        self.add_product_btn = QtWidgets.QPushButton("Yeni Ürün Ekle")
+        self.add_product_btn = QtWidgets.QPushButton("Add New Product")
         self.add_product_btn.setObjectName("addButton")
         self.add_product_btn.setFixedSize(200, 45)
         self.add_product_btn.clicked.connect(self.add_new_product)
 
-        self.alinan_yer_ekleme = QtWidgets.QPushButton("Yeni Alınan Yer Ekle") 
+        self.alinan_yer_ekleme = QtWidgets.QPushButton("Add New Purchased Location") 
         self.alinan_yer_ekleme.setObjectName("addButton") 
-        self.alinan_yer_ekleme.setFixedSize(200, 45)
+        self.alinan_yer_ekleme.setFixedSize(235, 45)
 
         header_layout.addWidget(self.add_product_btn)
         header_layout.addWidget(self.alinan_yer_ekleme)
@@ -84,15 +84,15 @@ class AlinanUrunlerDashboard(QtWidgets.QWidget):
         raporlar = self.alinan_urun_giderler()
         cards_layout = QtWidgets.QHBoxLayout()
         cards_layout.setSpacing(20)
-        cards_layout.addWidget(self._create_summary_card("Günlük Toplam Harcama", f"{raporlar.get('gunlukHarcalama', 0):.2f} ₺", "#0078d7"))
-        cards_layout.addWidget(self._create_summary_card("Bu Ay Toplam Harcama", f"{raporlar.get('AylıkHarcanan', 0):.2f} ₺", "#e91e63"))
-        cards_layout.addWidget(self._create_summary_card("Aylık Ortalama Harcama", f"{raporlar.get('ortalama', 0):.2f} ₺", "#ff9800"))
+        cards_layout.addWidget(self._create_summary_card("Daily Total Spending", f"{raporlar.get('gunlukHarcalama', 0):.2f} ₺", "#0078d7"))
+        cards_layout.addWidget(self._create_summary_card("Total Spending This Month", f"{raporlar.get('AylıkHarcanan', 0):.2f} ₺", "#e91e63"))
+        cards_layout.addWidget(self._create_summary_card("Monthly Average Spending", f"{raporlar.get('ortalama', 0):.2f} ₺", "#ff9800"))
         main_layout.addLayout(cards_layout)
 
         self.table = QtWidgets.QTableWidget()
         self.table.setColumnCount(8)
         self.table.setHorizontalHeaderLabels([
-            "ID", "İsim", "Miktar", "Birim", "Birim Fiyat", "Toplam Fiyat", "Tarih", "Alınan Yer"
+            "ID", "Name", "Quantity", "Unit", "Unit Price", "Total Price", "Date", "Purchased From"
         ])
         
         self.table.setAlternatingRowColors(True)
@@ -179,7 +179,10 @@ class AlinanUrunlerDashboard(QtWidgets.QWidget):
             QtWidgets.QMessageBox.critical(self, "Hata", f"Pencere açılamadı: {e}")
             
     def alinan_yer_ekle(self):
-        from alinan_yer_ekleme import AlinanYerEkle
+        try:
+            from alinan_yer_ekleme import AlinanYerEkle
+        except:
+            from .alinan_yer_ekleme import AlinanYerEkle
         self.deger=AlinanYerEkle()
         self.deger.show()
         

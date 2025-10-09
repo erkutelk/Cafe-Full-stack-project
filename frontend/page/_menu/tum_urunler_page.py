@@ -27,12 +27,12 @@ class SecondWindow(QtWidgets.QWidget):
         header_layout = QtWidgets.QHBoxLayout()
         header_layout.setSpacing(20)
 
-        header_label = QtWidgets.QLabel("Menü Yönetimi")
+        header_label = QtWidgets.QLabel("Menu Management")
         header_label.setStyleSheet("font-size: 48px; font-weight: 700; color: #1a237e; background-color:none;")
         header_layout.addWidget(header_label)
         header_layout.addStretch()
 
-        self.ekleme = QtWidgets.QPushButton("Yeni Ürün Ekle")
+        self.ekleme = QtWidgets.QPushButton("Add New Product")
         self.ekleme.setFixedSize(220, 50)
         self.ekleme.setStyleSheet("""
             QPushButton {
@@ -70,10 +70,10 @@ class SecondWindow(QtWidgets.QWidget):
         # --- Statistics Cards ---
         card_container = QtWidgets.QHBoxLayout()
         card_container.setSpacing(20)
-        card_container.addWidget(self._create_card("Toplam Ürünler", str(menu['toplam-urun']), "#2196F3")) # Blue
-        card_container.addWidget(self._create_card("Aktif Ürünler", str(menu['aktif-urun']), "#4CAF50")) # Green
-        card_container.addWidget(self._create_card("Pasif Ürünler", str(menu['pasif-urun']), "#F44336")) # Red
-        card_container.addWidget(self._create_card("Kategori Sayısı", str(menu['toplam-kategori']), "#FF9800")) # Orange
+        card_container.addWidget(self._create_card("Total Products", str(menu['toplam-urun']), "#2196F3")) # Blue
+        card_container.addWidget(self._create_card("Active Products", str(menu['aktif-urun']), "#4CAF50")) # Green
+        card_container.addWidget(self._create_card("Inactive Products", str(menu['pasif-urun']), "#F44336")) # Red
+        card_container.addWidget(self._create_card("Number of Categories", str(menu['toplam-kategori']), "#FF9800")) # Orange
         self.layout.addLayout(card_container)
 
         # --- Search & Filter Section ---
@@ -81,7 +81,7 @@ class SecondWindow(QtWidgets.QWidget):
         search_filter_container.setSpacing(15)
         
         self.arama = QtWidgets.QLineEdit()
-        self.arama.setPlaceholderText("Ürün adına, kategoriye veya ID'ye göre ara...")
+        self.arama.setPlaceholderText("Search by product name, category, or ID...")
         self.arama.setFixedHeight(45)
         self.arama.setStyleSheet("""
             QLineEdit {
@@ -98,7 +98,7 @@ class SecondWindow(QtWidgets.QWidget):
         """)
         self.arama.returnPressed.connect(self.SearchGetData)
         
-        self.clear_btn = QtWidgets.QPushButton("Temizle")
+        self.clear_btn = QtWidgets.QPushButton("Clear")
         self.clear_btn.setFixedSize(100, 45)
         self.clear_btn.setStyleSheet("""
             QPushButton {
@@ -197,7 +197,7 @@ class SecondWindow(QtWidgets.QWidget):
         data=servis.tum_urunler(search)
 
         self.table.setColumnCount(7)
-        self.table.setHorizontalHeaderLabels(["ID", "Ürün Adı", "Fiyat", "Resim", "Kategori", "Eklenme Tarihi", "Durum"])
+        self.table.setHorizontalHeaderLabels(["ID", "Product Name", "Price", "Image", "Category", "Date Added", "Status"])
         self.table.setRowCount(len(data))
         self.data = data
         
