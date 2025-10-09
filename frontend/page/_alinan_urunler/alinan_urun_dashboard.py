@@ -74,7 +74,7 @@ class AlinanUrunlerDashboard(QtWidgets.QWidget):
 
         self.alinan_yer_ekleme = QtWidgets.QPushButton("Add New Purchased Location") 
         self.alinan_yer_ekleme.setObjectName("addButton") 
-        self.alinan_yer_ekleme.setFixedSize(200, 45)
+        self.alinan_yer_ekleme.setFixedSize(235, 45)
 
         header_layout.addWidget(self.add_product_btn)
         header_layout.addWidget(self.alinan_yer_ekleme)
@@ -179,7 +179,10 @@ class AlinanUrunlerDashboard(QtWidgets.QWidget):
             QtWidgets.QMessageBox.critical(self, "Hata", f"Pencere açılamadı: {e}")
             
     def alinan_yer_ekle(self):
-        from alinan_yer_ekleme import AlinanYerEkle
+        try:
+            from alinan_yer_ekleme import AlinanYerEkle
+        except:
+            from .alinan_yer_ekleme import AlinanYerEkle
         self.deger=AlinanYerEkle()
         self.deger.show()
         
