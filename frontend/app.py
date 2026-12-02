@@ -178,7 +178,7 @@ class MyApp(QtWidgets.QMainWindow):
 
         if self.user.get("role") in ['Yönetici',"admin"]:
             # yukardaki listeden bunu silmemzin ayrı bir şekilde yapmamız gerekiyor, bu şekilde kullanıcı girdi vs yapılabiliyor
-            menu_data["👤User Management"] = [
+            menu_data["User Management"] = [
                 ('Create a New User', self.yeni_kullanici_olustur_def),
                 ('Tüm Kullanıcılar', self.kullanici_yonetim_paneli)
 

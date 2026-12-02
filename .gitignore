@@ -1,40 +1,80 @@
-# Python
+# Python ve Django
+__pycache__/
+*.py[cod]
 *.pyc
 *.pyo
-__pycache__/
 *.pyd
-*.env
-
-*.sqlite3
-db.sqlite3
-*.log
 *.pot
-*.py[cod]
-*.swp
-*.bak
-*.backup
 *.mo
-
-media/
-menu_resimleri/
-urun_resimleri/
 
 venv/
 env/
 ENV/
 .venv/
 
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+
+# Yerel veritabanlari
+*.sqlite
+*.sqlite3
+db.sqlite3
+
+# Ortam degiskenleri ve gizli anahtarlar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Django media, statik ciktilar ve bu uygulamanin yerel upload klasoru
+media/
+staticfiles/
+menu_resimleri/
+urun_resimleri/
+
+# IDE ve editörler
 .vscode/
 .idea/
+.vs/
+*.code-workspace
 *.sublime-project
 *.sublime-workspace
 
+# Isletim sistemi dosyalari
 .DS_Store
+.AppleDouble
+.LSOverride
 Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
 
+# Derleme ve dagitim ciktilari
+build/
+dist/
+*.egg-info/
+*.egg
 docs/_build/
-.pytest_cache
-*.pyc
-__pycache__/
 
+# Masaüstü uygulaması dışa aktarma dosyalari
 *.xlsx
+*.xls
+*.csv
+*.xml
+Stok_bilgileri_tamami.*
+
+# Log, gecici ve yedek dosyalar
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*.backup
+~$*

@@ -1,11 +1,11 @@
 {
   "menu": {
-    "product_inventory": "📦Ürün ve Stok Yönetimi",
-    "purchased_products": "🗄️Kafe Satın Alınan Ürünler",
-    "order_management": "🛒Sipariş Yönetimi",
-    "invoices": "💰Faturalar",
-    "table_management": "🪑Masa Yönetimi",
-    "reporting": "🗒️Raporlama"
+    "product_inventory": "Ürün ve Stok Yönetimi",
+    "purchased_products": "Kafe Satın Alınan Ürünler",
+    "order_management": "Sipariş Yönetimi",
+    "invoices": "Faturalar",
+    "table_management": "Masa Yönetimi",
+    "reporting": "Raporlama"
   },
   "submenu": {
     "all_products": "Tüm Ürünler",

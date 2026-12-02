@@ -1,11 +1,11 @@
 {
   "menu": {
-    "product_inventory": "📦Product and Inventory Management",
-    "purchased_products": "🗄️Cafe Purchased Products",
-    "order_management": "🛒Order Management",
-    "invoices": "💰Invoices",
-    "table_management": "🪑Table Management",
-    "reporting": "🗒️Reporting"
+    "product_inventory": "Product and Inventory Management",
+    "purchased_products": "Cafe Purchased Products",
+    "order_management": "Order Management",
+    "invoices": "Invoices",
+    "table_management": "Table Management",
+    "reporting": "Reporting"
   },
   "submenu": {
     "all_products": "All Products",
